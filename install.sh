@@ -49,7 +49,7 @@ AGENT="all"
 CUSTOM_TARGET_DIR=""
 DRY_RUN=false
 UPGRADE=false
-REPO_RAW_BASE="https://raw.githubusercontent.com/YotaGod/blublu/main"
+REPO_RAW_BASE="https://raw.githubusercontent.com/YotaGod/bludoc/main"
 
 SKILL_REL_DIR="skills/blublu"
 SKILL_FILES=(
@@ -69,6 +69,7 @@ CLI_FILES=(
     "scripts/scanner.py"
     "scripts/watcher.py"
     "scripts/graph_export.py"
+    "scripts/visualizer.py"
 )
 
 show_help() {

@@ -35,6 +35,11 @@ try:
 except ImportError:
     watcher = None
 
+try:
+    import visualizer
+except ImportError:
+    visualizer = None
+
 
 def resolve_project_root(path_str: str = ".") -> Path:
     p = Path(path_str).resolve()
@@ -782,6 +787,39 @@ def cmd_dependencies(args):
     return 0
 
 
+# ------------------------------------------------------------------------------
+# Command: visualize (v2.0.0)
+# ------------------------------------------------------------------------------
+def cmd_visualize(args):
+    root = resolve_project_root(args.path)
+    if not visualizer:
+        print("[ERR] visualizer.py module not found.", file=sys.stderr)
+        return 1
+
+    try:
+        res = visualizer.export_visualization(
+            project_root=str(root),
+            fmt=args.format,
+            output_path=args.output,
+            include_sub_blueprints=not args.no_sub_blueprints,
+        )
+        print("=" * 60)
+        print(" blublu v2.0.0 — Architecture Visualizer")
+        print("=" * 60)
+        print(f"Project:      {res['project_name']}")
+        print(f"Nodes:        {res['node_count']} modules")
+        print(f"Edges:        {res['edge_count']} dependencies")
+        print(f"Format:       {res['format'].upper()}")
+        print(f"Output File:  {res['output_file']}")
+        print(f"Direct Link:  {res['file_uri']}")
+        print("=" * 60)
+        print("✔ Visualization generated successfully.")
+        return 0
+    except Exception as exc:
+        print(f"[ERR] Failed to generate architecture visualization: {exc}", file=sys.stderr)
+        return 1
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="blublu",
@@ -840,6 +878,13 @@ def main():
     p_deps.add_argument("--module", default="", help="Filter to edges involving this module name")
     p_deps.add_argument("--format", choices=["table", "json"], default="table", help="Output format")
 
+    # visualize (v2.0.0)
+    p_viz = subparsers.add_parser("visualize", help="Generate architecture visual diagram (SVG, DOT, Mermaid)")
+    p_viz.add_argument("--path", default=".", help="Project directory")
+    p_viz.add_argument("--format", choices=["svg", "dot", "mermaid"], default="svg", help="Output format: svg, dot, mermaid (default: svg)")
+    p_viz.add_argument("--output", default="", help="Custom output file path (default: .agents/architecture.svg)")
+    p_viz.add_argument("--no-sub-blueprints", action="store_true", help="Exclude domain sub-blueprints")
+
     args = parser.parse_args()
 
     if not args.subcommand:
@@ -856,6 +901,7 @@ def main():
         "drift": cmd_drift,
         "analyze": cmd_analyze,
         "dependencies": cmd_dependencies,
+        "visualize": cmd_visualize,
     }
 
     code = handlers[args.subcommand](args)

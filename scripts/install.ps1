@@ -4,8 +4,8 @@
     Installs persistent architectural memory skill and CLI for AI coding agents.
 
 .EXAMPLE
-    iwr -useb https://raw.githubusercontent.com/YotaGod/blublu/main/install.ps1 | iex
-    irm https://raw.githubusercontent.com/YotaGod/blublu/main/install.ps1 | iex
+    iwr -useb https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 | iex
+    irm https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 | iex
     .\install.ps1 -Scope project
 #>
 
@@ -31,7 +31,7 @@ function Install-Blublu {
         Write-Host "blublu v2.0 Installer - AI Codebase Memory System" -ForegroundColor Cyan
         Write-Host ""
         Write-Host "USAGE:"
-        Write-Host "    iwr -useb https://raw.githubusercontent.com/YotaGod/blublu/main/install.ps1 | iex"
+        Write-Host "    iwr -useb https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 | iex"
         Write-Host "    .\install.ps1 [OPTIONS]"
         Write-Host ""
         Write-Host "OPTIONS:"
@@ -63,7 +63,7 @@ function Install-Blublu {
     Write-Host "==========================================================" -ForegroundColor Cyan
     Write-Host ""
 
-    $RepoRawBase = "https://raw.githubusercontent.com/YotaGod/blublu/main"
+    $RepoRawBase = "https://raw.githubusercontent.com/YotaGod/bludoc/main"
     $SkillRelDir = "skills/blublu"
     $SkillFiles = @(
         "SKILL.md",
@@ -81,7 +81,8 @@ function Install-Blublu {
         "scripts/validate-blueprint.py",
         "scripts/scanner.py",
         "scripts/watcher.py",
-        "scripts/graph_export.py"
+        "scripts/graph_export.py",
+        "scripts/visualizer.py"
     )
 
     # Detect local repo vs remote download

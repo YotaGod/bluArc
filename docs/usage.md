@@ -192,6 +192,9 @@ blublu watch [--path <project-dir>] [--debounce <ms>] [--interval <seconds>]
 
 # Stop the background watcher
 blublu stop [--path <project-dir>]
+
+# Generate read-only architecture diagram (SVG, DOT, or Mermaid)
+blublu visualize [--path <project-dir>] [--format svg|dot|mermaid] [--output <file_path>]
 ```
 
 #### Global Options
@@ -283,4 +286,37 @@ blublu stop
 ### D. CI/CD Validation with v1.2.0 Distributed Support
 
 The existing GitHub Actions workflows (`blublu-validate.yml`, `blublu-architecture-check.yml`) automatically handle both single-file and distributed modes — no CI configuration changes are required when migrating a project to distributed mode.
+
+---
+
+### E. Architecture Visualization (`blublu visualize`)
+
+Generate standalone, read-only architecture diagrams directly from `.agents/codebase-map.md` (and any registered sub-blueprints) without external Python dependencies:
+
+```bash
+# Generate default SVG diagram at ./.agents/architecture.svg
+blublu visualize
+
+# Target a specific project directory
+blublu visualize --path /your/project
+
+# Export Graphviz DOT syntax (for rendering high-res PNG via dot -Tpng)
+blublu visualize --format dot --output docs/architecture.dot
+
+# Export standalone Mermaid flowchart (.mmd)
+blublu visualize --format mermaid --output docs/architecture.mmd
+
+# Exclude domain sub-blueprints (Level 1 only)
+blublu visualize --no-sub-blueprints
+```
+
+**Color coding (Verification Status):**
+- **Green**: `[Verified]` — directly confirmed against source code
+- **Blue**: `[Inferred]` — deduced from structure or conventions
+- **Gray**: `[Unverified]` — not yet inspected against source code
+- **Red**: `[Stale]` — outdated relative to source files
+
+> [!NOTE]
+> Visual outputs (`.svg`, `.dot`, `.mmd`) are **derived views** only. Always keep `.agents/codebase-map.md` as the canonical source of truth.
+
 
