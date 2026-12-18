@@ -1,7 +1,7 @@
 {
   "name": "laravel/laravel-app-fixture",
   "type": "project",
-  "description": "Minimal Laravel API fixture for blublu test suite",
+  "description": "Minimal Laravel API fixture for bluarc test suite",
   "require": {
     "php": "^8.2",
     "laravel/framework": "^11.0"

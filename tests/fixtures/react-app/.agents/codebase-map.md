@@ -1,6 +1,6 @@
 # Codebase Blueprint: React SPA Dashboard
 
-> Auto-generated and maintained by **blublu**. Source code is the ultimate truth.
+> Auto-generated and maintained by **bluarc**. Source code is the ultimate truth.
 
 ---
 
@@ -120,14 +120,14 @@ graph TD
 
 ## 14. Recent Architectural Changes
 
-- **2026-11-27**: Created React 18 + Vite fixture for blublu test suite.
+- **2026-11-27**: Created React 18 + Vite fixture for bluarc test suite.
 
 ---
 
 ## 15. Mapping Health
 
 - **Last Updated**: 2026-11-27 08:35 UTC
-- **Agent / Tool**: blublu v1.0.0
+- **Agent / Tool**: bluarc v1.0.0
 - **Health Status**: Healthy
 - **Total Tracked Modules**: 5
 - **Verification Ratio**: 100%

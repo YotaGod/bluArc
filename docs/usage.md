@@ -1,4 +1,4 @@
-# User & Developer Guide: Working with blublu
+# User & Developer Guide: Working with bluarc
 
 This guide outlines practical daily workflows, manual command usage, best practices for preventing blueprint bloat, and troubleshooting techniques.
 
@@ -6,7 +6,7 @@ This guide outlines practical daily workflows, manual command usage, best practi
 
 ## 1. Daily Workflow: The Automatic Lifecycle
 
-When blublu is active, you do not need to constantly tell the agent to manage documentation. The agent automatically executes the **Three-Phase Lifecycle** during regular coding tasks:
+When bluarc is active, you do not need to constantly tell the agent to manage documentation. The agent automatically executes the **Three-Phase Lifecycle** during regular coding tasks:
 
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -39,42 +39,42 @@ When you want direct control over the blueprint, you can trigger specific intent
 ### `initialize`
 - **When to use**: Onboarding an existing codebase or bootstrapping a new project.
 - **Example Prompts**:
-  - *"Initialize blublu on this repository."*
+  - *"Initialize bluarc on this repository."*
   - *"Generate the initial .agents/codebase-map.md blueprint."*
 - **What happens**: The agent scans directory trees, identifies frameworks and entry points, and populates all 15 sections according to the template.
 
 ### `update`
 - **When to use**: After finishing manual git changes or pulling commits from teammates.
 - **Example Prompts**:
-  - *"blublu update"*
+  - *"bluarc update"*
   - *"Sync the codebase map with my recent git changes."*
 - **What happens**: The agent inspects `git status` and `git diff`, updating only the modified rows, schemas, or routes.
 
 ### `rebuild`
 - **When to use**: After major framework migrations or extensive directory restructuring.
 - **Example Prompts**:
-  - *"blublu rebuild"*
+  - *"bluarc rebuild"*
   - *"Re-scan the full project and regenerate the blueprint from scratch."*
 - **What happens**: The agent re-analyzes every source module, resets statuses to `[Verified]`, and rewrites the complete map.
 
 ### `validate`
 - **When to use**: Periodic quality check or pre-merge validation.
 - **Example Prompts**:
-  - *"blublu validate"*
+  - *"bluarc validate"*
   - *"Check if our codebase map has any broken file paths or stale modules."*
 - **What happens**: The agent verifies every path against the filesystem, flags orphaned directories, repairs discrepancies, and outputs a validation report with the Verification Ratio.
 
 ### `impact [module]`
 - **When to use**: Before refactoring a critical component or deleting legacy code.
 - **Example Prompts**:
-  - *"blublu impact src/modules/auth"*
+  - *"bluarc impact src/modules/auth"*
   - *"What is the blast radius if I modify the User module?"*
 - **What happens**: The agent inspects the `Module Registry`, `Dependency Mapping`, and `Main Data Flows`, listing all downstream modules, routes, and external services that could break.
 
 ### `status`
 - **When to use**: Quick health check of the architectural memory.
 - **Example Prompts**:
-  - *"blublu status"*
+  - *"bluarc status"*
   - *"Show me the current codebase map health."*
 - **What happens**: The agent reports the last updated date, total tracked modules, verification percentage, and current health rating (`Healthy`, `Drift Detected`, or `Needs Rebuild`).
 
@@ -102,15 +102,15 @@ To ensure the blueprint remains fast to read and token-efficient across hundreds
 
 ### Issue: The agent claims a file exists in the blueprint, but it was moved or deleted.
 - **Cause**: The file was modified outside of an agent session without running an update.
-- **Fix**: Run prompt: *"blublu validate"*. The agent will scan the filesystem, detect the missing file, locate the new path, and repair the blueprint.
+- **Fix**: Run prompt: *"bluarc validate"*. The agent will scan the filesystem, detect the missing file, locate the new path, and repair the blueprint.
 
 ### Issue: Git merge conflict in `.agents/codebase-map.md`.
 - **Cause**: Two branches updated the blueprint concurrently.
-- **Fix**: Accept either version (or combine rows in Section 5), then instruct the agent: *"blublu update"*. The agent will resolve the table rows against the current working tree.
+- **Fix**: Accept either version (or combine rows in Section 5), then instruct the agent: *"bluarc update"*. The agent will resolve the table rows against the current working tree.
 
 ### Issue: The blueprint is growing too large (> 3,000 tokens).
 - **Cause**: Too many detailed subroutines or data flows recorded.
-- **Fix**: Prompt: *"blublu rebuild with Level 2 balanced depth focus"*. The agent will consolidate micro-details into concise module responsibilities.
+- **Fix**: Prompt: *"bluarc rebuild with Level 2 balanced depth focus"*. The agent will consolidate micro-details into concise module responsibilities.
 
 ---
 
@@ -148,53 +148,53 @@ python scripts/validate-blueprint.py
 - If a diagram is invalid, the validator automatically prints a **Fallback Relationship Table** recommendation in Markdown so you can replace the broken diagram immediately.
 
 ### D. GitHub Actions CI Integration
-blublu ships with two official GitHub Actions workflows in `.github/workflows/`:
-1. `blublu-validate.yml`: Runs on push and PR to ensure blueprint syntax, table structure, and referenced files are valid.
-2. `blublu-architecture-check.yml`: Analyzes PR file deltas and posts a warning annotation if code files were changed without synchronizing `.agents/codebase-map.md`.
+bluarc ships with two official GitHub Actions workflows in `.github/workflows/`:
+1. `bluarc-validate.yml`: Runs on push and PR to ensure blueprint syntax, table structure, and referenced files are valid.
+2. `bluarc-architecture-check.yml`: Analyzes PR file deltas and posts a warning annotation if code files were changed without synchronizing `.agents/codebase-map.md`.
 
 ---
 
 ## 6. v1.2.0 Distributed Architecture & Automation Tooling
 
-Version 1.2.0 introduces the unified `blublu` CLI, multi-file (distributed) blueprint support, and a background filesystem watcher.
+Version 1.2.0 introduces the unified `bluarc` CLI, multi-file (distributed) blueprint support, and a background filesystem watcher.
 
-### A. Unified CLI: `blublu`
+### A. Unified CLI: `bluarc`
 
-The `blublu` command is the primary interface for all blublu operations from your terminal. Cross-platform launchers are included:
+The `bluarc` command is the primary interface for all bluarc operations from your terminal. Cross-platform launchers are included:
 
 | Platform | Launcher |
 |---|---|
-| Linux / macOS | `scripts/blublu` (POSIX shell wrapper) |
-| Windows PowerShell | `scripts/blublu.ps1` |
-| Windows CMD | `scripts/blublu.cmd` |
-| Direct Python | `python scripts/blublu.py <command>` |
+| Linux / macOS | `scripts/bluarc` (POSIX shell wrapper) |
+| Windows PowerShell | `scripts/bluarc.ps1` |
+| Windows CMD | `scripts/bluarc.cmd` |
+| Direct Python | `python scripts/bluarc.py <command>` |
 
 #### Commands
 
 ```bash
 # Initialize blueprint (single-file mode, default)
-blublu init [--path <project-dir>]
+bluarc init [--path <project-dir>]
 
 # Initialize with distributed sub-blueprint support
-blublu init --distributed [--path <project-dir>]
+bluarc init --distributed [--path <project-dir>]
 
 # Show current blueprint health, mode, and stats
-blublu status [--path <project-dir>] [--format json]
+bluarc status [--path <project-dir>] [--format json]
 
 # Validate blueprint structure, paths, and sub-blueprints
-blublu validate [--path <project-dir>] [--check-files] [--check-staleness] [--strict] [--format json]
+bluarc validate [--path <project-dir>] [--check-files] [--check-staleness] [--strict] [--format json]
 
 # Migrate a single-file blueprint to distributed mode
-blublu migrate --to-distributed [--path <project-dir>]
+bluarc migrate --to-distributed [--path <project-dir>]
 
 # Start the background filesystem watcher (debounced change detection)
-blublu watch [--path <project-dir>] [--debounce <ms>] [--interval <seconds>]
+bluarc watch [--path <project-dir>] [--debounce <ms>] [--interval <seconds>]
 
 # Stop the background watcher
-blublu stop [--path <project-dir>]
+bluarc stop [--path <project-dir>]
 
 # Generate read-only architecture diagram (SVG, DOT, or Mermaid)
-blublu visualize [--path <project-dir>] [--format svg|dot|mermaid] [--output <file_path>]
+bluarc visualize [--path <project-dir>] [--format svg|dot|mermaid] [--output <file_path>]
 ```
 
 #### Global Options
@@ -249,33 +249,33 @@ User prompt: "Add rate limiting to the API checkout route"
 
 ```bash
 # Migrate an existing single-file project
-blublu migrate --to-distributed --path /your/project
+bluarc migrate --to-distributed --path /your/project
 
 # Verify the migration result
-blublu validate --path /your/project --check-files --strict
+bluarc validate --path /your/project --check-files --strict
 ```
 
 ---
 
-### C. Background Filesystem Watcher (`blublu watch`)
+### C. Background Filesystem Watcher (`bluarc watch`)
 
 The watcher monitors your project directory continuously and writes pending change events to `.agents/.pending-changes.json` for the agent to consume at the start of the next session.
 
 ```bash
 # Start watcher with 500ms debounce (default)
-blublu watch
+bluarc watch
 
 # Custom debounce: 1000ms, polling every 5 seconds
-blublu watch --debounce 1000 --interval 5
+bluarc watch --debounce 1000 --interval 5
 
 # Stop the background watcher process
-blublu stop
+bluarc stop
 ```
 
 **What it tracks:**
 - New, modified, deleted, and renamed source files.
 - Ignores: `node_modules/`, `vendor/`, `.git/`, `dist/`, `build/`, `coverage/`, `.next/`, `.cache/`, `__pycache__/`.
-- PID file: `.agents/.blublu.pid` (auto-cleaned on stop).
+- PID file: `.agents/.bluarc.pid` (auto-cleaned on stop).
 - Output: `.agents/.pending-changes.json` (read by agent at session start; excluded from git via `.gitignore`).
 
 > [!NOTE]
@@ -285,29 +285,29 @@ blublu stop
 
 ### D. CI/CD Validation with v1.2.0 Distributed Support
 
-The existing GitHub Actions workflows (`blublu-validate.yml`, `blublu-architecture-check.yml`) automatically handle both single-file and distributed modes — no CI configuration changes are required when migrating a project to distributed mode.
+The existing GitHub Actions workflows (`bluarc-validate.yml`, `bluarc-architecture-check.yml`) automatically handle both single-file and distributed modes — no CI configuration changes are required when migrating a project to distributed mode.
 
 ---
 
-### E. Architecture Visualization (`blublu visualize`)
+### E. Architecture Visualization (`bluarc visualize`)
 
 Generate standalone, read-only architecture diagrams directly from `.agents/codebase-map.md` (and any registered sub-blueprints) without external Python dependencies:
 
 ```bash
 # Generate default SVG diagram at ./.agents/architecture.svg
-blublu visualize
+bluarc visualize
 
 # Target a specific project directory
-blublu visualize --path /your/project
+bluarc visualize --path /your/project
 
 # Export Graphviz DOT syntax (for rendering high-res PNG via dot -Tpng)
-blublu visualize --format dot --output docs/architecture.dot
+bluarc visualize --format dot --output docs/architecture.dot
 
 # Export standalone Mermaid flowchart (.mmd)
-blublu visualize --format mermaid --output docs/architecture.mmd
+bluarc visualize --format mermaid --output docs/architecture.mmd
 
 # Exclude domain sub-blueprints (Level 1 only)
-blublu visualize --no-sub-blueprints
+bluarc visualize --no-sub-blueprints
 ```
 
 **Color coding (Verification Status):**

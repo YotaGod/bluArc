@@ -1,13 +1,13 @@
-# Contributing to blublu
+# Contributing to bluarc
 
-Thank you for your interest in improving **blublu — AI Codebase Memory & Architecture Tracking System**! We welcome contributions from developers, researchers, and AI agent engineers.
+Thank you for your interest in improving **bluarc — AI Codebase Memory & Architecture Tracking System**! We welcome contributions from developers, researchers, and AI agent engineers.
 
 ---
 
 ## Code of Conduct & Contribution Philosophy
 
-- **Respect the Ground Truth**: In blublu, source code on disk is always the ultimate truth. Contributions to documentation, skills, or rules must reflect verifiable implementation realities.
-- **Token Efficiency First**: Every rule, reference, or prompt added to blublu is read by AI agents on repeated invocations. We prioritize concise, dense, high-signal information over verbose prose.
+- **Respect the Ground Truth**: In bluarc, source code on disk is always the ultimate truth. Contributions to documentation, skills, or rules must reflect verifiable implementation realities.
+- **Token Efficiency First**: Every rule, reference, or prompt added to bluarc is read by AI agents on repeated invocations. We prioritize concise, dense, high-signal information over verbose prose.
 - **Non-Destructive Operations**: Never introduce scripts or agent commands that execute destructive git operations (`git reset --hard`, `git clean -fd`) or leak sensitive environment keys.
 
 ---
@@ -23,7 +23,7 @@ If you encounter an issue where an agent misinterprets a rule, generates invalid
   - The unexpected blueprint output or validation error.
 
 ### 2. Enhancing Skills & Operational References
-All agent skills reside in `skills/blublu/`. When proposing changes to `SKILL.md` or files in `references/`:
+All agent skills reside in `skills/bluarc/`. When proposing changes to `SKILL.md` or files in `references/`:
 - Maintain valid Agent Skills Open Standard YAML frontmatter in `SKILL.md`.
 - Keep rules deterministic and unambiguous for LLM reasoning engines.
 - Ensure all 15 sections of the blueprint template remain backward-compatible.
@@ -41,8 +41,8 @@ We welcome additional installers or sidecar hooks for emerging agent platforms:
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/your-username/blublu.git
-   cd blublu
+   git clone https://github.com/your-username/bluArc.git
+   cd bluarc
    ```
 
 2. **Verify Integrity of Skill Files**:

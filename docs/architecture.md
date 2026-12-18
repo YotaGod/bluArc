@@ -1,28 +1,28 @@
-# Technical Architecture: blublu
+# Technical Architecture: bluarc
 
-This document provides a deep dive into the engineering principles, architectural memory models, state machines, and diff synchronization mechanics underpinning **blublu**.
+This document provides a deep dive into the engineering principles, architectural memory models, state machines, and diff synchronization mechanics underpinning **bluarc**.
 
 ---
 
 ## 1. Design Philosophy
 
-blublu was conceived to bridge the gap between volatile agent context windows and persistent software architectures. It adheres to three foundational tenets:
+bluarc was conceived to bridge the gap between volatile agent context windows and persistent software architectures. It adheres to three foundational tenets:
 
 ### A. Source Code Is the Ground Truth
-Documentation frequently rots when divorced from code. In blublu:
+Documentation frequently rots when divorced from code. In bluarc:
 - No architectural assertion exists in `.agents/codebase-map.md` without corresponding files, functions, or configurations on disk.
 - If code and blueprint disagree, the agent treats the code as truth and patches the blueprint.
 - Guesses or speculative plans are strictly segregated via verification statuses until confirmed.
 
 ### B. Token Efficiency & Cognitive Signal
-Context windows are expensive and bounded. blublu treats tokens as a finite budget:
+Context windows are expensive and bounded. bluarc treats tokens as a finite budget:
 - Every section is formatted in high-density, parse-friendly Markdown (tables, concise bullet points, directed Mermaid graphs).
 - Micro-implementation details (private methods, local variables, styling rules) are filtered out.
 - The blueprint is structured so an agent can quickly ingest high-level architecture in under 1,500 tokens.
 
 ### C. Non-Destructive Operation
 Operating as an autonomous agent layer requires stringent safety boundaries:
-- blublu never performs destructive version control actions (e.g. `git reset --hard`, `git clean -fd`, `git restore .`).
+- bluarc never performs destructive version control actions (e.g. `git reset --hard`, `git clean -fd`, `git restore .`).
 - All architectural state is contained entirely in `.agents/codebase-map.md`, preventing clutter across source folders.
 - Credentials, private tokens, and environment secrets are strictly redacted.
 
@@ -30,7 +30,7 @@ Operating as an autonomous agent layer requires stringent safety boundaries:
 
 ## 2. The Three-Tier Architectural Memory Model
 
-blublu models codebase memory across three hierarchical layers of abstraction:
+bluarc models codebase memory across three hierarchical layers of abstraction:
 
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -89,7 +89,7 @@ stateDiagram-v2
 ## 4. Git-Aware Diff Engine & Fallback Synchronization
 
 ### A. Git-Aware Incremental Engine
-Rather than recursively walking the entire project tree on every task, blublu utilizes the local Git index to detect changes in milliseconds:
+Rather than recursively walking the entire project tree on every task, bluarc utilizes the local Git index to detect changes in milliseconds:
 
 ```
 [Agent Completes Code Task]
@@ -126,22 +126,22 @@ When running in environments where Git is not initialized or the `git` binary is
 
 ## 5. Language-Agnostic Design Principles
 
-blublu was deliberately architected without coupling to any specific programming language, compiler toolchain, or framework ecosystem. Its memory model abstracts software repositories using universal computer science constructs:
+bluarc was deliberately architected without coupling to any specific programming language, compiler toolchain, or framework ecosystem. Its memory model abstracts software repositories using universal computer science constructs:
 
 1. **Topological Invariance**: Regardless of whether a project is written in Go, Rust, Python, PHP, C#, Java, TypeScript, or Dart, all production codebases organize code into entry points, module boundaries, directory trees, and external integrations.
-2. **Standard Manifest Agnosticism**: blublu identifies dependencies and configurations by inspecting root manifests (`package.json`, `Cargo.toml`, `go.mod`, `composer.json`, `pyproject.toml`, `pom.xml`, `build.gradle`, etc.) rather than parsing language-specific ASTs.
+2. **Standard Manifest Agnosticism**: bluarc identifies dependencies and configurations by inspecting root manifests (`package.json`, `Cargo.toml`, `go.mod`, `composer.json`, `pyproject.toml`, `pom.xml`, `build.gradle`, etc.) rather than parsing language-specific ASTs.
 3. **Demonstrator Fixtures vs. Language Scope**: The fixtures supplied in `tests/fixtures/` (`simple-node-app`, `laravel-app`, and `react-app`) serve as concrete demonstrations of distinct **architectural paradigms**:
    - `simple-node-app`: Minimalist Layered REST API (Controller -> Service -> Data).
    - `laravel-app`: Enterprise Server-Side MVC (Router -> Controller -> Eloquent Model -> Database Migrations).
    - `react-app`: Client-Side Single Page Application (DOM Mount -> View Shell -> Presentational Components -> Stateful Hooks).
 
-An AI agent using blublu can map an idiomatic Go microservice, a high-performance Rust CLI, or a Spring Boot enterprise service using the exact same 15-section blueprint schema.
+An AI agent using bluarc can map an idiomatic Go microservice, a high-performance Rust CLI, or a Spring Boot enterprise service using the exact same 15-section blueprint schema.
 
 ---
 
 ## 6. Known Technical Limitations & Mitigations (v1.0)
 
-As of version 1.0.0, the blublu architecture operates within three recognized constraints:
+As of version 1.0.0, the bluarc architecture operates within three recognized constraints:
 
 ### A. Monorepos with > 50 Modules (Token Budget Pressure)
 - **Constraint**: In very large enterprise monorepos (e.g. 50+ microservices or independent shared libraries), recording every discrete module in a single `.agents/codebase-map.md` table can generate 3,000–4,000 tokens of documentation, consuming context budget before task execution begins.
@@ -149,12 +149,12 @@ As of version 1.0.0, the blublu architecture operates within three recognized co
 - **Planned Resolution (v1.2.0)**: Implementation of a hierarchical multi-blueprint architecture (`.agents/sub-blueprints/`) where a root map points to isolated module maps loaded on demand.
 
 ### B. Fallback Scanning Latency in Non-Git Environments
-- **Constraint**: The incremental update engine relies on Git index diffing (`git status --short`, `git diff --stat`) for sub-second change detection. In non-git environments, blublu must crawl directory trees and inspect filesystem modification timestamps.
+- **Constraint**: The incremental update engine relies on Git index diffing (`git status --short`, `git diff --stat`) for sub-second change detection. In non-git environments, bluarc must crawl directory trees and inspect filesystem modification timestamps.
 - **Mitigation in v1.0**: Scans are bounded by strict ignore rules (excluding `node_modules`, `vendor`, `target`, `.cache`, build outputs) to minimize I/O overhead.
 
 ### C. Mermaid Diagram AST Handling by Variable-Capacity LLMs
 - **Constraint**: Section 6 structures dependency topologies via Mermaid (`graph TD`). While frontier models (Claude 3.5 Sonnet, Gemini 1.5 Pro, GPT-4o) reliably manipulate Mermaid graphs, smaller or distilled models with limited visual reasoning can produce syntax errors (such as unquoted node brackets or broken arrow syntax).
-- **Mitigation in v1.0**: blublu enforces strict Mermaid node quoting and connection guidelines in `mapping-rules.md`.
+- **Mitigation in v1.0**: bluarc enforces strict Mermaid node quoting and connection guidelines in `mapping-rules.md`.
 
 ---
 
@@ -230,33 +230,33 @@ Distributed mode is strictly **opt-in**. Projects using v1.0 or v1.1 single-file
 
 ```
 scripts/
-├── blublu.py              ← Core Python engine (init, status, validate, migrate, watch, stop, drift, analyze, dependencies, visualize)
+├── bluarc.py              ← Core Python engine (init, status, validate, migrate, watch, stop, drift, analyze, dependencies, visualize)
 ├── watcher.py             ← Standalone background watcher daemon (debounce, PID, event queue)
 ├── scanner.py             ← Git/filesystem dual-mode change detector (from v1.1.0)
 ├── validate-blueprint.py  ← Standalone validator (from v1.0.0, updated through v2.0.0)
 ├── graph_export.py        ← Machine-readable JSON/YAML architecture graph exporter (derived view)
 ├── visualizer.py          ← Pure-stdlib SVG / DOT / Mermaid architecture visualizer (derived view)
 │
-├── blublu                 ← POSIX shell launcher (Linux/macOS)
-├── blublu.ps1             ← PowerShell launcher (Windows)
-└── blublu.cmd             ← CMD launcher (Windows legacy)
+├── bluarc                 ← POSIX shell launcher (Linux/macOS)
+├── bluarc.ps1             ← PowerShell launcher (Windows)
+└── bluarc.cmd             ← CMD launcher (Windows legacy)
 ```
 
 ### B. Watcher Internals
 
 The watcher (`scripts/watcher.py`) operates as a background daemon:
-- Spawned via `blublu watch`; PID written to `.agents/.blublu.pid`.
+- Spawned via `bluarc watch`; PID written to `.agents/.bluarc.pid`.
 - Polls the project directory on a configurable interval (default: 3 seconds).
 - Uses debouncing (default: 500ms) to avoid flooding on rapid saves.
 - Writes accumulated events to `.agents/.pending-changes.json` atomically.
-- Terminated gracefully via `blublu stop` (SIGTERM on POSIX, `taskkill` on Windows).
+- Terminated gracefully via `bluarc stop` (SIGTERM on POSIX, `taskkill` on Windows).
 - Respects the same ignore list as `scanner.py`: `node_modules/`, `vendor/`, `.git/`, `dist/`, `build/`, `coverage/`, `.next/`, `.cache/`, `__pycache__/`.
 
 ---
 
 ## 9. Architecture Visualization Engine (Derived Views)
 
-The visualizer (`scripts/visualizer.py`, invoked via `blublu visualize`) generates standalone visual artifacts in **SVG** (`.svg`), **Graphviz DOT** (`.dot`), and **Mermaid** (`.mmd`) formats using only the Python 3 standard library.
+The visualizer (`scripts/visualizer.py`, invoked via `bluarc visualize`) generates standalone visual artifacts in **SVG** (`.svg`), **Graphviz DOT** (`.dot`), and **Mermaid** (`.mmd`) formats using only the Python 3 standard library.
 
 ### Derived View Principle (Read-Only)
 - **Single Source of Truth**: `.agents/codebase-map.md` (and registered `.agents/sub-blueprints/*.md`) remain the **only** canonical source of architectural truth.

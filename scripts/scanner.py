@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-blublu v1.1.0 — Advanced Filesystem & Git Fallback Scanner
+bluarc v1.1.0 — Advanced Filesystem & Git Fallback Scanner
 Detects modified, added, and deleted files across Git-enabled and non-Git repositories.
 Provides fast filesystem metadata caching to detect changes when Git is unavailable.
 
@@ -293,7 +293,7 @@ def scan_changes(project_root: str = ".", save_cache: bool = True) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="blublu v1.1.0 Change Scanner (Git + Filesystem Fallback)"
+        description="bluarc v1.1.0 Change Scanner (Git + Filesystem Fallback)"
     )
     parser.add_argument(
         "--path",
@@ -320,7 +320,7 @@ def main():
         print(json.dumps(results, indent=2))
     else:
         print("=" * 60)
-        print(f" blublu Change Scanner — Mode: {results['mode']}")
+        print(f" bluarc Change Scanner — Mode: {results['mode']}")
         print("=" * 60)
         print(f"Total Changes Detected: {len(results['all_changed'])}")
         print(f"  - Added:    {len(results['added'])}")

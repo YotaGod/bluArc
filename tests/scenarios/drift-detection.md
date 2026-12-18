@@ -1,9 +1,9 @@
 # Test Scenarios: Architecture Drift Detection (v2.0.0)
 
-This document defines test scenarios for the `--check-drift` flag introduced in blublu v2.0.0.
+This document defines test scenarios for the `--check-drift` flag introduced in bluarc v2.0.0.
 
 **Command**: `python scripts/validate-blueprint.py --path <blueprint> --check-drift [--drift-exceptions <modules>]`
-**CLI shortcut**: `python scripts/blublu.py drift --path <dir>`
+**CLI shortcut**: `python scripts/bluarc.py drift --path <dir>`
 
 **Safety Guarantee**: ALL drift detection is READ-ONLY. Blueprint files are NEVER modified automatically.
 
@@ -31,7 +31,7 @@ python scripts/validate-blueprint.py \
 [!!] [Confirmed Drift] UserService
      Path: src/services
      Changed: src/services/userService.js
-     Recommendation: Update blueprint for 'UserService' — structural/interface changes detected. Run: blublu update
+     Recommendation: Update blueprint for 'UserService' — structural/interface changes detected. Run: bluarc update
 ```
 
 **Pass Criteria**:

@@ -1,6 +1,6 @@
 # Domain Blueprint: Order [Level 2]
 
-> **blublu Architecture Level**: Level 2 — Domain Architecture
+> **bluarc Architecture Level**: Level 2 — Domain Architecture
 > Load this file ONLY when working on the Order domain. Do NOT load all sub-blueprints simultaneously.
 
 ---
@@ -84,6 +84,6 @@ graph TD
 ## 7. Mapping Health
 
 - **Last Updated**: 2026-11-27
-- **Agent / Tool**: blublu v2.0.0 (blublu)
+- **Agent / Tool**: bluarc v2.0.0 (bluarc)
 - **Verification Ratio**: 6/7 modules verified (86%)
 - **Health**: Healthy

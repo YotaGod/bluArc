@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-blublu (blublu) v2.0.0 — Unified CLI Engine
+bluarc v2.0.0 — Unified CLI Engine
 Autonomous codebase memory management, validation, status reporting, migration,
 drift detection, dependency analysis, module inspection, and filesystem watcher.
 
 New in v2.0.0:
-  blublu drift      -- Classify architecture drift per module (4 categories)
-  blublu analyze    -- Show hierarchical context for a specific module (L1→L3)
-  blublu dependencies -- Display dependency map for a module or entire project
-  blublu watch --scope <domain> -- Domain-scoped filesystem monitoring
+  bluarc drift      -- Classify architecture drift per module (4 categories)
+  bluarc analyze    -- Show hierarchical context for a specific module (L1→L3)
+  bluarc dependencies -- Display dependency map for a module or entire project
+  bluarc watch --scope <domain> -- Domain-scoped filesystem monitoring
 
 Dependencies: Pure Python 3 standard library.
 """
@@ -71,7 +71,7 @@ def cmd_init(args):
     blueprint.parent.mkdir(parents=True, exist_ok=True)
     proj_name = root.name
 
-    template_file = CURRENT_DIR / ".." / "skills" / "blublu" / "references" / "blueprint-template.md"
+    template_file = CURRENT_DIR / ".." / "skills" / "bluarc" / "references" / "blueprint-template.md"
     content = ""
     if template_file.is_file():
         raw_text = template_file.read_text(encoding="utf-8")
@@ -83,7 +83,7 @@ def cmd_init(args):
     if not content:
         content = f"""# Codebase Blueprint: {proj_name}
 
-> Auto-generated and maintained by **blublu (blublu)**. Source code is the ultimate truth.
+> Auto-generated and maintained by **bluarc**. Source code is the ultimate truth.
 
 ---
 
@@ -158,13 +158,13 @@ graph TD
 ---
 
 ## 14. Recent Architectural Changes
-- **{datetime.now(timezone.utc).strftime('%Y-%m-%d')}**: Initialized blublu architectural blueprint.
+- **{datetime.now(timezone.utc).strftime('%Y-%m-%d')}**: Initialized bluarc architectural blueprint.
 
 ---
 
 ## 15. Mapping Health
 - **Last Updated**: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}
-- **Agent / Tool**: blublu v2.0.0
+- **Agent / Tool**: bluarc v2.0.0
 - **Health Status**: Healthy
 - **Total Tracked Modules**: 0
 - **Verification Ratio**: 100%
@@ -196,12 +196,12 @@ def cmd_status(args):
     sub_dir = get_sub_blueprints_dir(root)
 
     print("=" * 60)
-    print(" blublu v2.0.0 — Architecture Status")
+    print(" bluarc v2.0.0 — Architecture Status")
     print("=" * 60)
     print(f"Project Root:       {root}")
 
     if not blueprint.is_file():
-        print(f"Blueprint:          MISSING (Run 'blublu init' to create)")
+        print(f"Blueprint:          MISSING (Run 'bluarc init' to create)")
         print("=" * 60)
         return 1
 
@@ -253,7 +253,7 @@ def cmd_status(args):
             except Exception:
                 print("Background Watcher: STOPPED")
         else:
-            print("Background Watcher: STOPPED (Run 'blublu watch' to start)")
+            print("Background Watcher: STOPPED (Run 'bluarc watch' to start)")
 
         pending_file = watcher.get_pending_file(root)
         if pending_file.is_file():
@@ -365,7 +365,7 @@ def cmd_migrate(args):
         sub_content = f"""# Domain Blueprint: {domain.capitalize()}
 
 > Parent Index: `../codebase-map.md`
-> Maintained by **blublu (blublu)**.
+> Maintained by **bluarc**.
 
 ---
 
@@ -454,7 +454,7 @@ def cmd_stop(args):
 
     stopped = watcher.stop_watcher(root)
     if stopped:
-        print("✔ blublu background watcher stopped.")
+        print("✔ bluarc background watcher stopped.")
     else:
         print("No active watcher process was running.")
     return 0
@@ -536,7 +536,7 @@ def cmd_drift(args):
         report = drift_result["drift_report"]
         summary = drift_result["summary"]
         print("=" * 60)
-        print(" Architecture Drift Report (blublu v2.0.0)")
+        print(" Architecture Drift Report (bluarc v2.0.0)")
         print("=" * 60)
         print(f"Confirmed Drift:          {summary['confirmed']}")
         print(f"Potential Drift:          {summary['potential']}")
@@ -575,7 +575,7 @@ def cmd_analyze(args):
     module_name = getattr(args, "module_name", "").strip()
 
     if not module_name:
-        print("[ERR] Please provide a module name: blublu analyze <module-name>", file=sys.stderr)
+        print("[ERR] Please provide a module name: bluarc analyze <module-name>", file=sys.stderr)
         return 1
 
     if not blueprint.is_file():
@@ -647,7 +647,7 @@ def cmd_analyze(args):
             print(f"  → Full domain context: {l2_file.relative_to(root)}")
         else:
             print(f"\n[Level 2] '{module_name}' not found in any domain sub-blueprint.")
-            print(f"  → No Level 2 file exists yet. Use 'blublu migrate --to-distributed' to create them.")
+            print(f"  → No Level 2 file exists yet. Use 'bluarc migrate --to-distributed' to create them.")
 
     # Level 3: Check for module-level blueprint
     l3_found = False
@@ -804,7 +804,7 @@ def cmd_visualize(args):
             include_sub_blueprints=not args.no_sub_blueprints,
         )
         print("=" * 60)
-        print(" blublu v2.0.0 — Architecture Visualizer")
+        print(" bluarc v2.0.0 — Architecture Visualizer")
         print("=" * 60)
         print(f"Project:      {res['project_name']}")
         print(f"Nodes:        {res['node_count']} modules")
@@ -822,8 +822,8 @@ def cmd_visualize(args):
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="blublu",
-        description="blublu v2.0.0 — AI Codebase Memory & Architecture Tracking CLI",
+        prog="bluarc",
+        description="bluarc v2.0.0 — AI Codebase Memory & Architecture Tracking CLI",
     )
     subparsers = parser.add_subparsers(dest="subcommand", help="Available subcommands")
 

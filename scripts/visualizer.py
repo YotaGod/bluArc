@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-blublu v2.0.0 - Architecture Visualizer Engine
+bluarc v2.0.0 - Architecture Visualizer Engine
 Generates standalone SVG diagrams, Graphviz DOT files, and Mermaid MMD files
-from blublu architecture blueprints and dependency maps.
+from bluarc architecture blueprints and dependency maps.
 
 Dependencies: Pure Python 3 standard library (xml.etree.ElementTree, json, math).
 No external pip packages required.
@@ -322,7 +322,7 @@ def generate_svg(graph_data: dict) -> str:
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     svg_lines.append('  <!-- Header -->')
     svg_lines.append(f'  <text x="60" y="46" font-size="22" font-weight="700" fill="#0F172A">{escape_xml(project_name)}</text>')
-    svg_lines.append(f'  <text x="60" y="70" font-size="13" fill="#64748B">blublu v2.0.0 Architecture Map • '
+    svg_lines.append(f'  <text x="60" y="70" font-size="13" fill="#64748B">bluarc v2.0.0 Architecture Map • '
                      f'{len(nodes)} modules • {len(edges_to_draw)} dependencies • Generated {timestamp}</text>')
 
     # Header Divider Line
@@ -712,7 +712,7 @@ def export_visualization(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="blublu Architecture Visualizer Engine — Generate SVG, DOT, or Mermaid diagrams."
+        description="bluarc Architecture Visualizer Engine — Generate SVG, DOT, or Mermaid diagrams."
     )
     parser.add_argument("--path", default=".", help="Project directory or blueprint path")
     parser.add_argument("--format", choices=["svg", "dot", "mermaid"], default="svg", help="Output format (default: svg)")
@@ -729,7 +729,7 @@ def main():
             include_sub_blueprints=not args.no_sub_blueprints,
         )
         print("=" * 60)
-        print(" blublu v2.0.0 — Architecture Visualizer")
+        print(" bluarc v2.0.0 — Architecture Visualizer")
         print("=" * 60)
         print(f"Project:      {res['project_name']}")
         print(f"Nodes:        {res['node_count']} modules")

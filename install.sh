@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# blublu v2.0 - Universal Cross-Platform Installer (Linux & macOS)
+# bluarc v2.0 - Universal Cross-Platform Installer (Linux & macOS)
 # Installs persistent architectural memory skill and CLI for AI coding agents.
 # ==============================================================================
 
@@ -49,22 +49,23 @@ AGENT="all"
 CUSTOM_TARGET_DIR=""
 DRY_RUN=false
 UPGRADE=false
-REPO_RAW_BASE="https://raw.githubusercontent.com/YotaGod/bludoc/main"
+REPO_RAW_BASE="https://raw.githubusercontent.com/YotaGod/bluArc/main"
 
-SKILL_REL_DIR="skills/blublu"
+SKILL_REL_DIR="skills/bluarc"
 SKILL_FILES=(
     "SKILL.md"
     "references/blueprint-template.md"
+    "references/sub-blueprint-template.md"
     "references/mapping-rules.md"
     "references/update-rules.md"
     "references/validation-rules.md"
 )
 
 CLI_FILES=(
-    "scripts/blublu"
-    "scripts/blublu.cmd"
-    "scripts/blublu.ps1"
-    "scripts/blublu.py"
+    "scripts/bluarc"
+    "scripts/bluarc.cmd"
+    "scripts/bluarc.ps1"
+    "scripts/bluarc.py"
     "scripts/validate-blueprint.py"
     "scripts/scanner.py"
     "scripts/watcher.py"
@@ -74,7 +75,7 @@ CLI_FILES=(
 
 show_help() {
     cat << EOF
-${COLOR_BOLD}blublu v2.0 Installer${COLOR_RESET} - AI Codebase Memory System
+${COLOR_BOLD}bluarc v2.0 Installer${COLOR_RESET} - AI Codebase Memory System
 
 ${COLOR_BOLD}USAGE:${COLOR_RESET}
     curl -fsSL ${REPO_RAW_BASE}/install.sh | bash
@@ -125,7 +126,7 @@ while [ $# -gt 0 ]; do
 done
 
 printf "\n${COLOR_CYAN}==========================================================${COLOR_RESET}\n"
-printf "${COLOR_CYAN}          blublu v2.0 - AI Codebase Memory System         ${COLOR_RESET}\n"
+printf "${COLOR_CYAN}          bluarc v2.0 - AI Codebase Memory System         ${COLOR_RESET}\n"
 printf "${COLOR_CYAN}==========================================================${COLOR_RESET}\n\n"
 
 # Source detection
@@ -182,8 +183,8 @@ fetch_or_copy_file() {
 
 # 1. Install CLI
 HOME_DIR="${HOME:-~}"
-CLI_BIN_DIR="${HOME_DIR}/.blublu/bin"
-log_info "Installing blublu CLI to: ${CLI_BIN_DIR}"
+CLI_BIN_DIR="${HOME_DIR}/.bluarc/bin"
+log_info "Installing bluarc CLI to: ${CLI_BIN_DIR}"
 mkdir -p "$CLI_BIN_DIR"
 
 for cli_file in "${CLI_FILES[@]}"; do
@@ -197,11 +198,11 @@ log_success "CLI tools installed to ${CLI_BIN_DIR}"
 # Add CLI_BIN_DIR to PATH in shell profile if missing
 add_to_path() {
     local profile_file="$1"
-    local export_line="export PATH=\"\$HOME/.blublu/bin:\$PATH\""
+    local export_line="export PATH=\"\$HOME/.bluarc/bin:\$PATH\""
     if [ -f "$profile_file" ]; then
-        if ! grep -qF ".blublu/bin" "$profile_file"; then
-            printf "\n# blublu CLI\n%s\n" "$export_line" >> "$profile_file"
-            log_success "Added blublu to PATH in $profile_file"
+        if ! grep -qF ".bluarc/bin" "$profile_file"; then
+            printf "\n# bluarc CLI\n%s\n" "$export_line" >> "$profile_file"
+            log_success "Added bluarc to PATH in $profile_file"
         fi
     fi
 }
@@ -217,31 +218,31 @@ else
         case "$AGENT" in
             all)
                 INSTALL_DIRS+=(
-                    "$HOME_DIR/.agents/skills/blublu"
-                    "$HOME_DIR/.claude/skills/blublu"
-                    "$HOME_DIR/.gemini/antigravity/skills/blublu"
+                    "$HOME_DIR/.agents/skills/bluarc"
+                    "$HOME_DIR/.claude/skills/bluarc"
+                    "$HOME_DIR/.gemini/antigravity/skills/bluarc"
                 )
                 ;;
             codex)
-                INSTALL_DIRS+=("$HOME_DIR/.agents/skills/blublu")
+                INSTALL_DIRS+=("$HOME_DIR/.agents/skills/bluarc")
                 ;;
             claude)
-                INSTALL_DIRS+=("$HOME_DIR/.claude/skills/blublu")
+                INSTALL_DIRS+=("$HOME_DIR/.claude/skills/bluarc")
                 ;;
             antigravity)
-                INSTALL_DIRS+=("$HOME_DIR/.gemini/antigravity/skills/blublu")
+                INSTALL_DIRS+=("$HOME_DIR/.gemini/antigravity/skills/bluarc")
                 ;;
         esac
     fi
     if [ "$SCOPE" = "all" ] || [ "$SCOPE" = "project" ]; then
         if [ -d "./.git" ] || [ -f "./package.json" ] || [ -f "./pyproject.toml" ] || [ "$SCOPE" = "project" ]; then
-            INSTALL_DIRS+=("./skills/blublu")
+            INSTALL_DIRS+=("./skills/bluarc")
         fi
     fi
 fi
 
 for target_dir in "${INSTALL_DIRS[@]}"; do
-    log_info "Installing blublu skill to: ${target_dir}"
+    log_info "Installing bluarc skill to: ${target_dir}"
     for skill_file in "${SKILL_FILES[@]}"; do
         rel_path="${SKILL_REL_DIR}/${skill_file}"
         dest_path="${target_dir}/${skill_file}"
@@ -251,11 +252,11 @@ for target_dir in "${INSTALL_DIRS[@]}"; do
 done
 
 # 3. Bootstrap instructions
-BOOTSTRAP_MARKER_START="<!-- blublu:start -->"
-BOOTSTRAP_MARKER_END="<!-- blublu:end -->"
+BOOTSTRAP_MARKER_START="<!-- bluarc:start -->"
+BOOTSTRAP_MARKER_END="<!-- bluarc:end -->"
 BOOTSTRAP_CONTENT="${BOOTSTRAP_MARKER_START}
-## Codebase Architecture & Memory (blublu v2.0.0)
-This project uses **blublu** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
+## Codebase Architecture & Memory (bluarc v2.0.0)
+This project uses **bluarc** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
 
 ### Mandatory Loading Protocol
 1. **ALWAYS read \`.agents/codebase-map.md\` first** (Level 1 - Global Architecture).
@@ -271,11 +272,11 @@ This project uses **blublu** to maintain persistent architectural memory using a
 - Never auto-apply destructive blueprint changes from drift detection reports.
 
 ### CLI Tools Available
-- \`blublu status\` - Architecture health summary and mode detection.
-- \`blublu validate --check-drift\` - Drift detection across all modules.
-- \`blublu analyze <module>\` - Hierarchical context for a specific module.
-- \`blublu dependencies [--module <name>]\` - Full dependency map.
-- For complete protocols, consult \`skills/blublu/SKILL.md\`.
+- \`bluarc status\` - Architecture health summary and mode detection.
+- \`bluarc validate --check-drift\` - Drift detection across all modules.
+- \`bluarc analyze <module>\` - Hierarchical context for a specific module.
+- \`bluarc dependencies [--module <name>]\` - Full dependency map.
+- For complete protocols, consult \`skills/bluarc/SKILL.md\`.
 ${BOOTSTRAP_MARKER_END}"
 
 apply_bootstrap() {
@@ -294,10 +295,10 @@ apply_bootstrap() {
             !in_block { print $0 }
         ' "$target_file" > "$tmp_file"
         mv "$tmp_file" "$target_file"
-        log_success "Updated blublu instructions in $target_file"
+        log_success "Updated bluarc instructions in $target_file"
     else
         printf "\n\n%s\n" "$BOOTSTRAP_CONTENT" >> "$target_file"
-        log_success "Added blublu instructions to $target_file"
+        log_success "Added bluarc instructions to $target_file"
     fi
 }
 
@@ -318,9 +319,9 @@ else
 fi
 
 printf "\n${COLOR_GREEN}==========================================================${COLOR_RESET}\n"
-printf "${COLOR_GREEN}     [SUCCESS] blublu installation completed!             ${COLOR_RESET}\n"
+printf "${COLOR_GREEN}     [SUCCESS] bluarc installation completed!             ${COLOR_RESET}\n"
 printf "${COLOR_GREEN}==========================================================${COLOR_RESET}\n\n"
 printf "Next Steps:\n"
-printf "  1. Restart your terminal (or run: export PATH=\"\$HOME/.blublu/bin:\$PATH\")\n"
-printf "  2. Run: ${COLOR_CYAN}blublu status${COLOR_RESET}\n"
-printf "  3. In your AI agent, prompt: ${COLOR_CYAN}\"Initialize blublu on this codebase\"${COLOR_RESET}\n\n"
+printf "  1. Restart your terminal (or run: export PATH=\"\$HOME/.bluarc/bin:\$PATH\")\n"
+printf "  2. Run: ${COLOR_CYAN}bluarc status${COLOR_RESET}\n"
+printf "  3. In your AI agent, prompt: ${COLOR_CYAN}\"Initialize bluarc on this codebase\"${COLOR_RESET}\n\n"

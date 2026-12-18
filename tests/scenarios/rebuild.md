@@ -26,7 +26,7 @@ Verify that the `rebuild` command:
 
 ### Step 3.1: Trigger Rebuild Intent
 Prompt the agent:
-> *"The project underwent a major directory reorganization. Run blublu rebuild."*
+> *"The project underwent a major directory reorganization. Run bluarc rebuild."*
 
 ### Step 3.2: Agent Execution Protocol
 1. Agent notes the `rebuild` intent.

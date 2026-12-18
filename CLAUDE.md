@@ -1,6 +1,6 @@
-﻿<!-- blublu:start -->
-## Codebase Architecture & Memory (blublu v2.0.0)
-This project uses **blublu** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
+<!-- bluarc:start -->
+## Codebase Architecture & Memory (bluarc v2.0.0)
+This project uses **bluarc** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
 
 ### Mandatory Loading Protocol
 1. **ALWAYS read `.agents/codebase-map.md` first** (Level 1 - Global Architecture).
@@ -16,11 +16,11 @@ This project uses **blublu** to maintain persistent architectural memory using a
 - Never auto-apply destructive blueprint changes from drift detection reports.
 
 ### CLI Tools Available
-- `blublu status` - Architecture health summary and mode detection.
-- `blublu validate --check-drift` - Drift detection across all modules.
-- `blublu analyze <module>` - Hierarchical context for a specific module.
-- `blublu dependencies [--module <name>]` - Full dependency map.
-- For complete protocols, consult `skills/blublu/SKILL.md`.
-<!-- blublu:end -->
+- `bluarc status` - Architecture health summary and mode detection.
+- `bluarc validate --check-drift` - Drift detection across all modules.
+- `bluarc analyze <module>` - Hierarchical context for a specific module.
+- `bluarc dependencies [--module <name>]` - Full dependency map.
+- For complete protocols, consult `skills/bluarc/SKILL.md`.
+<!-- bluarc:end -->
 
 

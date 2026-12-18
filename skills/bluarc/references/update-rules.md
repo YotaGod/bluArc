@@ -125,7 +125,7 @@ If the codebase is not tracked by Git, or if the `git` CLI is unavailable:
 
 1. **Filesystem Inspection**:
    - Run recursive file listing commands on the source directory (e.g. `Get-ChildItem -Recurse -File` on PowerShell or `find . -type f` on POSIX).
-   - Filter through the Ignore Patterns in [mapping-rules.md](file:///skills/blublu/references/mapping-rules.md).
+   - Filter through the Ignore Patterns in [mapping-rules.md](file:///skills/bluarc/references/mapping-rules.md).
 2. **Compare Against Existing Registry**:
    - Compare discovered file paths against the `Path` column in Section 5 (Module Registry).
    - Detect new directories that are unmapped.

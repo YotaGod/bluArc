@@ -1,15 +1,15 @@
 <#
 .SYNOPSIS
-    blublu v2.0 - Universal Windows Installer (PowerShell 5.1+ & Core)
+    bluarc v2.0 - Universal Windows Installer (PowerShell 5.1+ & Core)
     Installs persistent architectural memory skill and CLI for AI coding agents.
 
 .EXAMPLE
-    iwr -useb https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 | iex
-    irm https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 | iex
+    iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex
+    irm https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex
     .\install.ps1 -Scope project
 #>
 
-function Install-Blublu {
+function Install-Bluarc {
     [CmdletBinding()]
     param(
         [Parameter(Position = 0)]
@@ -28,10 +28,10 @@ function Install-Blublu {
 
     if ($Help) {
         Write-Host ""
-        Write-Host "blublu v2.0 Installer - AI Codebase Memory System" -ForegroundColor Cyan
+        Write-Host "bluarc v2.0 Installer - AI Codebase Memory System" -ForegroundColor Cyan
         Write-Host ""
         Write-Host "USAGE:"
-        Write-Host "    iwr -useb https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 | iex"
+        Write-Host "    iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex"
         Write-Host "    .\install.ps1 [OPTIONS]"
         Write-Host ""
         Write-Host "OPTIONS:"
@@ -59,25 +59,26 @@ function Install-Blublu {
 
     Write-Host ""
     Write-Host "==========================================================" -ForegroundColor Cyan
-    Write-Host "          blublu v2.0 - AI Codebase Memory System         " -ForegroundColor Cyan
+    Write-Host "          bluarc v2.0 - AI Codebase Memory System         " -ForegroundColor Cyan
     Write-Host "==========================================================" -ForegroundColor Cyan
     Write-Host ""
 
-    $RepoRawBase = "https://raw.githubusercontent.com/YotaGod/bludoc/main"
-    $SkillRelDir = "skills/blublu"
+    $RepoRawBase = "https://raw.githubusercontent.com/YotaGod/bluArc/main"
+    $SkillRelDir = "skills/bluarc"
     $SkillFiles = @(
         "SKILL.md",
         "references/blueprint-template.md",
+        "references/sub-blueprint-template.md",
         "references/mapping-rules.md",
         "references/update-rules.md",
         "references/validation-rules.md"
     )
 
     $CliFiles = @(
-        "scripts/blublu.cmd",
-        "scripts/blublu.ps1",
-        "scripts/blublu.py",
-        "scripts/blublu",
+        "scripts/bluarc.cmd",
+        "scripts/bluarc.ps1",
+        "scripts/bluarc.py",
+        "scripts/bluarc",
         "scripts/validate-blueprint.py",
         "scripts/scanner.py",
         "scripts/watcher.py",
@@ -136,11 +137,11 @@ function Install-Blublu {
         }
     }
 
-    # 1. Install CLI tools to User Profile (~/.blublu/bin)
+    # 1. Install CLI tools to User Profile (~/.bluarc/bin)
     $UserHome = $env:USERPROFILE
-    $CliBinDir = Join-Path $UserHome ".blublu\bin"
+    $CliBinDir = Join-Path $UserHome ".bluarc\bin"
 
-    Write-Info "Installing blublu CLI to: $CliBinDir"
+    Write-Info "Installing bluarc CLI to: $CliBinDir"
     if (-not (Test-Path $CliBinDir)) {
         New-Item -ItemType Directory -Path $CliBinDir -Force | Out-Null
     }
@@ -186,18 +187,18 @@ function Install-Blublu {
         if ($Scope -eq "all" -or $Scope -eq "global") {
             switch ($Agent) {
                 "all" {
-                    $InstallDirs += Join-Path $UserHome ".agents\skills\blublu"
-                    $InstallDirs += Join-Path $UserHome ".claude\skills\blublu"
-                    $InstallDirs += Join-Path $UserHome ".gemini\antigravity\skills\blublu"
+                    $InstallDirs += Join-Path $UserHome ".agents\skills\bluarc"
+                    $InstallDirs += Join-Path $UserHome ".claude\skills\bluarc"
+                    $InstallDirs += Join-Path $UserHome ".gemini\antigravity\skills\bluarc"
                 }
                 "codex" {
-                    $InstallDirs += Join-Path $UserHome ".agents\skills\blublu"
+                    $InstallDirs += Join-Path $UserHome ".agents\skills\bluarc"
                 }
                 "claude" {
-                    $InstallDirs += Join-Path $UserHome ".claude\skills\blublu"
+                    $InstallDirs += Join-Path $UserHome ".claude\skills\bluarc"
                 }
                 "antigravity" {
-                    $InstallDirs += Join-Path $UserHome ".gemini\antigravity\skills\blublu"
+                    $InstallDirs += Join-Path $UserHome ".gemini\antigravity\skills\bluarc"
                 }
             }
         }
@@ -205,7 +206,7 @@ function Install-Blublu {
             # Only install to project if current folder is a project/repo
             $isProject = (Test-Path ".\.git") -or (Test-Path ".\package.json") -or (Test-Path ".\pyproject.toml") -or (Test-Path ".\skills") -or ($Scope -eq "project")
             if ($isProject) {
-                $InstallDirs += ".\skills\blublu"
+                $InstallDirs += ".\skills\bluarc"
             }
         }
     }
@@ -222,12 +223,12 @@ function Install-Blublu {
     }
 
     # 3. Bootstrap instructions in project AGENTS.md / CLAUDE.md if applicable
-    $MarkerStart = "<!-- blublu:start -->"
-    $MarkerEnd   = "<!-- blublu:end -->"
+    $MarkerStart = "<!-- bluarc:start -->"
+    $MarkerEnd   = "<!-- bluarc:end -->"
     $BootstrapBlock = @"
 $MarkerStart
-## Codebase Architecture & Memory (blublu v2.0.0)
-This project uses **blublu** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
+## Codebase Architecture & Memory (bluarc v2.0.0)
+This project uses **bluarc** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
 
 ### Mandatory Loading Protocol
 1. **ALWAYS read ``.agents/codebase-map.md`` first** (Level 1 - Global Architecture).
@@ -243,11 +244,11 @@ This project uses **blublu** to maintain persistent architectural memory using a
 - Never auto-apply destructive blueprint changes from drift detection reports.
 
 ### CLI Tools Available
-- ``blublu status`` - Architecture health summary and mode detection.
-- ``blublu validate --check-drift`` - Drift detection across all modules.
-- ``blublu analyze <module>`` - Hierarchical context for a specific module.
-- ``blublu dependencies [--module <name>]`` - Full dependency map.
-- For complete protocols, consult ``skills/blublu/SKILL.md``.
+- ``bluarc status`` - Architecture health summary and mode detection.
+- ``bluarc validate --check-drift`` - Drift detection across all modules.
+- ``bluarc analyze <module>`` - Hierarchical context for a specific module.
+- ``bluarc dependencies [--module <name>]`` - Full dependency map.
+- For complete protocols, consult ``skills/bluarc/SKILL.md``.
 $MarkerEnd
 "@
 
@@ -262,11 +263,11 @@ $MarkerEnd
             $pattern = "(?s)" + [regex]::Escape($MarkerStart) + ".*?" + [regex]::Escape($MarkerEnd)
             $newContent = [regex]::Replace($existing, $pattern, $BootstrapBlock)
             Set-Content -Path $filePath -Value $newContent -Encoding UTF8
-            Write-Ok "Updated blublu instructions in $filePath"
+            Write-Ok "Updated bluarc instructions in $filePath"
         } else {
             $appended = $existing.TrimEnd() + "`r`n`r`n" + $BootstrapBlock + "`r`n"
             Set-Content -Path $filePath -Value $appended -Encoding UTF8
-            Write-Ok "Added blublu instructions to $filePath"
+            Write-Ok "Added bluarc instructions to $filePath"
         }
     }
 
@@ -282,29 +283,29 @@ $MarkerEnd
         Write-Ok "Python detected: $($pythonCmd.Source)"
     } else {
         Write-Warn "Python 3 is not yet detected on PATH."
-        Write-Warn "To run the blublu CLI, install Python 3 from https://www.python.org or run:"
+        Write-Warn "To run the bluarc CLI, install Python 3 from https://www.python.org or run:"
         Write-Host "    winget install Python.Python.3.11" -ForegroundColor Cyan
     }
 
     # 5. Success summary
     Write-Host ""
     Write-Host "==========================================================" -ForegroundColor Green
-    Write-Host "     [SUCCESS] blublu installation completed!             " -ForegroundColor Green
+    Write-Host "     [SUCCESS] bluarc installation completed!             " -ForegroundColor Green
     Write-Host "==========================================================" -ForegroundColor Green
     Write-Host ""
     Write-Host "Quick Start Guide:" -ForegroundColor White
     Write-Host ""
     Write-Host "1. In Terminal / Command Prompt:" -ForegroundColor Cyan
     Write-Host "   Open a new terminal window and run:"
-    Write-Host "     blublu status" -ForegroundColor Yellow
-    Write-Host "     blublu init" -ForegroundColor Yellow
+    Write-Host "     bluarc status" -ForegroundColor Yellow
+    Write-Host "     bluarc init" -ForegroundColor Yellow
     Write-Host ""
     Write-Host "2. In your AI Coding Agent (Antigravity / Claude Code / Codex / Cursor):" -ForegroundColor Cyan
     Write-Host "   Simply send a natural prompt such as:"
-    Write-Host "     `"Initialize blublu on this codebase`"" -ForegroundColor Yellow
-    Write-Host "     `"Check architecture drift with blublu`"" -ForegroundColor Yellow
+    Write-Host "     `"Initialize bluarc on this codebase`"" -ForegroundColor Yellow
+    Write-Host "     `"Check architecture drift with bluarc`"" -ForegroundColor Yellow
     Write-Host ""
 }
 
 # Execute installer with passed arguments (safe for Invoke-Expression / iex)
-Install-Blublu @args
+Install-Bluarc @args

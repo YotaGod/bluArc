@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-blublu v2.0.0 - Architecture Graph Exporter
+bluarc v2.0.0 - Architecture Graph Exporter
 Exports Module Registry + Dependency Map to structured JSON and YAML.
 Derived output only — never modifies blueprint files.
 
@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Export blublu architecture graph to JSON or YAML."
+        description="Export bluarc architecture graph to JSON or YAML."
     )
     parser.add_argument(
         "--path",
@@ -479,7 +479,7 @@ def graph_to_yaml(graph: dict) -> str:
 # ---------------------------------------------------------------------------
 
 def validate_graph_file(file_path: str) -> dict:
-    """Validate a graph JSON file for blublu v2.0.0 schema compliance."""
+    """Validate a graph JSON file for bluarc v2.0.0 schema compliance."""
     errors = []
     warnings = []
     p = Path(file_path)

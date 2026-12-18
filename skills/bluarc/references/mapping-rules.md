@@ -6,7 +6,7 @@ This reference defines how AI coding agents should map a codebase into `.agents/
 
 ## 1. Balanced Mapping Depth
 
-Codebase documentation must strike a balance between high-level architectural insight and token efficiency. blublu v2.0.0 uses a **Four-Level Hierarchical Architecture**:
+Codebase documentation must strike a balance between high-level architectural insight and token efficiency. bluarc v2.0.0 uses a **Four-Level Hierarchical Architecture**:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -74,7 +74,7 @@ Codebase documentation must strike a balance between high-level architectural in
 
 ## 2. Hierarchical Architecture Mapping Protocol (v2.0.0)
 
-blublu v2.0.0 replaces the flat single-file blueprint with an optional hierarchical multi-file system for large projects. Single-file blueprints from v1.0–v1.2 remain fully supported.
+bluarc v2.0.0 replaces the flat single-file blueprint with an optional hierarchical multi-file system for large projects. Single-file blueprints from v1.0–v1.2 remain fully supported.
 
 ### Architecture Modes
 
@@ -138,7 +138,7 @@ Every tracked module in the **Module Registry** MUST carry an explicit status ta
 
 ## 4. Hierarchical Agent Navigation Protocol
 
-AI agents using blublu v2.0.0 MUST follow this loading sequence precisely:
+AI agents using bluarc v2.0.0 MUST follow this loading sequence precisely:
 
 ```
 User Prompt Received
@@ -207,7 +207,7 @@ To prevent context exhaustion and irrelevant noise, AI agents MUST NEVER scan or
 ### Version Control & Agent Tracking
 - `.git/`, `.svn/`, `.hg/`
 - `.agents/scratch/` (Temporary agent notes; do not index as source)
-- `.agents/.pending-changes.json`, `.agents/.blublu.pid`, `.agents/.cache_scan.json` (Runtime artifacts)
+- `.agents/.pending-changes.json`, `.agents/.bluarc.pid`, `.agents/.cache_scan.json` (Runtime artifacts)
 
 ### Caches, Temporary Files & Logs
 - `.cache/`, `.turbo/`, `.parcel-cache/`

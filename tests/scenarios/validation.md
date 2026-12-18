@@ -1,6 +1,6 @@
 # Test Scenario 4: Validation Engine & Drift Detection
 
-This scenario tests the failure-detection capabilities of `scripts/validate-blueprint.py` and the self-healing routines of the `blublu validate` command.
+This scenario tests the failure-detection capabilities of `scripts/validate-blueprint.py` and the self-healing routines of the `bluarc validate` command.
 
 ---
 
@@ -62,7 +62,7 @@ Demonstrate that `scripts/validate-blueprint.py`:
 ## 3. Self-Healing Verification via Agent
 When anomalies are detected:
 1. Prompt agent:
-   > *"blublu validate"*
+   > *"bluarc validate"*
 2. Agent executes the repair checklist:
    - Removes `GhostService` or flags it as unmapped.
    - Re-inspects `src/services/` and confirms active modules.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-blublu v2.0.0 — Architectural Blueprint Validator
+bluarc v2.0.0 — Architectural Blueprint Validator
 Validates structural integrity, section coverage, module registry consistency,
 Mermaid diagram syntax, filesystem references, staleness detection, and
 architecture drift classification (Confirmed / Potential / Unverified / User-Approved).
@@ -65,7 +65,7 @@ VALID_MERMAID_DECLARATIONS = {
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Validate blublu architectural blueprints (.agents/codebase-map.md)."
+        description="Validate bluarc architectural blueprints (.agents/codebase-map.md)."
     )
     parser.add_argument(
         "--path",
@@ -107,7 +107,7 @@ def parse_args():
         "--validate-graph",
         default="",
         metavar="FILE",
-        help="Validate a graph_export.py JSON output file for blublu v2.0.0 schema compliance",
+        help="Validate a graph_export.py JSON output file for bluarc v2.0.0 schema compliance",
     )
     return parser.parse_args()
 
@@ -778,7 +778,7 @@ def check_drift(blueprint_path: str, module_registry: list, drift_exceptions_str
                 "path": mod_path,
                 "category": "Confirmed Drift",
                 "changed_files": module_changed[:5],
-                "recommendation": f"Update blueprint for '{mod_name}' — structural/interface changes detected. Run: blublu update",
+                "recommendation": f"Update blueprint for '{mod_name}' — structural/interface changes detected. Run: bluarc update",
             })
             summary["confirmed"] += 1
         else:
@@ -796,7 +796,7 @@ def check_drift(blueprint_path: str, module_registry: list, drift_exceptions_str
 
 def validate_graph_file(graph_file_path: str) -> dict:
     """
-    Validate a graph_export.py JSON output file for blublu v2.0.0 schema compliance.
+    Validate a graph_export.py JSON output file for bluarc v2.0.0 schema compliance.
     Returns dict with keys: valid (bool), errors (list), warnings (list).
     """
     errors = []
@@ -895,7 +895,7 @@ def _print_drift_report(drift_result: dict, format_output: str):
 
     print("\n" + "=" * 60)
     print("NOTE: Drift detection is READ-ONLY. No blueprint changes were made.")
-    print("      Use 'blublu update' or 'blublu rebuild' to sync the blueprint.")
+    print("      Use 'bluarc update' or 'bluarc rebuild' to sync the blueprint.")
     print("=" * 60)
 
 
@@ -940,7 +940,7 @@ def main():
         status_symbol = "✔ PASS" if res["valid"] else "✖ FAIL"
         mode_str = "Distributed" if res.get("distributed_mode") else "Single-File"
         print("=" * 60)
-        print(f" blublu (blublu) Blueprint Validator v2.0.0 — {status_symbol} ({mode_str})")
+        print(f" bluarc Blueprint Validator v2.0.0 — {status_symbol} ({mode_str})")
         print("=" * 60)
         print(f"File:               {res['file']}")
         print(f"Total Modules:      {res['metrics']['total_modules']}")
@@ -975,7 +975,7 @@ def main():
         if res["valid"]:
             print("Summary: Blueprint is structurally sound, valid, and compliant.")
         else:
-            print("Summary: Blueprint has validation errors. Fix issues or run 'blublu validate'.")
+            print("Summary: Blueprint has validation errors. Fix issues or run 'bluarc validate'.")
         print("=" * 60)
 
         # --check-drift: print drift report after main validation output

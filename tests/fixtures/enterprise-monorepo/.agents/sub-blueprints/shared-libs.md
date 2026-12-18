@@ -1,6 +1,6 @@
 # Domain Blueprint: Shared Libraries [Level 2]
 
-> **blublu Architecture Level**: Level 2 — Domain Architecture
+> **bluarc Architecture Level**: Level 2 — Domain Architecture
 > Load this file ONLY when modifying shared packages. Do NOT load all sub-blueprints simultaneously.
 
 ---
@@ -90,6 +90,6 @@ These services IMPORT from shared libraries. Any breaking change here requires u
 ## 7. Mapping Health
 
 - **Last Updated**: 2026-11-27
-- **Agent / Tool**: blublu v2.0.0 (blublu)
+- **Agent / Tool**: bluarc v2.0.0 (bluarc)
 - **Verification Ratio**: 3/3 modules verified (100%)
 - **Health**: Healthy

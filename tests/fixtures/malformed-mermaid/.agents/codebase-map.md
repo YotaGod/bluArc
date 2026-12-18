@@ -1,13 +1,13 @@
 # Codebase Blueprint: Malformed Mermaid Fixture
 
-> Auto-generated and maintained by **blublu**. Source code is the ultimate truth.
+> Auto-generated and maintained by **bluarc**. Source code is the ultimate truth.
 
 ---
 
 ## 1. Project Overview
 
 - **Name**: malformed-mermaid-fixture
-- **Core Purpose**: Deliberately corrupted Mermaid diagram fixture for testing the blublu v1.1.0 validator.
+- **Core Purpose**: Deliberately corrupted Mermaid diagram fixture for testing the bluarc v1.1.0 validator.
 - **Primary Tech Stack**: Node.js
 - **Target Platform**: Node.js
 - **Repository Pattern**: Monolith
@@ -109,7 +109,7 @@ graph TD
 ## 15. Mapping Health
 
 - **Last Updated**: 2026-11-27 09:10 UTC
-- **Agent / Tool**: blublu v1.1.0
+- **Agent / Tool**: bluarc v1.1.0
 - **Health Status**: Healthy
 - **Total Tracked Modules**: 2
 - **Verification Ratio**: 100%

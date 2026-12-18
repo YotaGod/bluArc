@@ -1,6 +1,6 @@
 # Module Blueprint: OrderService [Level 3]
 
-> **blublu Architecture Level**: Level 3 — Module Architecture
+> **bluarc Architecture Level**: Level 3 — Module Architecture
 > Load this file ONLY when making interface-level or contract-breaking changes to OrderService.
 > For general order domain work, use `.agents/sub-blueprints/order.md` (Level 2) instead.
 
@@ -13,7 +13,7 @@
 - **Path**: `apps/order-service/src/services/order.service.ts`
 - **Type**: Core Business Logic Service
 - **Status**: [Verified] — 2026-11-27
-- **Verified By**: blublu v2.0.0
+- **Verified By**: bluarc v2.0.0
 
 ---
 
@@ -103,6 +103,6 @@ interface OrderFilters {
 ## 8. Verification Metadata
 
 - **Last Verified**: 2026-11-27
-- **Verified By**: blublu v2.0.0 (blublu)
+- **Verified By**: bluarc v2.0.0 (bluarc)
 - **Verification Method**: Direct source file inspection (`apps/order-service/src/order.service.js`)
 - **Next Review Trigger**: Any change to `processOrder`, `cancelOrder`, or the orders/order_items schema

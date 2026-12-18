@@ -1,7 +1,7 @@
 {
   "name": "simple-node-app",
   "version": "1.0.0",
-  "description": "Express.js REST API demo for blublu test fixture",
+  "description": "Express.js REST API demo for bluarc test fixture",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js"

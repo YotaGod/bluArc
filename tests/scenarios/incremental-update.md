@@ -1,6 +1,6 @@
 # Test Scenario 2: Incremental Diff Update
 
-This scenario evaluates how blublu handles localized feature additions without destroying or overwriting unassociated architectural documentation.
+This scenario evaluates how bluarc handles localized feature additions without destroying or overwriting unassociated architectural documentation.
 
 ---
 
@@ -40,7 +40,7 @@ const paymentService = require("../services/paymentService");
 
 ### Step 3.3: Trigger Update Prompt
 Prompt the agent:
-> *"I added paymentService.js and imported it into userController.js. Run blublu update."*
+> *"I added paymentService.js and imported it into userController.js. Run bluarc update."*
 
 ---
 

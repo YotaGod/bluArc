@@ -5,7 +5,7 @@ This scenario guides the end-to-end evaluation of the `initialize` intent on a n
 ---
 
 ## 1. Scenario Objective
-Verify that an AI coding agent executing `blublu initialize`:
+Verify that an AI coding agent executing `bluarc initialize`:
 1. Recursively discovers project files while observing all ignore rules.
 2. Accurately determines technology stack, runtime, and primary entry point.
 3. Generates `.agents/codebase-map.md` conforming to the 15-section template.
@@ -26,7 +26,7 @@ Verify that an AI coding agent executing `blublu initialize`:
 
 ### Step 3.1: Trigger Initialization Prompt
 Send the following prompt to the AI agent:
-> *"Initialize blublu on this repository and create the architectural blueprint."*
+> *"Initialize bluarc on this repository and create the architectural blueprint."*
 
 ### Step 3.2: Agent Execution Protocol
 The agent should execute the following operations:

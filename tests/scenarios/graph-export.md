@@ -1,6 +1,6 @@
 # Test Scenarios: Architecture Graph Export (v2.0.0)
 
-This document defines test scenarios for `scripts/graph_export.py` — the machine-readable architecture graph exporter introduced in blublu v2.0.0.
+This document defines test scenarios for `scripts/graph_export.py` — the machine-readable architecture graph exporter introduced in bluarc v2.0.0.
 
 **Script**: `python scripts/graph_export.py`
 **Key Principle**: graph_export.py is READ-ONLY. It never creates or modifies any `.agents/*.md` blueprint files.

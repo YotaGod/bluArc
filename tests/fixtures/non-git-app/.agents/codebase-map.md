@@ -1,6 +1,6 @@
 # Codebase Blueprint: Non-Git CLI Application
 
-> Auto-generated and maintained by **blublu**. Source code is the ultimate truth.
+> Auto-generated and maintained by **bluarc**. Source code is the ultimate truth.
 
 ---
 
@@ -116,7 +116,7 @@ graph TD
 ## 15. Mapping Health
 
 - **Last Updated**: 2026-11-27 09:10 UTC
-- **Agent / Tool**: blublu v1.1.0
+- **Agent / Tool**: bluarc v1.1.0
 - **Health Status**: Healthy
 - **Total Tracked Modules**: 2
 - **Verification Ratio**: 100%

@@ -1,6 +1,6 @@
 # Codebase Blueprint: Nexus Commerce Platform
 
-> Auto-generated and maintained by **blublu (blublu) v2.0.0**. Source code is the ultimate truth.
+> Auto-generated and maintained by **bluarc v2.0.0**. Source code is the ultimate truth.
 > **Architecture Level**: Level 1 — Global Architecture Index
 
 ---
@@ -200,7 +200,7 @@ Each service owns its own PostgreSQL database (schema isolation). Shared-db prov
 
 ## 14. Recent Architectural Changes
 
-- 2026-11-27: Added blublu v2.0.0 hierarchical blueprint system (10 sub-blueprints).
+- 2026-11-27: Added bluarc v2.0.0 hierarchical blueprint system (10 sub-blueprints).
 - 2026-10-15: Migrated all services from CommonJS to TypeScript ESM.
 - 2026-09-01: Introduced Kafka MSK to decouple notification delivery.
 - 2026-07-20: Extracted shared-auth and shared-db from monolithic user-service.
@@ -210,7 +210,7 @@ Each service owns its own PostgreSQL database (schema isolation). Shared-db prov
 ## 15. Mapping Health
 
 - **Last Updated**: 2026-11-27
-- **Agent / Tool**: blublu v2.0.0 (blublu)
+- **Agent / Tool**: bluarc v2.0.0 (bluarc)
 - **Architecture Mode**: Distributed (10 sub-blueprints)
 - **Total Packages Tracked**: 15
 - **Verification Ratio**: 6/13 domains verified (46% — initial scan, Level 2 details in sub-blueprints)

@@ -43,7 +43,7 @@ Execute this checklist sequentially when performing a `validate` task:
   - If deleted: Remove the row or mark the component as removed.
 
 ### Check 2: Unmapped Directory Scan
-- **Action**: Scan the immediate children of `src/`, `packages/`, `lib/`, or root source directories, excluding all patterns from [mapping-rules.md](file:///skills/blublu/references/mapping-rules.md).
+- **Action**: Scan the immediate children of `src/`, `packages/`, `lib/`, or root source directories, excluding all patterns from [mapping-rules.md](file:///skills/bluarc/references/mapping-rules.md).
 - **Verification**: Compare discovered folders against the `Path` column in Section 5.
 - **Remediation**:
   - If an active directory is not listed in Module Registry, inspect its index/entry file, determine its responsibility and dependencies, and append a new row with status `[Verified]`.
@@ -95,7 +95,7 @@ $$\text{Verification Ratio} = \left( \frac{\text{Count of [Verified] Modules}}{\
 When the agent finishes a `validate` run, it should report findings in the following format:
 
 ```markdown
-### blublu Blueprint Validation Report
+### bluarc Blueprint Validation Report
 
 - **Target File**: `.agents/codebase-map.md`
 - **Result**: [PASSED | REPAIRED | REBUILD RECOMMENDED]

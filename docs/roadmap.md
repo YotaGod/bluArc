@@ -1,6 +1,6 @@
-# blublu (blublu) Product Roadmap
+# bluarc (Blu Architecture) Product Roadmap
 
-This document outlines the strategic engineering roadmap for **blublu (blublu) — AI Codebase Memory & Architecture Tracking System** across major release milestones.
+This document outlines the strategic engineering roadmap for **bluarc (Blu Architecture) — AI Codebase Memory & Architecture Tracking System** across major release milestones.
 
 ---
 
@@ -19,7 +19,7 @@ flowchart LR
 
 ### ✔ v1.0.0 — Core Memory & Open Standard Specification (Released)
 *Foundational release establishing persistent architectural memory for AI coding agents.*
-- **Core Agent Skill**: Agent Skills Open Standard definition (`skills/blublu/SKILL.md`) with 7 Core Principles.
+- **Core Agent Skill**: Agent Skills Open Standard definition (`skills/bluarc/SKILL.md`) with 7 Core Principles.
 - **Canonical Blueprint Template**: 15-section structured memory schema (`.agents/codebase-map.md`).
 - **Balanced Mapping Rules**: 3-level depth control filtering micro-noise.
 - **Git-Aware Incremental Diff**: Surgical updates based on Git file deltas.
@@ -45,8 +45,8 @@ flowchart LR
   - Cross-references modified file lists with registered module paths.
   - Flags outdated modules as `[STALE / NEEDS REVIEW]` when files change without blueprint updates.
 - **Official GitHub Actions Workflows**:
-  - `.github/workflows/blublu-validate.yml`: Pull request and push validation gate.
-  - `.github/workflows/blublu-architecture-check.yml`: Detects code changes without blueprint updates and emits warning annotations.
+  - `.github/workflows/bluarc-validate.yml`: Pull request and push validation gate.
+  - `.github/workflows/bluarc-architecture-check.yml`: Detects code changes without blueprint updates and emits warning annotations.
 
 ---
 
@@ -79,7 +79,7 @@ flowchart LR
 - **Architecture Drift Detection Engine**: `--check-drift` (4 categories), `--drift-exceptions`, `--validate-graph`; non-destructive read-only.
 - **Cross-Service Dependency Analysis**: Confidence labels (Confirmed/Inferred/Unverified), circular dependency detection.
 - **Machine-Readable Graph Exporter** (`graph_export.py`): JSON/YAML export, schema validation, circular dep metadata.
-- **CLI v2.0.0**: `blublu drift`, `blublu analyze <module>`, `blublu dependencies [--module] [--format]`, `blublu watch --scope`.
+- **CLI v2.0.0**: `bluarc drift`, `bluarc analyze <module>`, `bluarc dependencies [--module] [--format]`, `bluarc watch --scope`.
 - **Stable Watcher**: Graceful restart on filesystem errors, `.agents/` exclusion, scope filtering.
 - **Multi-Agent Integration**: AGENTS.md/CLAUDE.md L1–L4 bootstrap protocol; SKILL.md v2.0.0 (Principles 8–9).
 

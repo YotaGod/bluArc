@@ -67,7 +67,7 @@ credentials.json
 .agents/scratch/
 .agents/*.tmp.md
 
-# blublu Runtime Artifacts (generated at runtime; never commit)
-.agents/.blublu.pid
+# bluarc Runtime Artifacts (generated at runtime; never commit)
+.agents/.bluarc.pid
 .agents/.pending-changes.json
 .agents/.cache_scan.json

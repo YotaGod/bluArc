@@ -1,8 +1,8 @@
-# blublu — AI Codebase Memory & Architecture Tracking System
+# bluarc (Blu Architecture) — AI Codebase Memory & Architecture Tracking System
 
 [![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Standard](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-purple.svg)](skills/blublu/SKILL.md)
+[![Standard](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-purple.svg)](skills/bluarc/SKILL.md)
 [![Supported Agents](https://img.shields.io/badge/Agents-Codex%20%7C%20Claude%20Code%20%7C%20Antigravity-orange.svg)](docs/installation.md)
 
 > **Persistent Architectural Memory for AI Coding Agents.**  
@@ -10,7 +10,7 @@
 
 ---
 
-*Jump to: [Ringkasan Bahasa Indonesia](#-ringkasan-bahasa-indonesia) | [Documentation Index](docs/) | [Blueprint Template](skills/blublu/references/blueprint-template.md)*
+*Jump to: [Ringkasan Bahasa Indonesia](#-ringkasan-bahasa-indonesia) | [Documentation Index](docs/) | [Blueprint Template](skills/bluarc/references/blueprint-template.md)*
 
 ---
 
@@ -24,9 +24,9 @@ Modern AI coding agents (such as Google Antigravity, Anthropic Claude Code, and 
 
 ---
 
-## 💡 The Solution: blublu
+## 💡 The Solution: bluarc
 
-**blublu** maintains a persistent, verified, token-efficient architectural blueprint at `.agents/codebase-map.md`. It provides:
+**bluarc** maintains a persistent, verified, token-efficient architectural blueprint at `.agents/codebase-map.md`. It provides:
 
 - **Source Code Is Ground Truth**: Every tracked module and route is tied to verifiable source files on disk.
 - **Hybrid Operating Mode**: Ambient automatic lifecycle (`BEFORE TASK` -> `DURING TASK` -> `AFTER TASK`) alongside explicit commands (`initialize`, `update`, `rebuild`, `validate`, `impact`, `status`).
@@ -86,20 +86,20 @@ Modern AI coding agents (such as Google Antigravity, Anthropic Claude Code, and 
 
 ```bash
 # Install to current repository (Project Scope)
-curl -fsSL https://raw.githubusercontent.com/YotaGod/bludoc/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/YotaGod/bluArc/main/install.sh | bash
 
 # Install globally for all agent sessions (Global Scope)
-curl -fsSL https://raw.githubusercontent.com/YotaGod/bludoc/main/install.sh | bash -s -- --scope global
+curl -fsSL https://raw.githubusercontent.com/YotaGod/bluArc/main/install.sh | bash -s -- --scope global
 ```
 
 ### Option B: Install via PowerShell (Windows)
 
 ```powershell
 # Install to current repository (Project Scope)
-iwr -useb https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 | iex
+iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex
 
 # Install globally for all agent sessions (Global Scope)
-& { iwr -useb https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 } -Scope global
+& { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Scope global
 ```
 
 *For custom agents, manual skill copies, and dry-run flags, see the [Installation Guide](docs/installation.md).*
@@ -108,17 +108,17 @@ iwr -useb https://raw.githubusercontent.com/YotaGod/bludoc/main/install.ps1 | ie
 
 ## 🕹️ Operating Modes & Commands Reference
 
-In addition to running automatically in the background during coding tasks, you can invoke `blublu` directly in your prompt:
+In addition to running automatically in the background during coding tasks, you can invoke `bluarc` directly in your prompt:
 
 | Command / Intent | What It Does | Example Prompt |
 | :--- | :--- | :--- |
-| `initialize` | Scans repository and creates the initial `.agents/codebase-map.md`. | `"Run blublu initialize on this repository"` |
-| `update` | Analyzes uncommitted/recent changes and syncs touched modules. | `"blublu update"` or `"Sync architectural map"` |
-| `rebuild` | Performs a fresh full-repository scan and regenerates the blueprint. | `"blublu rebuild blueprint from scratch"` |
-| `validate` | Audits blueprint against files on disk and self-heals discrepancies. | `"blublu validate codebase map"` |
-| `impact [module]` | Traces upstream consumers, dependencies, and blast radius of a module. | `"blublu impact src/modules/auth"` |
-| `status` | Reports blueprint health, tracked modules, and verification ratio. | `"blublu status"` |
-| `visualize` | Generates read-only architecture diagrams (SVG, Graphviz DOT, or Mermaid) from `.agents/codebase-map.md`. | `blublu visualize --format svg` |
+| `initialize` | Scans repository and creates the initial `.agents/codebase-map.md`. | `"Run bluarc initialize on this repository"` |
+| `update` | Analyzes uncommitted/recent changes and syncs touched modules. | `"bluarc update"` or `"Sync architectural map"` |
+| `rebuild` | Performs a fresh full-repository scan and regenerates the blueprint. | `"bluarc rebuild blueprint from scratch"` |
+| `validate` | Audits blueprint against files on disk and self-heals discrepancies. | `"bluarc validate codebase map"` |
+| `impact [module]` | Traces upstream consumers, dependencies, and blast radius of a module. | `"bluarc impact src/modules/auth"` |
+| `status` | Reports blueprint health, tracked modules, and verification ratio. | `"bluarc status"` |
+| `visualize` | Generates read-only architecture diagrams (SVG, Graphviz DOT, or Mermaid) from `.agents/codebase-map.md`. | `bluarc visualize --format svg` |
 
 *For complete usage guidelines and examples, see the [Usage Guide](docs/usage.md).*
 
@@ -160,39 +160,39 @@ graph TD
 
 ## 🌐 Language-Agnostic Architecture
 
-blublu is completely **language-agnostic and framework-agnostic**. It operates strictly on universal software engineering concepts: filesystem topology, module boundaries, entry points, public interface contracts, and data flows.
+bluarc is completely **language-agnostic and framework-agnostic**. It operates strictly on universal software engineering concepts: filesystem topology, module boundaries, entry points, public interface contracts, and data flows.
 
 Whether your repository is built with:
 - **Systems & Backend**: Go, Rust, Python, Java/Kotlin, C#, C++, Elixir, PHP
 - **Web & Mobile**: TypeScript/JavaScript, Dart (Flutter), Swift, React Native
 - **Frameworks**: Spring Boot, Django, FastAPI, Next.js, Express, Laravel, Gin, Actix
 
-blublu maps your codebase with identical fidelity. The fixtures included in `tests/fixtures/` (`simple-node-app`, `laravel-app`, and `react-app`) serve as architectural paradigm demonstrators (Layered Monolith, Server-Side MVC, and Client-Side SPA), not language constraints.
+bluarc maps your codebase with identical fidelity. The fixtures included in `tests/fixtures/` (`simple-node-app`, `laravel-app`, and `react-app`) serve as architectural paradigm demonstrators (Layered Monolith, Server-Side MVC, and Client-Side SPA), not language constraints.
 
 ---
 
 ## ⚠️ Known Limitations (v1.0)
 
-While blublu v1.0 provides production-ready codebase memory, users and agent operators should be aware of the following technical boundaries:
+While bluarc v1.0 provides production-ready codebase memory, users and agent operators should be aware of the following technical boundaries:
 
 1. **Massive Monorepos (> 50 Modules)**:
    - *Limitation*: In very large monorepos or enterprise microservice suites with more than 50 independent services/packages, recording every module in a single `.agents/codebase-map.md` can approach ~3,500 tokens, which reduces context budget for active coding.
    - *Interim Mitigation*: Restrict Section 5 (Module Registry) to high-level domain boundaries (e.g., mapping `apps/billing` rather than every internal subfolder), or create localized blueprints per service. Native multi-blueprint delegation is planned for v1.2.0.
 2. **Git CLI Dependency & Fallback Latency**:
    - *Limitation*: The high-speed incremental diff engine leverages native Git commands (`git status --short`, `git diff --stat`).
-   - *Interim Mitigation*: In non-git environments (or environments where Git is inaccessible), blublu automatically falls back to filesystem timestamp scanning. While fully functional, filesystem walking incurs higher latency than native Git indexing.
+   - *Interim Mitigation*: In non-git environments (or environments where Git is inaccessible), bluarc automatically falls back to filesystem timestamp scanning. While fully functional, filesystem walking incurs higher latency than native Git indexing.
 3. **Dynamic Mermaid Diagram Synthesis**:
    - *Limitation*: Section 6 (Dependency Mapping) uses Mermaid flowchart syntax (`graph TD`). While cutting-edge frontier models handle Mermaid reliably, smaller or older LLMs with limited spatial/syntax reasoning may occasionally produce malformed arrows or invalid node labels when splicing in new modules.
-   - *Interim Mitigation*: blublu includes strict Mermaid node quoting and connection guidelines in `mapping-rules.md` to prevent syntax corruption.
+   - *Interim Mitigation*: bluarc includes strict Mermaid node quoting and connection guidelines in `mapping-rules.md` to prevent syntax corruption.
 
 ---
 
 ## 📂 Repository Structure
 
 ```
-blublu/
+bluarc/
 ├── skills/
-│   └── blublu/
+│   └── bluarc/
 │       ├── SKILL.md                          # Open Standard Agent Skill definition
 │       └── references/
 │           ├── blueprint-template.md         # 15-section canonical map template
@@ -213,9 +213,9 @@ blublu/
 
 ## 🇮🇩 Ringkasan Bahasa Indonesia
 
-**blublu** adalah sistem pelacak memori arsitektur berbasis standar keagenan terbuka (Open Agent Skills) untuk AI coding agents seperti Google Antigravity, Claude Code, dan OpenAI Codex.
+**bluarc** adalah sistem pelacak memori arsitektur berbasis standar keagenan terbuka (Open Agent Skills) untuk AI coding agents seperti Google Antigravity, Claude Code, dan OpenAI Codex.
 
-### Mengapa blublu Dibutuhkan?
+### Mengapa bluarc Dibutuhkan?
 - **Mencegah Hilang Konteks**: AI agent sering lupa struktur arsitektur pada percakapan/sesi baru, menyebabkan regenerasi kode yang melanggar arsitektur.
 - **Hemat Token & Waktu**: Menghilangkan kebutuhan bagi AI untuk memindai ulang seluruh direktori dan ribuan baris kode di setiap tugas.
 - **Verifikasi Real-Time**: Informasi arsitektur pada berkas `.agents/codebase-map.md` selalu diverifikasi langsung terhadap kode sumber nyata di disk.
@@ -238,7 +238,7 @@ blublu/
 
 - [x] **v1.0.0**: Core Skill, 15-Section Blueprint Template, Mapping Rules, Update Engine, Cross-platform Installers (`install.sh`, `install.ps1`), Headless Python Validator, Fixtures & Test Scenarios.
 - [x] **v1.1.0**: Advanced Filesystem Fallback Scanner (`scripts/scanner.py`), Automated Mermaid Syntax Validator & Table Fallback, Staleness/Drift Detection (`--check-staleness`), Official GitHub Actions CI Workflows (`.github/workflows/`).
-- [x] **v1.2.0**: Distributed Sub-Blueprints (`.agents/sub-blueprints/`), Context-Aware Progressive Loading, Unified `blublu` CLI Engine, Background File Watcher (`scripts/watcher.py`).
+- [x] **v1.2.0**: Distributed Sub-Blueprints (`.agents/sub-blueprints/`), Context-Aware Progressive Loading, Unified `bluarc` CLI Engine, Background File Watcher (`scripts/watcher.py`).
 - [ ] **v1.3.0**: Interactive CLI visualizer and webview sidecar integration.
 - [ ] **v2.0.0**: Autonomous Architectural Evolution with LSP call-graph synthesis and swarm arbitration.
 

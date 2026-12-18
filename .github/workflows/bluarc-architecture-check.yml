@@ -1,4 +1,4 @@
-name: blublu Architecture Drift Check
+name: bluarc Architecture Drift Check
 
 on:
   pull_request:
@@ -44,7 +44,7 @@ jobs:
           done <<< "$CHANGED_FILES"
 
           if [ "$CODE_CHANGED" = true ] && [ "$BLUEPRINT_CHANGED" = false ]; then
-            echo "::warning title=Architecture Drift Detected::Source code files were modified without synchronizing '.agents/codebase-map.md'. Run 'blublu update' or sync your architectural blueprint."
+            echo "::warning title=Architecture Drift Detected::Source code files were modified without synchronizing '.agents/codebase-map.md'. Run 'bluarc update' or sync your architectural blueprint."
           else
             echo "Architecture blueprint is in sync with source changes."
           fi

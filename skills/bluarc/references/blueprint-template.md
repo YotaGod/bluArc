@@ -10,14 +10,14 @@ This document defines the canonical structure for `.agents/codebase-map.md`. Whe
 ```markdown
 # Codebase Blueprint: [Project Name]
 
-> Auto-generated and maintained by **blublu**. Source code is the ultimate truth.
+> Auto-generated and maintained by **bluarc**. Source code is the ultimate truth.
 > Last verified against source commit: [commit-hash-or-uncommitted]
 
 ---
 
 ## 1. Project Overview
 
-- **Name**: [e.g. blublu-engine]
+- **Name**: [e.g. bluarc-engine]
 - **Core Purpose**: [Concise 1-2 sentence description of what the system does]
 - **Primary Tech Stack**: [Language, Primary Framework, Runtime, Key Libraries]
 - **Target Platform**: [e.g. Node.js LTS (v20+), Browser, Linux CLI, Docker Container]
@@ -211,7 +211,7 @@ Log of notable structural modifications (keep the last 5–10 entries).
 ## 15. Mapping Health
 
 - **Last Updated**: [YYYY-MM-DD HH:MM UTC]
-- **Agent / Tool**: [e.g. blublu v1.0.0 (Antigravity)]
+- **Agent / Tool**: [e.g. bluarc v1.0.0 (Antigravity)]
 - **Health Status**: [Healthy | Drift Detected | Needs Rebuild]
 - **Total Tracked Modules**: [Count]
 - **Verification Ratio**: [Percentage of modules verified against source, e.g. 95% (19/20)]

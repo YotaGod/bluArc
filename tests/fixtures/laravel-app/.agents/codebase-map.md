@@ -1,6 +1,6 @@
 # Codebase Blueprint: Laravel Product API
 
-> Auto-generated and maintained by **blublu**. Source code is the ultimate truth.
+> Auto-generated and maintained by **bluarc**. Source code is the ultimate truth.
 
 ---
 
@@ -133,7 +133,7 @@ graph TD
 ## 15. Mapping Health
 
 - **Last Updated**: 2026-11-27 08:35 UTC
-- **Agent / Tool**: blublu v1.0.0
+- **Agent / Tool**: bluarc v1.0.0
 - **Health Status**: Healthy
 - **Total Tracked Modules**: 4
 - **Verification Ratio**: 100%
