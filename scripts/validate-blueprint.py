@@ -65,12 +65,12 @@ VALID_MERMAID_DECLARATIONS = {
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Validate bluarc architectural blueprints (.agents/codebase-map.md)."
+        description="Validate bluarc architectural blueprints (blu-result/bluarc/codebase-map.md)."
     )
     parser.add_argument(
         "--path",
-        default=".agents/codebase-map.md",
-        help="Path to the blueprint file (default: .agents/codebase-map.md)",
+        default="blu-result/bluarc/codebase-map.md",
+        help="Path to the blueprint file (default: blu-result/bluarc/codebase-map.md)",
     )
     parser.add_argument(
         "--check-files",
@@ -359,7 +359,9 @@ def validate_sub_blueprints(project_root: Path, root_content: str, check_files: 
     Validates distributed architecture sub-blueprints (.agents/sub-blueprints/*.md).
     Checks existence of registered sub-blueprints, syntax integrity, and flags orphaned files.
     """
-    sub_dir = project_root / ".agents" / "sub-blueprints"
+    sub_dir = project_root / "blu-result" / "bluarc" / "sub-blueprints"
+    if not sub_dir.is_dir():
+        sub_dir = project_root / ".agents" / "sub-blueprints"
     res = {
         "is_distributed": False,
         "registered": [],
@@ -521,7 +523,12 @@ def validate_blueprint(file_path, check_files=False, check_staleness_flag=False,
             else:
                 result["metrics"]["health_category"] = "Needs Rebuild"
 
-            project_root = target.parent.parent if target.parent.name == ".agents" else target.parent
+            if target.parent.name == "bluarc" and target.parent.parent.name == "blu-result":
+                project_root = target.parent.parent.parent
+            elif target.parent.name == ".agents":
+                project_root = target.parent.parent
+            else:
+                project_root = target.parent
 
             # 5. Filesystem path check
             if check_files:
@@ -631,7 +638,7 @@ def _get_changed_files_since(root: Path, since_date: str) -> list:
 
         IGNORE_DIRS = {
             "node_modules", "vendor", ".git", "dist", "build", "out",
-            "target", "coverage", ".cache", "__pycache__", ".agents",
+            "target", "coverage", ".cache", "__pycache__", ".agents", "blu-result",
         }
         for item in root.rglob("*"):
             if item.is_file():
@@ -696,7 +703,9 @@ def check_drift(blueprint_path: str, module_registry: list, drift_exceptions_str
         }}
 
     # Determine project root
-    if bp.parent.name == ".agents":
+    if bp.parent.name == "bluarc" and bp.parent.parent.name == "blu-result":
+        root = bp.parent.parent.parent
+    elif bp.parent.name == ".agents":
         root = bp.parent.parent
     else:
         root = bp.parent

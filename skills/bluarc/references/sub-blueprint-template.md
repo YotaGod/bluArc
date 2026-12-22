@@ -1,11 +1,11 @@
-# Sub-Blueprint Template: `.agents/sub-blueprints/<domain>.md`
+# Sub-Blueprint Template: `blu-result/bluarc/sub-blueprints/<domain>.md`
 
 This document defines the canonical schema for domain-specific sub-blueprints in **bluarc v1.2.0 Distributed Mode**.
-When a codebase employs distributed blueprints, the root `.agents/codebase-map.md` acts as the index, while detailed module registries and domain-specific schemas live inside `.agents/sub-blueprints/`.
+When a codebase employs distributed blueprints, the root `blu-result/bluarc/codebase-map.md` acts as the index, while detailed module registries and domain-specific schemas live inside `blu-result/bluarc/sub-blueprints/`.
 
 > **Context-Aware Loading Rule for AI Agents**:
 > Agents must NEVER load all sub-blueprints into context at once.
-> Only read `.agents/sub-blueprints/<domain>.md` when the user's task or modified files directly touch this specific domain.
+> Only read `blu-result/bluarc/sub-blueprints/<domain>.md` when the user's task or modified files directly touch this specific domain.
 
 ---
 

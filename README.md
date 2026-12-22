@@ -26,7 +26,7 @@ Modern AI coding agents (such as Google Antigravity, Anthropic Claude Code, and 
 
 ## 💡 The Solution: bluarc
 
-**bluarc** maintains a persistent, verified, token-efficient architectural blueprint at `.agents/codebase-map.md`. It provides:
+**bluarc** maintains a persistent, verified, token-efficient architectural blueprint at `blu-result/bluarc/codebase-map.md` (with backward-compatible reading of legacy `.agents/codebase-map.md`). It provides:
 
 - **Source Code Is Ground Truth**: Every tracked module and route is tied to verifiable source files on disk.
 - **Hybrid Operating Mode**: Ambient automatic lifecycle (`BEFORE TASK` -> `DURING TASK` -> `AFTER TASK`) alongside explicit commands (`initialize`, `update`, `rebuild`, `validate`, `impact`, `status`).
@@ -46,8 +46,8 @@ Modern AI coding agents (such as Google Antigravity, Anthropic Claude Code, and 
                                      ▼
         ┌──────────────────────────────────────────────────────────┐
         │  1. READ BEFORE CODING                                   │
-        │     Agent consults `.agents/codebase-map.md` to load    │
-        │     topology, module boundaries, and conventions.        │
+        │     Agent consults `blu-result/bluarc/codebase-map.md`   │
+        │     to load topology, module boundaries, and conventions.│
         └────────────────────────────┬─────────────────────────────┘
                                      │
                                      ▼
@@ -74,7 +74,7 @@ Modern AI coding agents (such as Google Antigravity, Anthropic Claude Code, and 
         ┌──────────────────────────────────────────────────────────┐
         │  5. UPDATE ARCHITECTURAL MEMORY                          │
         │     If changes are architectural, incrementally update   │
-        │     `.agents/codebase-map.md` and refresh health metrics.│
+        │     `blu-result/bluarc/codebase-map.md` and refresh.     │
         └──────────────────────────────────────────────────────────┘
 ```
 
@@ -112,13 +112,13 @@ In addition to running automatically in the background during coding tasks, you 
 
 | Command / Intent | What It Does | Example Prompt |
 | :--- | :--- | :--- |
-| `initialize` | Scans repository and creates the initial `.agents/codebase-map.md`. | `"Run bluarc initialize on this repository"` |
+| `initialize` | Scans repository and creates the initial `blu-result/bluarc/codebase-map.md`. | `"Run bluarc initialize on this repository"` |
 | `update` | Analyzes uncommitted/recent changes and syncs touched modules. | `"bluarc update"` or `"Sync architectural map"` |
 | `rebuild` | Performs a fresh full-repository scan and regenerates the blueprint. | `"bluarc rebuild blueprint from scratch"` |
 | `validate` | Audits blueprint against files on disk and self-heals discrepancies. | `"bluarc validate codebase map"` |
 | `impact [module]` | Traces upstream consumers, dependencies, and blast radius of a module. | `"bluarc impact src/modules/auth"` |
 | `status` | Reports blueprint health, tracked modules, and verification ratio. | `"bluarc status"` |
-| `visualize` | Generates read-only architecture diagrams (SVG, Graphviz DOT, or Mermaid) from `.agents/codebase-map.md`. | `bluarc visualize --format svg` |
+| `visualize` | Generates read-only architecture diagrams (SVG, Graphviz DOT, or Mermaid) from `blu-result/bluarc/codebase-map.md`. | `bluarc visualize --format svg` |
 
 *For complete usage guidelines and examples, see the [Usage Guide](docs/usage.md).*
 
@@ -126,7 +126,7 @@ In addition to running automatically in the background during coding tasks, you 
 
 ## 📋 Example Blueprint Snippet
 
-Below is a preview of the structured memory maintained in `.agents/codebase-map.md`:
+Below is a preview of the structured memory maintained in `blu-result/bluarc/codebase-map.md`:
 
 ````markdown
 # Codebase Blueprint: E-Commerce API
@@ -176,7 +176,7 @@ bluarc maps your codebase with identical fidelity. The fixtures included in `tes
 While bluarc v1.0 provides production-ready codebase memory, users and agent operators should be aware of the following technical boundaries:
 
 1. **Massive Monorepos (> 50 Modules)**:
-   - *Limitation*: In very large monorepos or enterprise microservice suites with more than 50 independent services/packages, recording every module in a single `.agents/codebase-map.md` can approach ~3,500 tokens, which reduces context budget for active coding.
+   - *Limitation*: In very large monorepos or enterprise microservice suites with more than 50 independent services/packages, recording every module in a single `blu-result/bluarc/codebase-map.md` can approach ~3,500 tokens, which reduces context budget for active coding.
    - *Interim Mitigation*: Restrict Section 5 (Module Registry) to high-level domain boundaries (e.g., mapping `apps/billing` rather than every internal subfolder), or create localized blueprints per service. Native multi-blueprint delegation is planned for v1.2.0.
 2. **Git CLI Dependency & Fallback Latency**:
    - *Limitation*: The high-speed incremental diff engine leverages native Git commands (`git status --short`, `git diff --stat`).
@@ -218,7 +218,7 @@ bluarc/
 ### Mengapa bluarc Dibutuhkan?
 - **Mencegah Hilang Konteks**: AI agent sering lupa struktur arsitektur pada percakapan/sesi baru, menyebabkan regenerasi kode yang melanggar arsitektur.
 - **Hemat Token & Waktu**: Menghilangkan kebutuhan bagi AI untuk memindai ulang seluruh direktori dan ribuan baris kode di setiap tugas.
-- **Verifikasi Real-Time**: Informasi arsitektur pada berkas `.agents/codebase-map.md` selalu diverifikasi langsung terhadap kode sumber nyata di disk.
+- **Verifikasi Real-Time**: Informasi arsitektur pada berkas `blu-result/bluarc/codebase-map.md` selalu diverifikasi langsung terhadap kode sumber nyata di disk.
 
 ### Fitur Utama:
 1. **Mode Hibrida**: Bekerja secara otomatis di latar belakang (*Before Task*, *During Task*, *After Task*) atau melalui perintah manual (*initialize*, *update*, *rebuild*, *validate*, *impact*, *status*).
@@ -238,7 +238,7 @@ bluarc/
 
 - [x] **v1.0.0**: Core Skill, 15-Section Blueprint Template, Mapping Rules, Update Engine, Cross-platform Installers (`install.sh`, `install.ps1`), Headless Python Validator, Fixtures & Test Scenarios.
 - [x] **v1.1.0**: Advanced Filesystem Fallback Scanner (`scripts/scanner.py`), Automated Mermaid Syntax Validator & Table Fallback, Staleness/Drift Detection (`--check-staleness`), Official GitHub Actions CI Workflows (`.github/workflows/`).
-- [x] **v1.2.0**: Distributed Sub-Blueprints (`.agents/sub-blueprints/`), Context-Aware Progressive Loading, Unified `bluarc` CLI Engine, Background File Watcher (`scripts/watcher.py`).
+- [x] **v1.2.0**: Distributed Sub-Blueprints (`blu-result/bluarc/sub-blueprints/`), Context-Aware Progressive Loading, Unified `bluarc` CLI Engine, Background File Watcher (`scripts/watcher.py`).
 - [ ] **v1.3.0**: Interactive CLI visualizer and webview sidecar integration.
 - [ ] **v2.0.0**: Autonomous Architectural Evolution with LSP call-graph synthesis and swarm arbitration.
 

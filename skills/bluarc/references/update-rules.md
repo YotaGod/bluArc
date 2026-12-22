@@ -1,6 +1,6 @@
 # Update Rules: Synchronization & Lifecycle
 
-This reference defines the protocols for keeping `.agents/codebase-map.md` updated as code evolves. It specifies incremental updating vs. full rebuilding, Git-aware inspection techniques, the change trigger matrix, and fallback procedures when Git is unavailable.
+This reference defines the protocols for keeping `blu-result/bluarc/codebase-map.md` updated as code evolves. It specifies incremental updating vs. full rebuilding, Git-aware inspection techniques, the change trigger matrix, and fallback procedures when Git is unavailable.
 
 ---
 
@@ -33,7 +33,7 @@ Maintaining architectural memory requires efficiency. Agents must choose the cor
 | Strategy | When to Use | Execution Speed | Scope |
 | :--- | :--- | :--- | :--- |
 | **Incremental Update** *(Default)* | After completing regular tasks, fixing bugs, adding endpoints, or updating schemas. | Fast (seconds) | Modifies only touched entries in Section 5 (Module Registry), Section 7 (Data Flows), Section 8/9/10, and updates Section 14 & 15. |
-| **Full Rebuild** | Explicit `rebuild` command, major framework upgrades, monorepo reorganizations, or when validation detects severe drift. | Thorough (comprehensive) | Scans entire repository from scratch and rewrites `.agents/codebase-map.md`. |
+| **Full Rebuild** | Explicit `rebuild` command, major framework upgrades, monorepo reorganizations, or when validation detects severe drift. | Thorough (comprehensive) | Scans entire repository from scratch and rewrites `blu-result/bluarc/codebase-map.md`. |
 
 ---
 

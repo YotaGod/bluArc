@@ -51,7 +51,7 @@ We welcome additional installers or sidecar hooks for emerging agent platforms:
 
 3. **Test with Sample Workspaces**:
    - Test running `initialize` and `validate` against a sample repository.
-   - Inspect `.agents/codebase-map.md` to confirm all 15 sections format cleanly without markdown syntax errors.
+   - Inspect `blu-result/bluarc/codebase-map.md` to confirm all 15 sections format cleanly without markdown syntax errors.
 
 ---
 

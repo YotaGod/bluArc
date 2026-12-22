@@ -259,10 +259,10 @@ BOOTSTRAP_CONTENT="${BOOTSTRAP_MARKER_START}
 This project uses **bluarc** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
 
 ### Mandatory Loading Protocol
-1. **ALWAYS read \`.agents/codebase-map.md\` first** (Level 1 - Global Architecture).
+1. **ALWAYS read \`blu-result/bluarc/codebase-map.md\` first** (Level 1 - Global Architecture).
 2. **Identify the domain** touched by the current task from the Sub-Blueprints Index.
-3. **Load ONLY \`.agents/sub-blueprints/<domain>.md\`** (Level 2) for the relevant domain. Never load all domains.
-4. **Load \`.agents/sub-blueprints/<domain>/<module>.md\`** (Level 3) ONLY if making interface/contract-level changes.
+3. **Load ONLY \`blu-result/bluarc/sub-blueprints/<domain>.md\`** (Level 2) for the relevant domain. Never load all domains.
+4. **Load \`blu-result/bluarc/sub-blueprints/<domain>/<module>.md\`** (Level 3) ONLY if making interface/contract-level changes.
 5. **Level 4 detail** is loaded ONLY on explicit user request for implementation details.
 
 ### Operational Rules

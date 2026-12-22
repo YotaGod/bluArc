@@ -1,6 +1,6 @@
 # Mapping Rules & Depth Guidelines
 
-This reference defines how AI coding agents should map a codebase into `.agents/codebase-map.md` and the hierarchical sub-blueprint system. It provides standards for mapping depth, the 4-level hierarchical architecture, module verification tagging, and directory ignore lists.
+This reference defines how AI coding agents should map a codebase into `blu-result/bluarc/codebase-map.md` and the hierarchical sub-blueprint system. It provides standards for mapping depth, the 4-level hierarchical architecture, module verification tagging, and directory ignore lists.
 
 ---
 
@@ -10,17 +10,17 @@ Codebase documentation must strike a balance between high-level architectural in
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│ Level 1: Global Architecture  (.agents/codebase-map.md)               │
+│ Level 1: Global Architecture  (blu-result/bluarc/codebase-map.md)      │
 │  - Project overview, major domains, global tech stack                  │
 │  - High-level architecture style, Sub-Blueprints Index                 │
 │  - Token budget: 500–700 tokens. ALWAYS read first.                    │
 ├────────────────────────────────────────────────────────────────────────┤
-│ Level 2: Domain Architecture  (.agents/sub-blueprints/<domain>.md)    │
+│ Level 2: Domain Architecture  (blu-result/bluarc/sub-blueprints/<dom>) │
 │  - Domain responsibilities, module list, internal dependencies         │
 │  - Domain-scoped data flows and public API surface                     │
 │  - Token budget: 400–600 tokens. Load ONLY the relevant domain.        │
 ├────────────────────────────────────────────────────────────────────────┤
-│ Level 3: Module Architecture  (.agents/sub-blueprints/<domain>/<mod>) │
+│ Level 3: Module Architecture  (blu-result/bluarc/sub-blueprints/<d>/<m>)│
 │  - Entry points, public interfaces, local/cross-domain dependencies    │
 │  - Database entities, verification metadata                            │
 │  - Token budget: 300–500 tokens. Load only for interface-level changes.│
@@ -80,9 +80,9 @@ bluarc v2.0.0 replaces the flat single-file blueprint with an optional hierarchi
 
 | Mode | Root File | Sub-Blueprint Directory | Use When |
 | :--- | :--- | :--- | :--- |
-| **Single-File** (v1.x compatible) | `.agents/codebase-map.md` | Not present | Projects with ≤40 modules |
-| **Distributed** (v1.2+ feature) | `.agents/codebase-map.md` (index) | `.agents/sub-blueprints/<domain>.md` | 10–50 domains |
-| **Hierarchical** (v2.0 feature) | `.agents/codebase-map.md` (global index) | `.agents/sub-blueprints/<domain>.md` + `.agents/sub-blueprints/<domain>/<module>.md` | 50+ modules or complex domains |
+| **Single-File** (v1.x compatible) | `blu-result/bluarc/codebase-map.md` | Not present | Projects with ≤40 modules |
+| **Distributed** (v1.2+ feature) | `blu-result/bluarc/codebase-map.md` (index) | `blu-result/bluarc/sub-blueprints/<domain>.md` | 10–50 domains |
+| **Hierarchical** (v2.0 feature) | `blu-result/bluarc/codebase-map.md` (global index) | `blu-result/bluarc/sub-blueprints/<domain>.md` + `blu-result/bluarc/sub-blueprints/<domain>/<module>.md` | 50+ modules or complex domains |
 
 ### Level 1 Content Rules
 - Section 5 Module Registry at Level 1 must list DOMAINS (not individual files).
@@ -97,7 +97,7 @@ bluarc v2.0.0 replaces the flat single-file blueprint with an optional hierarchi
 
 ### Level 3 Content Rules
 - One file per module, nested under the domain directory.
-- Path: `.agents/sub-blueprints/<domain>/<module-slug>.md`
+- Path: `blu-result/bluarc/sub-blueprints/<domain>/<module-slug>.md`
 - Must include a machine-readable metadata block at the top.
 - Level 4 is appended as the last section of the Level 3 file (not a separate file).
 
@@ -144,7 +144,7 @@ AI agents using bluarc v2.0.0 MUST follow this loading sequence precisely:
 User Prompt Received
        │
        ▼
-Step 1: READ .agents/codebase-map.md (Level 1 — Global Architecture)
+Step 1: READ blu-result/bluarc/codebase-map.md (Level 1 — Global Architecture; fallback: .agents/codebase-map.md)
        │
        ├─ Is this a global/cross-domain question?
        │  YES → Answer from Level 1. STOP. Do not load sub-blueprints.
@@ -155,14 +155,14 @@ Step 2: IDENTIFY domain(s) touched by the prompt
        ├─ No sub-blueprints directory? → Work with Level 1 only. STOP.
        │
        ▼
-Step 3: LOAD .agents/sub-blueprints/<domain>.md (Level 2)
+Step 3: LOAD blu-result/bluarc/sub-blueprints/<domain>.md (Level 2)
        │  Load ONLY the matching domain. Never load all domains.
        │
        ├─ Are changes limited to internal implementation?
        │  YES → Work from Level 2. STOP.
        │
        ▼
-Step 4 (Conditional): LOAD .agents/sub-blueprints/<domain>/<module>.md (Level 3)
+Step 4 (Conditional): LOAD blu-result/bluarc/sub-blueprints/<domain>/<module>.md (Level 3)
        │  ONLY if: change touches a public interface/API, exported contract,
        │  database schema owned by this module, or cross-domain dependency.
        │
@@ -206,8 +206,9 @@ To prevent context exhaustion and irrelevant noise, AI agents MUST NEVER scan or
 
 ### Version Control & Agent Tracking
 - `.git/`, `.svn/`, `.hg/`
-- `.agents/scratch/` (Temporary agent notes; do not index as source)
-- `.agents/.pending-changes.json`, `.agents/.bluarc.pid`, `.agents/.cache_scan.json` (Runtime artifacts)
+- `blu-result/` (Generated ecosystem artifacts and blueprints; do not index as source)
+- `blu-result/bluarc/scratch/` (Temporary agent notes; do not index as source)
+- `blu-result/bluarc/.pending-changes.json`, `blu-result/bluarc/.bluarc.pid`, `blu-result/bluarc/.cache_scan.json` (Runtime artifacts)
 
 ### Caches, Temporary Files & Logs
 - `.cache/`, `.turbo/`, `.parcel-cache/`
@@ -246,9 +247,9 @@ When maintaining codebase blueprints for large repositories or multi-package mon
      ```
 3. **Hierarchical Blueprint System (v2.0.0 Solution)**:
    For repositories with more than 15–50 modules, use the full Hierarchical Architecture:
-   - **Level 1** (`.agents/codebase-map.md`): Global index only. Domains aggregated into single rows. Max 700 tokens.
-   - **Level 2** (`.agents/sub-blueprints/<domain>.md`): Per-domain detail. Load only the touched domain.
-   - **Level 3** (`.agents/sub-blueprints/<domain>/<module>.md`): Per-module detail. Load only for interface-level changes.
+   - **Level 1** (`blu-result/bluarc/codebase-map.md`): Global index only. Domains aggregated into single rows. Max 700 tokens.
+   - **Level 2** (`blu-result/bluarc/sub-blueprints/<domain>.md`): Per-domain detail. Load only the touched domain.
+   - **Level 3** (`blu-result/bluarc/sub-blueprints/<domain>/<module>.md`): Per-module detail. Load only for interface-level changes.
    - **Progressive Context Loading Rule**: Agents are strictly FORBIDDEN from reading all sub-blueprints at task start.
 
 ---

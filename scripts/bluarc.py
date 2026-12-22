@@ -44,16 +44,26 @@ except ImportError:
 def resolve_project_root(path_str: str = ".") -> Path:
     p = Path(path_str).resolve()
     if p.is_file() and p.name == "codebase-map.md":
+        if p.parent.name == "bluarc" and p.parent.parent.name == "blu-result":
+            return p.parent.parent.parent
         return p.parent.parent if p.parent.name == ".agents" else p.parent
     return p
 
 
 def get_blueprint_path(root_path: Path) -> Path:
-    return root_path / ".agents" / "codebase-map.md"
+    new_path = root_path / "blu-result" / "bluarc" / "codebase-map.md"
+    legacy_path = root_path / ".agents" / "codebase-map.md"
+    if new_path.is_file() or not legacy_path.is_file():
+        return new_path
+    return legacy_path
 
 
 def get_sub_blueprints_dir(root_path: Path) -> Path:
-    return root_path / ".agents" / "sub-blueprints"
+    new_dir = root_path / "blu-result" / "bluarc" / "sub-blueprints"
+    legacy_dir = root_path / ".agents" / "sub-blueprints"
+    if new_dir.is_dir() or not legacy_dir.is_dir():
+        return new_dir
+    return legacy_dir
 
 
 # ------------------------------------------------------------------------------

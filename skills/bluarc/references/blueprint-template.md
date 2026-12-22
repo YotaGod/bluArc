@@ -1,6 +1,6 @@
-# Blueprint Template: `.agents/codebase-map.md`
+# Blueprint Template: `blu-result/bluarc/codebase-map.md`
 
-This document defines the canonical structure for `.agents/codebase-map.md`. When initializing or rebuilding the codebase map, follow this exact 15-section layout.
+This document defines the canonical structure for `blu-result/bluarc/codebase-map.md`. When initializing or rebuilding the codebase map, ensure `blu-result/bluarc/` exists and follow this exact 15-section layout.
 
 > **Tailoring & Irrelevant Sections**:
 > If a section does not apply to the current project (for example, **Section 8: API Mapping** in a CLI tool or desktop library, or **Section 9: Database Mapping** in a stateless frontend), you may either mark the section as `*N/A — Not applicable to this project*` or omit the section heading entirely. Keep sections that capture the project's actual architecture.
@@ -87,8 +87,8 @@ Comprehensive registry of all first-party modules and major components.
 
 | Domain / Service | Sub-Blueprint Path | Scope / Root Path | Status |
 | :--- | :--- | :--- | :--- |
-| `API` | `.agents/sub-blueprints/api.md` | `apps/api` | [Verified] |
-| `Web` | `.agents/sub-blueprints/web.md` | `apps/web` | [Verified] |
+| `API` | `blu-result/bluarc/sub-blueprints/api.md` | `apps/api` | [Verified] |
+| `Web` | `blu-result/bluarc/sub-blueprints/web.md` | `apps/web` | [Verified] |
 
 ---
 

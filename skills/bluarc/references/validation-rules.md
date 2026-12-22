@@ -1,6 +1,6 @@
 # Validation Rules & Audit Procedures
 
-This reference defines how AI coding agents validate the accuracy of `.agents/codebase-map.md` against actual source files. Use these rules during the `validate` intent, during scheduled audits, or before major refactorings.
+This reference defines how AI coding agents validate the accuracy of `blu-result/bluarc/codebase-map.md` (or legacy `.agents/codebase-map.md`) against actual source files. Use these rules during the `validate` intent, during scheduled audits, or before major refactorings.
 
 ---
 
@@ -76,7 +76,7 @@ Execute this checklist sequentially when performing a `validate` task:
 
 ## 3. Health Score & Status Metrics
 
-Section 15 of `.agents/codebase-map.md` records the overall health of the architectural map. Compute and update these values during validation:
+Section 15 of `blu-result/bluarc/codebase-map.md` records the overall health of the architectural map. Compute and update these values during validation:
 
 ### Formulas & Thresholds
 
@@ -97,7 +97,7 @@ When the agent finishes a `validate` run, it should report findings in the follo
 ```markdown
 ### bluarc Blueprint Validation Report
 
-- **Target File**: `.agents/codebase-map.md`
+- **Target File**: `blu-result/bluarc/codebase-map.md`
 - **Result**: [PASSED | REPAIRED | REBUILD RECOMMENDED]
 - **Verification Ratio**: XX% ([Verified] count / Total count)
 - **Health Status**: [Healthy | Drift Detected | Needs Rebuild]
