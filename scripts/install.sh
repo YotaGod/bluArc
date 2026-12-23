@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # bluarc v2.0 - Universal Cross-Platform Installer (Linux & macOS)
-# Installs persistent architectural memory skill and CLI for AI coding agents.
+# Installs persistent architectural memory skill, CLI, MCP server & agent rules.
 # ==============================================================================
 
 set -euo pipefail
@@ -59,6 +59,7 @@ SKILL_FILES=(
     "references/mapping-rules.md"
     "references/update-rules.md"
     "references/validation-rules.md"
+    "references/zero-cli-prompt.md"
 )
 
 CLI_FILES=(
@@ -66,11 +67,13 @@ CLI_FILES=(
     "scripts/bluarc.cmd"
     "scripts/bluarc.ps1"
     "scripts/bluarc.py"
+    "scripts/bluarc_paths.py"
     "scripts/validate-blueprint.py"
     "scripts/scanner.py"
     "scripts/watcher.py"
     "scripts/graph_export.py"
     "scripts/visualizer.py"
+    "scripts/mcp_server.py"
 )
 
 show_help() {
@@ -83,7 +86,7 @@ ${COLOR_BOLD}USAGE:${COLOR_RESET}
 
 ${COLOR_BOLD}OPTIONS:${COLOR_RESET}
     --scope <all|global|project>  Installation scope (default: all)
-    --agent <all|codex|claude|antigravity> Target agent (default: all)
+    --agent <all|universal|codex|claude|antigravity|cursor|windsurf|copilot|cline|gemini>
     --target-dir <path>           Specify custom target directory
     --dry-run                     Preview actions without modifying disk
     --upgrade                     Safely overwrite existing files
@@ -185,13 +188,17 @@ fetch_or_copy_file() {
 HOME_DIR="${HOME:-~}"
 CLI_BIN_DIR="${HOME_DIR}/.bluarc/bin"
 log_info "Installing bluarc CLI to: ${CLI_BIN_DIR}"
-mkdir -p "$CLI_BIN_DIR"
+if [ "$DRY_RUN" != true ]; then
+    mkdir -p "$CLI_BIN_DIR"
+fi
 
 for cli_file in "${CLI_FILES[@]}"; do
     base_name="$(basename "$cli_file")"
     dest_path="${CLI_BIN_DIR}/${base_name}"
     fetch_or_copy_file "$cli_file" "$dest_path"
-    chmod +x "$dest_path" 2>/dev/null || true
+    if [ "$DRY_RUN" != true ]; then
+        chmod +x "$dest_path" 2>/dev/null || true
+    fi
 done
 log_success "CLI tools installed to ${CLI_BIN_DIR}"
 
@@ -199,7 +206,7 @@ log_success "CLI tools installed to ${CLI_BIN_DIR}"
 add_to_path() {
     local profile_file="$1"
     local export_line="export PATH=\"\$HOME/.bluarc/bin:\$PATH\""
-    if [ -f "$profile_file" ]; then
+    if [ "$DRY_RUN" != true ] && [ -f "$profile_file" ]; then
         if ! grep -qF ".bluarc/bin" "$profile_file"; then
             printf "\n# bluarc CLI\n%s\n" "$export_line" >> "$profile_file"
             log_success "Added bluarc to PATH in $profile_file"
@@ -216,12 +223,15 @@ if [ -n "$CUSTOM_TARGET_DIR" ]; then
 else
     if [ "$SCOPE" = "all" ] || [ "$SCOPE" = "global" ]; then
         case "$AGENT" in
-            all)
+            all|universal)
                 INSTALL_DIRS+=(
                     "$HOME_DIR/.agents/skills/bluarc"
                     "$HOME_DIR/.claude/skills/bluarc"
                     "$HOME_DIR/.gemini/antigravity/skills/bluarc"
                 )
+                if [ -d "$HOME_DIR/.cursor" ]; then
+                    INSTALL_DIRS+=("$HOME_DIR/.cursor/skills/bluarc")
+                fi
                 ;;
             codex)
                 INSTALL_DIRS+=("$HOME_DIR/.agents/skills/bluarc")
@@ -229,13 +239,16 @@ else
             claude)
                 INSTALL_DIRS+=("$HOME_DIR/.claude/skills/bluarc")
                 ;;
-            antigravity)
+            antigravity|gemini)
                 INSTALL_DIRS+=("$HOME_DIR/.gemini/antigravity/skills/bluarc")
+                ;;
+            cursor)
+                INSTALL_DIRS+=("$HOME_DIR/.cursor/skills/bluarc")
                 ;;
         esac
     fi
     if [ "$SCOPE" = "all" ] || [ "$SCOPE" = "project" ]; then
-        if [ -d "./.git" ] || [ -f "./package.json" ] || [ -f "./pyproject.toml" ] || [ "$SCOPE" = "project" ]; then
+        if [ -d "./.git" ] || [ -f "./package.json" ] || [ -f "./pyproject.toml" ] || [ -f "./Cargo.toml" ] || [ -f "./go.mod" ] || [ -f "./pubspec.yaml" ] || [ "$SCOPE" = "project" ]; then
             INSTALL_DIRS+=("./skills/bluarc")
         fi
     fi
@@ -259,30 +272,38 @@ BOOTSTRAP_CONTENT="${BOOTSTRAP_MARKER_START}
 This project uses **bluarc** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
 
 ### Mandatory Loading Protocol
-1. **ALWAYS read \`blu-result/bluarc/codebase-map.md\` first** (Level 1 - Global Architecture).
+1. **ALWAYS read \`blu-result/bluarc/codebase-map.md\` first** (Level 1 - Global Architecture; fallback: \`.agents/codebase-map.md\`).
 2. **Identify the domain** touched by the current task from the Sub-Blueprints Index.
 3. **Load ONLY \`blu-result/bluarc/sub-blueprints/<domain>.md\`** (Level 2) for the relevant domain. Never load all domains.
 4. **Load \`blu-result/bluarc/sub-blueprints/<domain>/<module>.md\`** (Level 3) ONLY if making interface/contract-level changes.
 5. **Level 4 detail** is loaded ONLY on explicit user request for implementation details.
 
 ### Operational Rules
-- Respect registered layer boundaries, export contracts, and dependency flows.
+- Respect registered layer boundaries, export contracts, and dependency flows across any language or framework.
 - Record cross-service dependencies with Confidence labels: Confirmed | Inferred | Unverified.
 - Flag circular dependencies as [CIRCULAR DEPENDENCY - REVIEW REQUIRED].
 - Never auto-apply destructive blueprint changes from drift detection reports.
 
-### CLI Tools Available
+### CLI & MCP Tools Available (Optional; Zero-CLI file mode also supported)
 - \`bluarc status\` - Architecture health summary and mode detection.
 - \`bluarc validate --check-drift\` - Drift detection across all modules.
 - \`bluarc analyze <module>\` - Hierarchical context for a specific module.
 - \`bluarc dependencies [--module <name>]\` - Full dependency map.
+- \`bluarc visualize [--format svg|dot|mermaid]\` - Generate architecture diagram.
+- \`bluarc mcp\` - Stdio MCP server for AI IDEs.
 - For complete protocols, consult \`skills/bluarc/SKILL.md\`.
 ${BOOTSTRAP_MARKER_END}"
 
 apply_bootstrap() {
     local target_file="$1"
+    local prefix="${2:-}"
+    if [ "$DRY_RUN" = true ]; then
+        log_dryrun "Bootstrap instructions in $target_file"
+        return 0
+    fi
+    mkdir -p "$(dirname "$target_file")"
     if [ ! -f "$target_file" ]; then
-        printf "%s\n" "$BOOTSTRAP_CONTENT" > "$target_file"
+        printf "%s%s\n" "$prefix" "$BOOTSTRAP_CONTENT" > "$target_file"
         log_success "Created and bootstrapped $target_file"
         return 0
     fi
@@ -302,11 +323,47 @@ apply_bootstrap() {
     fi
 }
 
-if [ "$SCOPE" = "all" ] || [ "$SCOPE" = "project" ]; then
-    if [ -d "./.git" ] || [ "$SCOPE" = "project" ]; then
-        apply_bootstrap "AGENTS.md"
-        apply_bootstrap "CLAUDE.md"
-    fi
+CURSOR_PREFIX="---
+description: bluarc persistent codebase architecture memory and hierarchy rules
+globs:
+alwaysApply: true
+---
+
+"
+
+IN_PROJECT=false
+if [ "$SCOPE" = "project" ] || { [ "$SCOPE" = "all" ] && { [ -d "./.git" ] || [ -f "./package.json" ] || [ -f "./pyproject.toml" ] || [ -f "./Cargo.toml" ] || [ -f "./go.mod" ] || [ -f "./pubspec.yaml" ]; }; }; then
+    IN_PROJECT=true
+fi
+
+if [ "$IN_PROJECT" = true ]; then
+    case "$AGENT" in
+        all)
+            apply_bootstrap "AGENTS.md"
+            apply_bootstrap "CLAUDE.md"
+            [ -f "GEMINI.md" ] && apply_bootstrap "GEMINI.md"
+            { [ -d ".cursor" ] || [ -f ".cursorrules" ]; } && apply_bootstrap ".cursor/rules/bluarc.mdc" "$CURSOR_PREFIX"
+            { [ -f ".windsurfrules" ] || [ -d ".windsurf" ]; } && apply_bootstrap ".windsurfrules"
+            { [ -f ".clinerules" ] || [ -f ".roomodes" ]; } && apply_bootstrap ".clinerules"
+            [ -d ".github" ] && apply_bootstrap ".github/copilot-instructions.md"
+            ;;
+        universal)
+            apply_bootstrap "AGENTS.md"
+            apply_bootstrap "CLAUDE.md"
+            apply_bootstrap "GEMINI.md"
+            apply_bootstrap ".cursor/rules/bluarc.mdc" "$CURSOR_PREFIX"
+            apply_bootstrap ".windsurfrules"
+            apply_bootstrap ".clinerules"
+            apply_bootstrap ".github/copilot-instructions.md"
+            ;;
+        codex) apply_bootstrap "AGENTS.md" ;;
+        claude) apply_bootstrap "CLAUDE.md" ;;
+        gemini|antigravity) apply_bootstrap "GEMINI.md" ;;
+        cursor) apply_bootstrap ".cursor/rules/bluarc.mdc" "$CURSOR_PREFIX" ;;
+        windsurf) apply_bootstrap ".windsurfrules" ;;
+        cline) apply_bootstrap ".clinerules" ;;
+        copilot) apply_bootstrap ".github/copilot-instructions.md" ;;
+    esac
 fi
 
 # 4. Check Python
@@ -315,7 +372,7 @@ if command -v python3 >/dev/null 2>&1; then
 elif command -v python >/dev/null 2>&1; then
     log_success "Python detected: $(command -v python)"
 else
-    log_warning "Python 3 is not yet detected on PATH. Please install python3 to run the CLI."
+    log_warning "Python 3 not detected on PATH. Skill files still work in Zero-CLI AI mode."
 fi
 
 printf "\n${COLOR_GREEN}==========================================================${COLOR_RESET}\n"
@@ -323,5 +380,5 @@ printf "${COLOR_GREEN}     [SUCCESS] bluarc installation completed!             
 printf "${COLOR_GREEN}==========================================================${COLOR_RESET}\n\n"
 printf "Next Steps:\n"
 printf "  1. Restart your terminal (or run: export PATH=\"\$HOME/.bluarc/bin:\$PATH\")\n"
-printf "  2. Run: ${COLOR_CYAN}bluarc status${COLOR_RESET}\n"
-printf "  3. In your AI agent, prompt: ${COLOR_CYAN}\"Initialize bluarc on this codebase\"${COLOR_RESET}\n\n"
+printf "  2. Run: ${COLOR_CYAN}bluarc init && bluarc status${COLOR_RESET}\n"
+printf "  3. In ANY AI tool, prompt: ${COLOR_CYAN}\"Initialize bluarc on this codebase\"${COLOR_RESET}\n\n"

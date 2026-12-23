@@ -15,6 +15,15 @@ import json
 import argparse
 from pathlib import Path
 
+CURRENT_DIR = Path(__file__).resolve().parent
+if str(CURRENT_DIR) not in sys.path:
+    sys.path.insert(0, str(CURRENT_DIR))
+
+try:
+    import bluarc_paths
+except ImportError:
+    bluarc_paths = None
+
 
 IGNORED_DIRECTORIES = {
     "node_modules",
@@ -41,7 +50,8 @@ IGNORED_DIRECTORIES = {
     "venv",
     "env",
     ".pytest_cache",
-    ".agents/scratch",
+    ".agents",
+    "blu-result",
 }
 
 IGNORED_FILE_EXTENSIONS = {
@@ -64,7 +74,14 @@ IGNORED_FILE_EXTENSIONS = {
     ".gz",
 }
 
-CACHE_FILE_REL = Path(".agents") / ".cache_scan.json"
+def get_cache_file(root_path: Path) -> Path:
+    if bluarc_paths:
+        return bluarc_paths.get_state_dir(root_path) / ".cache_scan.json"
+    new_dir = root_path / "blu-result" / "bluarc"
+    legacy_dir = root_path / ".agents"
+    if (new_dir / "codebase-map.md").is_file() or not (legacy_dir / "codebase-map.md").is_file():
+        return new_dir / ".cache_scan.json"
+    return legacy_dir / ".cache_scan.json"
 
 
 def is_git_repository(root_path: Path) -> bool:
@@ -178,8 +195,8 @@ def should_ignore(rel_path: str) -> bool:
     for part in parts:
         if part in IGNORED_DIRECTORIES:
             return True
-        if part.startswith(".") and part not in (".agents",):
-            # Ignore hidden dirs e.g. .cache, .turbo
+        if part.startswith("."):
+            # Ignore hidden dirs e.g. .cache, .turbo, .agents
             return True
 
     for ext in IGNORED_FILE_EXTENSIONS:
@@ -191,10 +208,11 @@ def should_ignore(rel_path: str) -> bool:
 
 def get_filesystem_changes(root_path: Path, save_cache: bool = True) -> dict:
     """
-    Performs recursive filesystem scan comparing against .agents/.cache_scan.json.
+    Performs recursive filesystem scan comparing against active .cache_scan.json.
     Guarantees loop-free traversal (follow_symlinks=False).
     """
-    cache_file = root_path / CACHE_FILE_REL
+    cache_file = get_cache_file(root_path)
+    cache_rel_str = str(cache_file.relative_to(root_path)).replace("\\", "/")
     old_cache = {}
 
     if cache_file.is_file():
@@ -230,7 +248,7 @@ def get_filesystem_changes(root_path: Path, save_cache: bool = True) -> dict:
                 continue
 
             # Don't track cache file itself
-            if rel_file == str(CACHE_FILE_REL).replace("\\", "/"):
+            if rel_file == cache_rel_str:
                 continue
 
             try:

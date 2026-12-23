@@ -40,8 +40,15 @@ try:
 except ImportError:
     visualizer = None
 
+try:
+    import bluarc_paths
+except ImportError:
+    bluarc_paths = None
+
 
 def resolve_project_root(path_str: str = ".") -> Path:
+    if bluarc_paths:
+        return bluarc_paths.resolve_project_root(path_str)
     p = Path(path_str).resolve()
     if p.is_file() and p.name == "codebase-map.md":
         if p.parent.name == "bluarc" and p.parent.parent.name == "blu-result":
@@ -51,6 +58,8 @@ def resolve_project_root(path_str: str = ".") -> Path:
 
 
 def get_blueprint_path(root_path: Path) -> Path:
+    if bluarc_paths:
+        return bluarc_paths.get_blueprint_path(root_path)
     new_path = root_path / "blu-result" / "bluarc" / "codebase-map.md"
     legacy_path = root_path / ".agents" / "codebase-map.md"
     if new_path.is_file() or not legacy_path.is_file():
@@ -59,6 +68,8 @@ def get_blueprint_path(root_path: Path) -> Path:
 
 
 def get_sub_blueprints_dir(root_path: Path) -> Path:
+    if bluarc_paths:
+        return bluarc_paths.get_sub_blueprints_dir(root_path)
     new_dir = root_path / "blu-result" / "bluarc" / "sub-blueprints"
     legacy_dir = root_path / ".agents" / "sub-blueprints"
     if new_dir.is_dir() or not legacy_dir.is_dir():
@@ -81,17 +92,31 @@ def cmd_init(args):
     blueprint.parent.mkdir(parents=True, exist_ok=True)
     proj_name = root.name
 
-    template_file = CURRENT_DIR / ".." / "skills" / "bluarc" / "references" / "blueprint-template.md"
-    content = ""
-    if template_file.is_file():
-        raw_text = template_file.read_text(encoding="utf-8")
-        # Extract markdown block
-        match = re.search(r"```markdown\s*\n(.*?)```", raw_text, re.DOTALL)
-        if match:
-            content = match.group(1).replace("[Project Name]", proj_name)
+    # Auto-discover project tech stack, entry points, directory tree, and initial modules
+    profile = bluarc_paths.discover_project_profile(root) if bluarc_paths else {
+        "tech_stack": ["Auto-detecting..."],
+        "entry_points": [],
+        "tree": f"{proj_name}/",
+        "modules": [],
+    }
+    stack_str = ", ".join(profile.get("tech_stack") or ["Standard"])
+    ep_rows = [
+        f"| `{ep['name']}` | `{ep['path']}` | {ep['type']} | {ep['purpose']} |"
+        for ep in profile.get("entry_points", [])
+    ]
+    ep_table = "\n".join(ep_rows) if ep_rows else "| *Pending AI inspection* | `N/A` | Auto-discovered | Run AI initialize to enrich |"
 
-    if not content:
-        content = f"""# Codebase Blueprint: {proj_name}
+    mod_list = profile.get("modules", [])
+    mod_rows = [
+        f"| `{m['name']}` | `{m['path']}` | {m['responsibility']} | {m['dependencies']} | {m['status']} |"
+        for m in mod_list
+    ]
+    mod_table = "\n".join(mod_rows)
+    tree_str = profile.get("tree") or f"{proj_name}/"
+    total_tracked = len(mod_list)
+    health_cat = "Healthy" if total_tracked == 0 else "Needs Verification"
+
+    content = f"""# Codebase Blueprint: {proj_name}
 
 > Auto-generated and maintained by **bluarc**. Source code is the ultimate truth.
 
@@ -99,33 +124,35 @@ def cmd_init(args):
 
 ## 1. Project Overview
 - **Name**: {proj_name}
-- **Core Purpose**: Initialized architectural blueprint.
-- **Primary Tech Stack**: Auto-detecting...
-- **Target Platform**: Standard Runtime
+- **Core Purpose**: Auto-discovered architectural blueprint (enrich via AI agent `bluarc initialize`).
+- **Primary Tech Stack**: {stack_str}
+- **Target Platform**: Cross-Platform / Standard Runtime
 
 ---
 
 ## 2. Entry Points
 | Entry Point | File Path | Type | Purpose / Trigger |
 | :--- | :--- | :--- | :--- |
+{ep_table}
 
 ---
 
 ## 3. Directory Structure
 ```
-{proj_name}/
+{tree_str}
 ```
 
 ---
 
 ## 4. Architecture Overview
-- **Architectural Style**: Modular Architecture
+- **Architectural Style**: Modular Architecture ({stack_str})
 
 ---
 
 ## 5. Module Registry
 | Module | Path | Responsibility | Dependencies | Status |
 | :--- | :--- | :--- | :--- | :--- |
+{mod_table}
 
 ---
 
@@ -168,16 +195,16 @@ graph TD
 ---
 
 ## 14. Recent Architectural Changes
-- **{datetime.now(timezone.utc).strftime('%Y-%m-%d')}**: Initialized bluarc architectural blueprint.
+- **{datetime.now(timezone.utc).strftime('%Y-%m-%d')}**: Initialized bluarc architectural blueprint (auto-discovered stack: {stack_str}).
 
 ---
 
 ## 15. Mapping Health
 - **Last Updated**: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}
 - **Agent / Tool**: bluarc v2.0.0
-- **Health Status**: Healthy
-- **Total Tracked Modules**: 0
-- **Verification Ratio**: 100%
+- **Health Status**: {health_cat}
+- **Total Tracked Modules**: {total_tracked}
+- **Verification Ratio**: 0%
 """
 
     if args.distributed:
@@ -193,7 +220,7 @@ graph TD
 
     blueprint.write_text(content, encoding="utf-8")
     mode_desc = "Distributed Mode" if args.distributed else "Single-File Mode"
-    print(f"✔ Successfully initialized {mode_desc} at '{blueprint}'.")
+    print(f"✔ Successfully initialized {mode_desc} at '{blueprint}' (Stack: {stack_str}, Inferred modules: {total_tracked}).")
     return 0
 
 
@@ -344,12 +371,18 @@ def cmd_migrate(args):
                 mod_deps = cols[3]
                 mod_stat = cols[4]
 
-                # Identify domain from path (e.g. src/modules/auth -> auth, or apps/api -> api)
+                # Identify domain across diverse language conventions
                 parts = Path(mod_path).parts
                 domain = "core"
-                if len(parts) >= 2 and parts[0] in ("src", "app", "apps", "packages", "lib"):
-                    domain = parts[1] if parts[0] in ("apps", "packages") or len(parts) == 2 else parts[2]
-                domain = re.sub(r"[^a-zA-Z0-9_-]", "", domain.lower())
+                multi_roots = ("src", "app", "apps", "packages", "services", "lib", "crates", "cmd", "internal", "pkg", "supabase")
+                if len(parts) >= 2 and parts[0] in multi_roots:
+                    if parts[0] in ("apps", "packages", "services", "crates", "cmd", "internal", "pkg") or len(parts) == 2:
+                        domain = parts[1]
+                    else:
+                        domain = parts[2]
+                elif len(parts) >= 1 and parts[0] not in (".", ""):
+                    domain = Path(parts[0]).stem
+                domain = re.sub(r"[^a-zA-Z0-9_-]", "", domain.lower()) or "core"
 
                 if domain not in domain_buckets:
                     domain_buckets[domain] = []
@@ -417,12 +450,21 @@ def cmd_migrate(args):
 - **Verification Ratio**: 100%
 """
         sub_file.write_text(sub_content, encoding="utf-8")
-        sub_index_rows.append(f"| `{domain.capitalize()}` | `.agents/sub-blueprints/{domain}.md` | `src/modules/{domain}` | [Verified] |")
-        print(f"  [+] Created sub-blueprint: {sub_file.relative_to(root)}")
+        try:
+            sub_rel = str(sub_file.relative_to(root)).replace("\\", "/")
+        except ValueError:
+            sub_rel = f"blu-result/bluarc/sub-blueprints/{domain}.md"
+        scope_path = mods[0]["path"] if mods else f"src/{domain}"
+        sub_index_rows.append(f"| `{domain.capitalize()}` | `{sub_rel}` | `{scope_path}` | [Verified] |")
+        print(f"  [+] Created sub-blueprint: {sub_rel}")
 
     # Update root blueprint with Sub-Blueprints Index
     if not sub_index_rows:
-        sub_index_rows.append("| `Core` | `.agents/sub-blueprints/core.md` | `src/` | [Verified] |")
+        try:
+            default_rel = str((sub_dir / "core.md").relative_to(root)).replace("\\", "/")
+        except ValueError:
+            default_rel = "blu-result/bluarc/sub-blueprints/core.md"
+        sub_index_rows.append(f"| `Core` | `{default_rel}` | `src/` | [Verified] |")
 
     sub_index_block = f"""
 ### Sub-Blueprints Index (Distributed Mode)
@@ -830,6 +872,19 @@ def cmd_visualize(args):
         return 1
 
 
+# ------------------------------------------------------------------------------
+# Command: mcp (v2.0.0)
+# ------------------------------------------------------------------------------
+def cmd_mcp(args):
+    try:
+        import mcp_server
+    except ImportError:
+        print("[ERR] mcp_server.py module not found.", file=sys.stderr)
+        return 1
+    mcp_server.serve_stdio(default_path=args.path)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="bluarc",
@@ -892,8 +947,12 @@ def main():
     p_viz = subparsers.add_parser("visualize", help="Generate architecture visual diagram (SVG, DOT, Mermaid)")
     p_viz.add_argument("--path", default=".", help="Project directory")
     p_viz.add_argument("--format", choices=["svg", "dot", "mermaid"], default="svg", help="Output format: svg, dot, mermaid (default: svg)")
-    p_viz.add_argument("--output", default="", help="Custom output file path (default: .agents/architecture.svg)")
+    p_viz.add_argument("--output", default="", help="Custom output file path (default: blu-result/bluarc/architecture.svg)")
     p_viz.add_argument("--no-sub-blueprints", action="store_true", help="Exclude domain sub-blueprints")
+
+    # mcp (v2.0.0)
+    p_mcp = subparsers.add_parser("mcp", help="Start stdio MCP server for AI coding IDEs")
+    p_mcp.add_argument("--path", default=".", help="Default project directory")
 
     args = parser.parse_args()
 
@@ -912,6 +971,7 @@ def main():
         "analyze": cmd_analyze,
         "dependencies": cmd_dependencies,
         "visualize": cmd_visualize,
+        "mcp": cmd_mcp,
     }
 
     code = handlers[args.subcommand](args)

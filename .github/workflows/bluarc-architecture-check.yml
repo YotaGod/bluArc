@@ -38,19 +38,19 @@ jobs:
             if [[ "$file" =~ ^(src|app|packages|lib|routes|database|api|pkg|cmd|internal)/ ]]; then
               CODE_CHANGED=true
             fi
-            if [[ "$file" == *".agents/codebase-map.md"* ]]; then
+            if [[ "$file" == *"blu-result/bluarc/codebase-map.md"* ]] || [[ "$file" == *".agents/codebase-map.md"* ]]; then
               BLUEPRINT_CHANGED=true
             fi
           done <<< "$CHANGED_FILES"
 
           if [ "$CODE_CHANGED" = true ] && [ "$BLUEPRINT_CHANGED" = false ]; then
-            echo "::warning title=Architecture Drift Detected::Source code files were modified without synchronizing '.agents/codebase-map.md'. Run 'bluarc update' or sync your architectural blueprint."
+            echo "::warning title=Architecture Drift Detected::Source code files were modified without synchronizing 'blu-result/bluarc/codebase-map.md'. Run 'bluarc update' or sync your architectural blueprint."
           else
             echo "Architecture blueprint is in sync with source changes."
           fi
 
       - name: Run Staleness Check on Blueprint
         run: |
-          if [ -f ".agents/codebase-map.md" ]; then
+          if [ -f "blu-result/bluarc/codebase-map.md" ] || [ -f ".agents/codebase-map.md" ]; then
             python scripts/validate-blueprint.py --check-staleness
           fi

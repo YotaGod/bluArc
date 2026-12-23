@@ -30,6 +30,11 @@ try:
 except ImportError:
     scanner = None
 
+try:
+    import bluarc_paths
+except ImportError:
+    bluarc_paths = None
+
 
 EXPECTED_SECTIONS = [
     (1, "Project Overview"),
@@ -69,8 +74,8 @@ def parse_args():
     )
     parser.add_argument(
         "--path",
-        default="blu-result/bluarc/codebase-map.md",
-        help="Path to the blueprint file (default: blu-result/bluarc/codebase-map.md)",
+        default="",
+        help="Path to the blueprint file or project directory (auto-detects blu-result/bluarc/codebase-map.md or .agents/codebase-map.md)",
     )
     parser.add_argument(
         "--check-files",
@@ -412,7 +417,10 @@ def validate_sub_blueprints(project_root: Path, root_content: str, check_files: 
     if sub_dir.is_dir():
         for md_file in sub_dir.glob("*.md"):
             if md_file.resolve() not in registered_files:
-                rel_path = f".agents/sub-blueprints/{md_file.name}"
+                try:
+                    rel_path = str(md_file.relative_to(project_root)).replace("\\", "/")
+                except ValueError:
+                    rel_path = f"{sub_dir.name}/{md_file.name}"
                 res["orphaned"].append(rel_path)
                 msg = f"Orphaned sub-blueprint '{rel_path}' exists on disk but is not indexed in root blueprint."
                 if strict:
@@ -659,18 +667,33 @@ def _get_changed_files_since(root: Path, since_date: str) -> list:
 
 def _has_structural_change(file_path: Path) -> bool:
     """
-    Heuristic: check if a source file contains structural keywords
-    that indicate architectural (interface/contract) changes.
+    Heuristic: check if a source file contains structural keywords across
+    20+ languages (JS/TS, Python, Rust, Go, PHP, Java/Kotlin, C#, Dart/Flutter,
+    Swift, Ruby, Elixir, C/C++, GDScript/Lua, SQL, Terraform/HCL, GraphQL/Proto).
     """
     STRUCTURAL_KEYWORDS = [
+        # JS / TS
         "export ", "exports.", "module.exports", "export default",
-        "export class", "export function", "export const",
-        "def ", "class ", "async def ",  # Python
-        "public ", "interface ", "abstract ",  # Java/C#/TS
-        "func ", "type ",  # Go
-        "CREATE TABLE", "ALTER TABLE", "DROP TABLE",  # SQL
-        "@app.route", "@router.", "app.get(", "app.post(",  # Routes
-        "addEventListener", "emit(", "on(",  # Events
+        "export class", "export function", "export const", "export interface", "export type",
+        # Python
+        "def ", "class ", "async def ",
+        # JVM / C# / TypeScript / Dart / Swift
+        "public ", "interface ", "abstract ", "sealed class", "data class",
+        "suspend fun ", "fun ", "protocol ", "mixin ", "extends StatelessWidget", "extends StatefulWidget",
+        # Go / Rust / Elixir / Ruby
+        "func ", "type ", "pub fn ", "pub struct ", "pub enum ", "pub trait ", "pub mod ", "impl ",
+        "defmodule ", "defp ", "module ",
+        # PHP / Laravel
+        "namespace ", "public function ", "Route::",
+        # C / C++ / Game engines (GDScript / Lua)
+        "typedef ", "struct ", "extends ", "signal ", "export var ",
+        # SQL / ORM / Schema
+        "CREATE TABLE", "ALTER TABLE", "DROP TABLE", "model ", "pgTable(", "sqliteTable(",
+        # Routes & Events
+        "@app.route", "@router.", "app.get(", "app.post(", "addEventListener", "emit(", "on(",
+        # Infrastructure / GraphQL / Protobuf
+        'resource "', 'module "', 'variable "', 'output "',
+        "type Query", "type Mutation", "service ", "message ", "rpc ",
     ]
     if not file_path.is_file():
         return False
@@ -927,8 +950,25 @@ def main():
                 print(f"  [WARN] {warn}")
         sys.exit(0 if result["valid"] else 1)
 
+    bp_arg = args.path
+    if not bp_arg:
+        if bluarc_paths:
+            bp_arg = str(bluarc_paths.get_blueprint_path(Path.cwd()))
+        else:
+            new_bp = Path("blu-result/bluarc/codebase-map.md")
+            legacy_bp = Path(".agents/codebase-map.md")
+            bp_arg = str(new_bp if (new_bp.is_file() or not legacy_bp.is_file()) else legacy_bp)
+    elif Path(bp_arg).is_dir():
+        dir_p = Path(bp_arg)
+        if bluarc_paths:
+            bp_arg = str(bluarc_paths.get_blueprint_path(dir_p))
+        else:
+            new_bp = dir_p / "blu-result" / "bluarc" / "codebase-map.md"
+            legacy_bp = dir_p / ".agents" / "codebase-map.md"
+            bp_arg = str(new_bp if (new_bp.is_file() or not legacy_bp.is_file()) else legacy_bp)
+
     res = validate_blueprint(
-        args.path,
+        bp_arg,
         check_files=args.check_files,
         check_staleness_flag=args.check_staleness,
         strict=args.strict,
@@ -939,7 +979,7 @@ def main():
         # Optionally attach drift results to JSON output
         if args.check_drift:
             drift_result = check_drift(
-                args.path,
+                bp_arg,
                 res.get("module_registry", []),
                 args.drift_exceptions,
             )
@@ -990,7 +1030,7 @@ def main():
         # --check-drift: print drift report after main validation output
         if args.check_drift:
             drift_result = check_drift(
-                args.path,
+                bp_arg,
                 res.get("module_registry", []),
                 args.drift_exceptions,
             )

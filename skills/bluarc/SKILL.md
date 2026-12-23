@@ -116,6 +116,7 @@ Detailed specifications are modularized in the `references/` directory. Consult 
 - **[Mapping Rules](file:///skills/bluarc/references/mapping-rules.md)**: Depth guidelines (Levels 1–3), status tag definitions (`[Verified]`, `[Inferred]`, `[Unverified]`, `[Stale]`), and comprehensive ignore rules.
 - **[Update Rules](file:///skills/bluarc/references/update-rules.md)**: Decision matrix for architectural vs. non-architectural changes, Git-aware inspection workflows, and non-Git fallback procedures.
 - **[Validation Rules](file:///skills/bluarc/references/validation-rules.md)**: Audit checklists, broken reference checks, stale entry pruning, and health score calculations.
+- **[Zero-CLI & Vibe-Coder Prompt](file:///skills/bluarc/references/zero-cli-prompt.md)**: Copy-paste instructions for using `bluarc` in any browser builder or AI IDE (Cursor, Windsurf, Copilot, Cline, Lovable, Bolt, v0, Replit) without Python/CLI.
 
 ---
 

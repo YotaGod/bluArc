@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
     bluarc v2.0 - Universal Windows Installer (PowerShell 5.1+ & Core)
-    Installs persistent architectural memory skill and CLI for AI coding agents.
+    Installs persistent architectural memory skill, CLI, MCP server, and agent rules.
 
 .EXAMPLE
     iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex
     irm https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex
-    .\install.ps1 -Scope project
+    .\install.ps1 -Scope project -Agent universal
 #>
 
 function Install-Bluarc {
@@ -17,7 +17,7 @@ function Install-Bluarc {
         [string]$Scope = "all",
 
         [Parameter(Position = 1)]
-        [ValidateSet("all", "codex", "claude", "antigravity", IgnoreCase = $true)]
+        [ValidateSet("all", "universal", "codex", "claude", "antigravity", "cursor", "windsurf", "copilot", "cline", "gemini", IgnoreCase = $true)]
         [string]$Agent = "all",
 
         [string]$TargetDir = "",
@@ -36,7 +36,7 @@ function Install-Bluarc {
         Write-Host ""
         Write-Host "OPTIONS:"
         Write-Host "    -Scope <all|global|project>  Installation scope (default: all)"
-        Write-Host "    -Agent <all|codex|claude|antigravity> Target agent (default: all)"
+        Write-Host "    -Agent <all|universal|codex|claude|antigravity|cursor|windsurf|copilot|cline|gemini>"
         Write-Host "    -Upgrade                     Overwrite existing files"
         Write-Host "    -DryRun                      Preview without modifying disk"
         Write-Host "    -Help                        Display this help"
@@ -71,7 +71,8 @@ function Install-Bluarc {
         "references/sub-blueprint-template.md",
         "references/mapping-rules.md",
         "references/update-rules.md",
-        "references/validation-rules.md"
+        "references/validation-rules.md",
+        "references/zero-cli-prompt.md"
     )
 
     $CliFiles = @(
@@ -79,11 +80,13 @@ function Install-Bluarc {
         "scripts/bluarc.ps1",
         "scripts/bluarc.py",
         "scripts/bluarc",
+        "scripts/bluarc_paths.py",
         "scripts/validate-blueprint.py",
         "scripts/scanner.py",
         "scripts/watcher.py",
         "scripts/graph_export.py",
-        "scripts/visualizer.py"
+        "scripts/visualizer.py",
+        "scripts/mcp_server.py"
     )
 
     # Detect local repo vs remote download
@@ -110,7 +113,12 @@ function Install-Bluarc {
     }
 
     function Copy-Or-FetchFile($relPath, $destinationPath) {
-        $destFolder = [System.IO.Path]::GetDirectoryName($destinationPath)
+        $resolvedDest = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($destinationPath)
+        if ($DryRun) {
+            Write-Info "[DRY-RUN] Write $resolvedDest"
+            return
+        }
+        $destFolder = [System.IO.Path]::GetDirectoryName($resolvedDest)
         if (-not (Test-Path $destFolder)) {
             New-Item -ItemType Directory -Path $destFolder -Force | Out-Null
         }
@@ -118,19 +126,17 @@ function Install-Bluarc {
         if ($LocalSourceDir) {
             $localPath = Join-Path $LocalSourceDir $relPath
             if (Test-Path $localPath) {
-                $destFull = [System.IO.Path]::GetFullPath($destinationPath)
-                $srcFull = [System.IO.Path]::GetFullPath($localPath)
-                if ($srcFull.TrimEnd('\') -ne $destFull.TrimEnd('\')) {
-                    Copy-Item -Path $srcFull -Destination $destFull -Force
+                $srcFull = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($localPath)
+                if ($srcFull.TrimEnd('\') -ne $resolvedDest.TrimEnd('\')) {
+                    Copy-Item -Path $srcFull -Destination $resolvedDest -Force
                 }
                 return
             }
         }
 
-        # Fallback to remote download
         $url = "$RepoRawBase/$relPath"
         try {
-            Invoke-WebRequest -Uri $url -OutFile $destinationPath -UseBasicParsing
+            Invoke-WebRequest -Uri $url -OutFile $resolvedDest -UseBasicParsing
         } catch {
             Write-Err "Failed to download $url : $_"
             throw
@@ -142,7 +148,7 @@ function Install-Bluarc {
     $CliBinDir = Join-Path $UserHome ".bluarc\bin"
 
     Write-Info "Installing bluarc CLI to: $CliBinDir"
-    if (-not (Test-Path $CliBinDir)) {
+    if (-not $DryRun -and -not (Test-Path $CliBinDir)) {
         New-Item -ItemType Directory -Path $CliBinDir -Force | Out-Null
     }
 
@@ -154,29 +160,30 @@ function Install-Bluarc {
     Write-Ok "CLI tools installed to $CliBinDir"
 
     # Add to User PATH if not present
-    try {
-        $userPath = [Environment]::GetEnvironmentVariable("PATH", "User")
-        $pathList = ($userPath -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
-        $alreadyInPath = $false
-        foreach ($p in $pathList) {
-            if ($p.TrimEnd('\') -ieq $CliBinDir.TrimEnd('\')) {
-                $alreadyInPath = $true
-                break
+    if (-not $DryRun) {
+        try {
+            $userPath = [Environment]::GetEnvironmentVariable("PATH", "User")
+            $pathList = ($userPath -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+            $alreadyInPath = $false
+            foreach ($p in $pathList) {
+                if ($p.TrimEnd('\') -ieq $CliBinDir.TrimEnd('\')) {
+                    $alreadyInPath = $true
+                    break
+                }
             }
+            if (-not $alreadyInPath) {
+                $newUserPath = if ([string]::IsNullOrWhiteSpace($userPath)) { $CliBinDir } else { "$userPath;$CliBinDir" }
+                [Environment]::SetEnvironmentVariable("PATH", $newUserPath, "User")
+                Write-Ok "Added $CliBinDir to user PATH permanently"
+            } else {
+                Write-Info "$CliBinDir is already in user PATH"
+            }
+            if (($env:PATH -split ';') -notcontains $CliBinDir) {
+                $env:PATH = "$CliBinDir;$env:PATH"
+            }
+        } catch {
+            Write-Warn "Could not update user PATH automatically. You can add '$CliBinDir' to PATH manually."
         }
-        if (-not $alreadyInPath) {
-            $newUserPath = if ([string]::IsNullOrWhiteSpace($userPath)) { $CliBinDir } else { "$userPath;$CliBinDir" }
-            [Environment]::SetEnvironmentVariable("PATH", $newUserPath, "User")
-            Write-Ok "Added $CliBinDir to user PATH permanently"
-        } else {
-            Write-Info "$CliBinDir is already in user PATH"
-        }
-        # Update current process PATH
-        if (($env:PATH -split ';') -notcontains $CliBinDir) {
-            $env:PATH = "$CliBinDir;$env:PATH"
-        }
-    } catch {
-        Write-Warn "Could not update user PATH automatically. You can add '$CliBinDir' to PATH manually."
     }
 
     # 2. Determine target directories for Agent Skills
@@ -185,26 +192,21 @@ function Install-Bluarc {
         $InstallDirs += $TargetDir
     } else {
         if ($Scope -eq "all" -or $Scope -eq "global") {
-            switch ($Agent) {
-                "all" {
-                    $InstallDirs += Join-Path $UserHome ".agents\skills\bluarc"
-                    $InstallDirs += Join-Path $UserHome ".claude\skills\bluarc"
-                    $InstallDirs += Join-Path $UserHome ".gemini\antigravity\skills\bluarc"
-                }
-                "codex" {
-                    $InstallDirs += Join-Path $UserHome ".agents\skills\bluarc"
-                }
-                "claude" {
-                    $InstallDirs += Join-Path $UserHome ".claude\skills\bluarc"
-                }
-                "antigravity" {
-                    $InstallDirs += Join-Path $UserHome ".gemini\antigravity\skills\bluarc"
-                }
+            if ($Agent -in @("all", "universal", "codex")) {
+                $InstallDirs += Join-Path $UserHome ".agents\skills\bluarc"
+            }
+            if ($Agent -in @("all", "universal", "claude")) {
+                $InstallDirs += Join-Path $UserHome ".claude\skills\bluarc"
+            }
+            if ($Agent -in @("all", "universal", "antigravity", "gemini")) {
+                $InstallDirs += Join-Path $UserHome ".gemini\antigravity\skills\bluarc"
+            }
+            if ($Agent -eq "cursor" -or (($Agent -in @("all", "universal")) -and (Test-Path (Join-Path $UserHome ".cursor")))) {
+                $InstallDirs += Join-Path $UserHome ".cursor\skills\bluarc"
             }
         }
         if ($Scope -eq "all" -or $Scope -eq "project") {
-            # Only install to project if current folder is a project/repo
-            $isProject = (Test-Path ".\.git") -or (Test-Path ".\package.json") -or (Test-Path ".\pyproject.toml") -or (Test-Path ".\skills") -or ($Scope -eq "project")
+            $isProject = (Test-Path ".\.git") -or (Test-Path ".\package.json") -or (Test-Path ".\pyproject.toml") -or (Test-Path ".\Cargo.toml") -or (Test-Path ".\go.mod") -or (Test-Path ".\pubspec.yaml") -or (Test-Path ".\skills") -or ($Scope -eq "project")
             if ($isProject) {
                 $InstallDirs += ".\skills\bluarc"
             }
@@ -212,7 +214,7 @@ function Install-Bluarc {
     }
 
     # Install skill files
-    foreach ($target in $InstallDirs) {
+    foreach ($target in ($InstallDirs | Select-Object -Unique)) {
         Write-Info "Installing skill to: $target"
         foreach ($file in $SkillFiles) {
             $rel = "$SkillRelDir/$file"
@@ -222,7 +224,7 @@ function Install-Bluarc {
         Write-Ok "Installed skill files to $target"
     }
 
-    # 3. Bootstrap instructions in project AGENTS.md / CLAUDE.md if applicable
+    # 3. Bootstrap instructions across AI coding tools
     $MarkerStart = "<!-- bluarc:start -->"
     $MarkerEnd   = "<!-- bluarc:end -->"
     $BootstrapBlock = @"
@@ -231,49 +233,86 @@ $MarkerStart
 This project uses **bluarc** to maintain persistent architectural memory using a 4-level hierarchical blueprint system.
 
 ### Mandatory Loading Protocol
-1. **ALWAYS read ``blu-result/bluarc/codebase-map.md`` first** (Level 1 - Global Architecture).
+1. **ALWAYS read ``blu-result/bluarc/codebase-map.md`` first** (Level 1 - Global Architecture; fallback: ``.agents/codebase-map.md``).
 2. **Identify the domain** touched by the current task from the Sub-Blueprints Index.
 3. **Load ONLY ``blu-result/bluarc/sub-blueprints/<domain>.md``** (Level 2) for the relevant domain. Never load all domains.
 4. **Load ``blu-result/bluarc/sub-blueprints/<domain>/<module>.md``** (Level 3) ONLY if making interface/contract-level changes.
 5. **Level 4 detail** is loaded ONLY on explicit user request for implementation details.
 
 ### Operational Rules
-- Respect registered layer boundaries, export contracts, and dependency flows.
+- Respect registered layer boundaries, export contracts, and dependency flows across any language or framework.
 - Record cross-service dependencies with Confidence labels: Confirmed | Inferred | Unverified.
 - Flag circular dependencies as [CIRCULAR DEPENDENCY - REVIEW REQUIRED].
 - Never auto-apply destructive blueprint changes from drift detection reports.
 
-### CLI Tools Available
+### CLI & MCP Tools Available (Optional; Zero-CLI file mode also supported)
 - ``bluarc status`` - Architecture health summary and mode detection.
 - ``bluarc validate --check-drift`` - Drift detection across all modules.
 - ``bluarc analyze <module>`` - Hierarchical context for a specific module.
 - ``bluarc dependencies [--module <name>]`` - Full dependency map.
+- ``bluarc visualize [--format svg|dot|mermaid]`` - Generate architecture diagram.
+- ``bluarc mcp`` - Stdio MCP server for AI IDEs.
 - For complete protocols, consult ``skills/bluarc/SKILL.md``.
 $MarkerEnd
 "@
 
-    function Apply-Bootstrap($filePath) {
-        if (-not (Test-Path $filePath)) {
-            Set-Content -Path $filePath -Value $BootstrapBlock -Encoding UTF8
+    $CursorMdcHeader = @"
+---
+description: bluarc persistent codebase architecture memory and hierarchy rules
+globs:
+alwaysApply: true
+---
+
+"@
+
+    function Apply-Bootstrap($filePath, $prefix = "") {
+        $resolvedPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($filePath)
+        if ($DryRun) {
+            Write-Info "[DRY-RUN] Bootstrap instructions in $filePath"
+            return
+        }
+        $parentDir = [System.IO.Path]::GetDirectoryName($resolvedPath)
+        if ($parentDir -and -not (Test-Path $parentDir)) {
+            New-Item -ItemType Directory -Path $parentDir -Force | Out-Null
+        }
+        $utf8NoBom = New-Object System.Text.UTF8Encoding $false
+        if (-not (Test-Path $resolvedPath)) {
+            [System.IO.File]::WriteAllText($resolvedPath, ($prefix + $BootstrapBlock + "`n"), $utf8NoBom)
             Write-Ok "Created and bootstrapped $filePath"
             return
         }
-        $existing = Get-Content -Path $filePath -Raw -Encoding UTF8
+        $existing = [System.IO.File]::ReadAllText($resolvedPath, [System.Text.Encoding]::UTF8)
         if ($existing -match [regex]::Escape($MarkerStart)) {
             $pattern = "(?s)" + [regex]::Escape($MarkerStart) + ".*?" + [regex]::Escape($MarkerEnd)
-            $newContent = [regex]::Replace($existing, $pattern, $BootstrapBlock)
-            Set-Content -Path $filePath -Value $newContent -Encoding UTF8
+            $newContent = [regex]::Replace($existing, $pattern, $BootstrapBlock).TrimEnd() + "`n"
+            [System.IO.File]::WriteAllText($resolvedPath, $newContent, $utf8NoBom)
             Write-Ok "Updated bluarc instructions in $filePath"
         } else {
-            $appended = $existing.TrimEnd() + "`r`n`r`n" + $BootstrapBlock + "`r`n"
-            Set-Content -Path $filePath -Value $appended -Encoding UTF8
+            $appended = $existing.TrimEnd() + "`n`n" + $BootstrapBlock + "`n"
+            [System.IO.File]::WriteAllText($resolvedPath, $appended, $utf8NoBom)
             Write-Ok "Added bluarc instructions to $filePath"
         }
     }
 
-    if (($Scope -eq "all" -or $Scope -eq "project") -and ((Test-Path ".\.git") -or ($Scope -eq "project"))) {
-        Apply-Bootstrap "AGENTS.md"
-        Apply-Bootstrap "CLAUDE.md"
+    $inProject = ($Scope -eq "project") -or (($Scope -eq "all") -and ((Test-Path ".\.git") -or (Test-Path ".\package.json") -or (Test-Path ".\pyproject.toml") -or (Test-Path ".\Cargo.toml") -or (Test-Path ".\go.mod") -or (Test-Path ".\pubspec.yaml")))
+    if ($inProject) {
+        if ($Agent -in @("all", "universal", "codex")) { Apply-Bootstrap "AGENTS.md" }
+        if ($Agent -in @("all", "universal", "claude")) { Apply-Bootstrap "CLAUDE.md" }
+        if ($Agent -in @("universal", "gemini", "antigravity") -or ($Agent -eq "all" -and (Test-Path "GEMINI.md"))) {
+            Apply-Bootstrap "GEMINI.md"
+        }
+        if ($Agent -in @("universal", "cursor") -or ($Agent -eq "all" -and ((Test-Path ".cursor") -or (Test-Path ".cursorrules")))) {
+            Apply-Bootstrap ".cursor\rules\bluarc.mdc" $CursorMdcHeader
+        }
+        if ($Agent -in @("universal", "windsurf") -or ($Agent -eq "all" -and ((Test-Path ".windsurfrules") -or (Test-Path ".windsurf")))) {
+            Apply-Bootstrap ".windsurfrules"
+        }
+        if ($Agent -in @("universal", "cline") -or ($Agent -eq "all" -and ((Test-Path ".clinerules") -or (Test-Path ".roomodes")))) {
+            Apply-Bootstrap ".clinerules"
+        }
+        if ($Agent -in @("universal", "copilot") -or ($Agent -eq "all" -and (Test-Path ".github"))) {
+            Apply-Bootstrap ".github\copilot-instructions.md"
+        }
     }
 
     # 4. Check Python 3
@@ -282,8 +321,8 @@ $MarkerEnd
     if ($pythonCmd) {
         Write-Ok "Python detected: $($pythonCmd.Source)"
     } else {
-        Write-Warn "Python 3 is not yet detected on PATH."
-        Write-Warn "To run the bluarc CLI, install Python 3 from https://www.python.org or run:"
+        Write-Warn "Python 3 not detected on PATH. Skill files still work in Zero-CLI AI mode."
+        Write-Warn "To enable the CLI & MCP server, install Python 3 from https://www.python.org or run:"
         Write-Host "    winget install Python.Python.3.11" -ForegroundColor Cyan
     }
 
@@ -297,10 +336,11 @@ $MarkerEnd
     Write-Host ""
     Write-Host "1. In Terminal / Command Prompt:" -ForegroundColor Cyan
     Write-Host "   Open a new terminal window and run:"
-    Write-Host "     bluarc status" -ForegroundColor Yellow
     Write-Host "     bluarc init" -ForegroundColor Yellow
+    Write-Host "     bluarc status" -ForegroundColor Yellow
+    Write-Host "     bluarc visualize" -ForegroundColor Yellow
     Write-Host ""
-    Write-Host "2. In your AI Coding Agent (Antigravity / Claude Code / Codex / Cursor):" -ForegroundColor Cyan
+    Write-Host "2. In ANY AI Coding Tool (Antigravity / Claude / Codex / Cursor / Windsurf / Copilot / Cline):" -ForegroundColor Cyan
     Write-Host "   Simply send a natural prompt such as:"
     Write-Host "     `"Initialize bluarc on this codebase`"" -ForegroundColor Yellow
     Write-Host "     `"Check architecture drift with bluarc`"" -ForegroundColor Yellow

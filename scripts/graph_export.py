@@ -20,6 +20,15 @@ import argparse
 from pathlib import Path
 from datetime import datetime, timezone
 
+CURRENT_DIR = Path(__file__).resolve().parent
+if str(CURRENT_DIR) not in sys.path:
+    sys.path.insert(0, str(CURRENT_DIR))
+
+try:
+    import bluarc_paths
+except ImportError:
+    bluarc_paths = None
+
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -56,21 +65,34 @@ def parse_args():
 
 
 def resolve_root(path_str: str) -> Path:
+    if bluarc_paths:
+        return bluarc_paths.resolve_project_root(path_str)
     p = Path(path_str).resolve()
     if p.is_file() and p.name == "codebase-map.md":
+        if p.parent.name == "bluarc" and p.parent.parent.name == "blu-result":
+            return p.parent.parent.parent
         return p.parent.parent if p.parent.name == ".agents" else p.parent
     return p
 
 
+def _get_blueprint_and_subdir(root: Path):
+    if bluarc_paths:
+        return bluarc_paths.get_blueprint_path(root), bluarc_paths.get_sub_blueprints_dir(root)
+    new_dir = root / "blu-result" / "bluarc"
+    legacy_dir = root / ".agents"
+    active = new_dir if ((new_dir / "codebase-map.md").is_file() or not (legacy_dir / "codebase-map.md").is_file()) else legacy_dir
+    return active / "codebase-map.md", active / "sub-blueprints"
+
+
 def infer_node_type(path_str: str) -> str:
-    s = path_str.lower()
-    if any(x in s for x in ["infra", "terraform", "k8s", "helm", "docker", "deploy"]):
+    s = path_str.lower().replace("\\", "/")
+    if any(x in s for x in ["infra", "terraform", "k8s", "helm", "docker", "deploy", "prisma", "migrations", "drizzle", ".tf"]):
         return "infra"
-    if any(x in s for x in ["packages/", "libs/", "shared-", "shared_", "/lib/"]):
+    if any(x in s for x in ["packages/", "libs/", "shared-", "shared_", "/lib/", "crates/", "pkg/", "internal/"]):
         return "lib"
-    if any(x in s for x in ["frontend", "/web/", "dashboard", "portal", "ui/", "/client"]):
+    if any(x in s for x in ["frontend", "/web/", "dashboard", "portal", "ui/", "/client", "screens/", "pages/", "widgets/", "components/", "flutter", "mobile", "android", "ios", "src-tauri"]):
         return "frontend"
-    if any(x in s for x in ["apps/", "services/", "-service", "_service"]):
+    if any(x in s for x in ["apps/", "services/", "-service", "_service", "functions/", "lambda", "workers/", "cmd/", "api/", "routes/", "controllers/", "assets/scripts", "pipelines/"]):
         return "service"
     return "unknown"
 
@@ -312,7 +334,7 @@ def detect_circular_deps(nodes: list, edges: list) -> list:
 
 def build_graph(root: Path, include_sub_blueprints: bool) -> dict:
     """Build the full architecture graph from blueprint files."""
-    blueprint = root / ".agents" / "codebase-map.md"
+    blueprint, sub_dir = _get_blueprint_and_subdir(root)
     if not blueprint.is_file():
         print(f"[ERR] Blueprint not found: {blueprint}", file=sys.stderr)
         sys.exit(1)
@@ -333,7 +355,6 @@ def build_graph(root: Path, include_sub_blueprints: bool) -> dict:
 
     # Include sub-blueprints if requested
     if include_sub_blueprints:
-        sub_dir = root / ".agents" / "sub-blueprints"
         if sub_dir.is_dir():
             for md_file in sorted(sub_dir.rglob("*.md")):
                 # Determine domain from path relative to sub-blueprints dir
@@ -612,8 +633,9 @@ def main():
 
     # Normal export mode
     root = resolve_root(args.path)
-    if not (root / ".agents" / "codebase-map.md").is_file():
-        print(f"[ERR] No .agents/codebase-map.md found at: {root}", file=sys.stderr)
+    bp_path, _ = _get_blueprint_and_subdir(root)
+    if not bp_path.is_file():
+        print(f"[ERR] No blueprint (blu-result/bluarc/codebase-map.md or .agents/codebase-map.md) found at: {root}", file=sys.stderr)
         sys.exit(1)
 
     graph = build_graph(root, args.include_sub_blueprints)

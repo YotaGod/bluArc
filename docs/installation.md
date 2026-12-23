@@ -41,16 +41,16 @@ iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | ie
 # Install globally for all repositories
 & { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Scope global
 
-# Target a specific agent platform
-& { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Agent antigravity -Scope global
+# Target all supported AI IDEs at once (Cursor, Windsurf, Copilot, Cline, Claude, Codex, Gemini)
+& { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Agent universal
 ```
 
 ### Installer CLI Flags
 
 | Flag (Bash) | Parameter (PowerShell) | Description | Default |
 | :--- | :--- | :--- | :--- |
-| `--scope <project\|global>` | `-Scope <project\|global>` | Target installation scope | `project` |
-| `--agent <all\|antigravity\|claude\|codex>` | `-Agent <all\|antigravity\|claude\|codex>` | Target agent environment | `all` (detected) |
+| `--scope <all\|project\|global>` | `-Scope <all\|project\|global>` | Target installation scope | `all` |
+| `--agent <all\|universal\|antigravity\|claude\|codex\|cursor\|windsurf\|copilot\|cline\|gemini>` | `-Agent <all\|universal\|...>` | Target agent/IDE (`universal` writes rules for all IDEs) | `all` (auto-detected) |
 | `--dry-run` | `-DryRun` | Simulates install without writing files | `false` |
 | `--upgrade` | `-Upgrade` | Overwrites existing bluarc skill files with latest version | `false` |
 
@@ -110,6 +110,16 @@ Generic agents look for instruction files such as `AGENTS.md` in the workspace r
   Refer to `.agents/codebase-map.md` for project architecture, conventions, and module boundaries.
   Consult `skills/bluarc/SKILL.md` for update and validation rules.
   ```
+
+### D. Cursor, Windsurf, GitHub Copilot, Cline & Zero-CLI Web Builders
+
+- **Cursor**: Installed to `.cursor/rules/bluarc.mdc` (`alwaysApply: true`).
+- **Windsurf**: Installed to `.windsurfrules`.
+- **GitHub Copilot**: Installed to `.github/copilot-instructions.md`.
+- **Cline / Roo Code**: Installed to `.clinerules`.
+- **Gemini CLI**: Installed to `GEMINI.md`.
+- **MCP Server (Optional)**: Configure `bluarc mcp --path .` as a stdio MCP command in any MCP-compatible IDE to expose `bluarc_status`, `bluarc_init`, `bluarc_validate`, `bluarc_drift`, `bluarc_analyze`, `bluarc_dependencies`, and `bluarc_visualize`.
+- **Zero-CLI / Web Builders (Lovable, Bolt.new, v0, Replit)**: Copy-paste the instruction block from `skills/bluarc/references/zero-cli-prompt.md` — no Python or terminal required.
 
 ---
 

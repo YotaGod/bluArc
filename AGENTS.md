@@ -10,17 +10,17 @@ This project uses **bluarc** to maintain persistent architectural memory using a
 5. **Level 4 detail** is loaded ONLY on explicit user request for implementation details.
 
 ### Operational Rules
-- Respect registered layer boundaries, export contracts, and dependency flows.
+- Respect registered layer boundaries, export contracts, and dependency flows across any language or framework.
 - Record cross-service dependencies with Confidence labels: Confirmed | Inferred | Unverified.
 - Flag circular dependencies as [CIRCULAR DEPENDENCY - REVIEW REQUIRED].
 - Never auto-apply destructive blueprint changes from drift detection reports.
 
-### CLI Tools Available
+### CLI & MCP Tools Available (Optional; Zero-CLI file mode also supported)
 - `bluarc status` - Architecture health summary and mode detection.
 - `bluarc validate --check-drift` - Drift detection across all modules.
 - `bluarc analyze <module>` - Hierarchical context for a specific module.
 - `bluarc dependencies [--module <name>]` - Full dependency map.
+- `bluarc visualize [--format svg|dot|mermaid]` - Generate architecture diagram.
+- `bluarc mcp` - Stdio MCP server for AI IDEs.
 - For complete protocols, consult `skills/bluarc/SKILL.md`.
 <!-- bluarc:end -->
-
-

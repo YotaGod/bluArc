@@ -25,10 +25,10 @@ jobs:
 
       - name: Validate Blueprint Integrity
         run: |
-          if [ -f ".agents/codebase-map.md" ]; then
+          if [ -f "blu-result/bluarc/codebase-map.md" ] || [ -f ".agents/codebase-map.md" ]; then
             python scripts/validate-blueprint.py --strict --check-files --format text
           else
-            echo "::notice::No root .agents/codebase-map.md detected. Skipping blueprint validation."
+            echo "::notice::No root blueprint (blu-result/bluarc/codebase-map.md or .agents/codebase-map.md) detected. Skipping."
           fi
 
       - name: Validate Fixture Blueprints

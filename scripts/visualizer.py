@@ -18,7 +18,11 @@ from pathlib import Path
 from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 
-# Attempt importing graph_export helpers
+CURRENT_DIR = Path(__file__).resolve().parent
+if str(CURRENT_DIR) not in sys.path:
+    sys.path.insert(0, str(CURRENT_DIR))
+
+# Attempt importing graph_export & path helpers
 try:
     from scripts.graph_export import build_graph, resolve_root
 except ImportError:
@@ -27,6 +31,11 @@ except ImportError:
     except ImportError:
         build_graph = None
         resolve_root = None
+
+try:
+    import bluarc_paths
+except ImportError:
+    bluarc_paths = None
 
 
 def escape_xml(text: str) -> str:
@@ -62,29 +71,43 @@ TIER_NAMES = {
 
 
 def classify_node_tier(node: dict) -> int:
-    """Classify a node into an architectural tier (0 to 4)."""
+    """Classify a node into an architectural tier (0 to 4) across web, mobile, desktop, game, and cloud."""
     ntype = node.get("type", "").lower()
-    path = node.get("path", "").lower()
+    path = node.get("path", "").lower().replace("\\", "/")
     name = node.get("name", "").lower()
     domain = node.get("domain", "").lower()
+    combined = f"{path} {name} {domain}"
 
-    # Tier 0: Frontend / Client
-    if ntype == "frontend" or any(x in path or x in name for x in ["frontend", "dashboard", "portal", "client", "web", "ui", "page"]):
+    # Tier 0: Frontend / Mobile / Desktop UI / Client
+    if ntype == "frontend" or any(x in combined for x in [
+        "frontend", "dashboard", "portal", "client", "web", "ui", "page",
+        "screens", "views", "widgets", "components", "flutter", "android",
+        "ios", "mobile", "src-tauri", "electron", "scenes",
+    ]):
         return TIER_CLIENT
 
-    # Tier 1: Gateway / Router / Entrypoints
-    if any(x in path or x in name or x in domain for x in ["gateway", "router", "proxy", "bff", "ingress"]):
+    # Tier 1: Gateway / Router / Edge / Entrypoints
+    if any(x in combined for x in [
+        "gateway", "router", "routes", "proxy", "bff", "ingress",
+        "controller", "supabase/functions", "lambda", "workers", "edge",
+    ]):
         return TIER_GATEWAY
 
-    # Tier 4: Infrastructure / Storage / Database
-    if ntype == "infra" or any(x in path or x in name for x in ["infra", "terraform", "k8s", "docker", "deploy", "database", "db", "storage", "redis", "postgres"]):
+    # Tier 4: Infrastructure / Storage / Database / Migrations
+    if ntype == "infra" or any(x in combined for x in [
+        "infra", "terraform", "k8s", "helm", "docker", "deploy",
+        "database", "db", "storage", "redis", "postgres", "prisma",
+        "drizzle", "migrations", "schema",
+    ]):
         return TIER_INFRA
 
-    # Tier 3: Shared Libraries / Packages
-    if ntype == "lib" or any(x in path or x in name or x in domain for x in ["package", "lib", "shared", "common", "util", "sdk"]):
+    # Tier 3: Shared Libraries / Packages / Crates / Utilities
+    if ntype == "lib" or any(x in combined for x in [
+        "package", "lib", "shared", "common", "util", "sdk", "crates", "pkg/", "internal/",
+    ]):
         return TIER_LIB
 
-    # Tier 2: Services / Core Logic
+    # Tier 2: Services / Core Domain / CLI / Game / ML Logic
     return TIER_SERVICE
 
 
@@ -651,10 +674,12 @@ def export_visualization(
     Export architecture visualization diagram in specified format.
     Returns dict with metadata: {status, output_file, format, node_count, edge_count, file_url}.
     """
-    root = Path(project_root).resolve()
-    if (root / "codebase-map.md").is_file():
-        # root was passed as .agents directory
-        root = root.parent
+    root = bluarc_paths.resolve_project_root(project_root) if bluarc_paths else Path(project_root).resolve()
+    if not bluarc_paths and (root / "codebase-map.md").is_file():
+        if root.name == "bluarc" and root.parent.name == "blu-result":
+            root = root.parent.parent
+        elif root.name == ".agents":
+            root = root.parent
 
     # Acquire graph data
     if build_graph:
@@ -677,7 +702,12 @@ def export_visualization(
     target_ext = ext_map.get(fmt.lower(), ".svg")
 
     if not output_path:
-        out_dir = root / ".agents"
+        if bluarc_paths:
+            out_dir = bluarc_paths.get_state_dir(root)
+        else:
+            new_dir = root / "blu-result" / "bluarc"
+            legacy_dir = root / ".agents"
+            out_dir = new_dir if ((new_dir / "codebase-map.md").is_file() or not (legacy_dir / "codebase-map.md").is_file()) else legacy_dir
         out_dir.mkdir(parents=True, exist_ok=True)
         target_file = out_dir / f"architecture{target_ext}"
     else:

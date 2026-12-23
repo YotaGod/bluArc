@@ -95,14 +95,18 @@ curl -fsSL https://raw.githubusercontent.com/YotaGod/bluArc/main/install.sh | ba
 ### Option B: Install via PowerShell (Windows)
 
 ```powershell
-# Install to current repository (Project Scope)
+# Install globally + current project (auto-detects Cursor/Windsurf/Copilot/Cline/Claude/Codex/Antigravity)
 iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex
 
-# Install globally for all agent sessions (Global Scope)
-& { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Scope global
+# Install rules for ALL supported AI coding tools at once (Cursor, Windsurf, Copilot, Cline, Claude, Codex, Gemini)
+& { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Agent universal
 ```
 
-*For custom agents, manual skill copies, and dry-run flags, see the [Installation Guide](docs/installation.md).*
+### Option C: Zero-CLI / Web Builders (Lovable, Bolt.new, v0, Replit, Chat)
+
+No terminal or Python required — copy the universal prompt block from [zero-cli-prompt.md](skills/bluarc/references/zero-cli-prompt.md) into your tool's custom instructions or system prompt.
+
+*For custom agents, MCP setup (`bluarc mcp`), and dry-run flags, see the [Installation Guide](docs/installation.md).*
 
 ---
 

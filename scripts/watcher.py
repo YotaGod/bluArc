@@ -35,26 +35,38 @@ try:
 except ImportError:
     scanner = None
 
+try:
+    import bluarc_paths
+except ImportError:
+    bluarc_paths = None
 
-PID_FILE_REL = Path(".agents") / ".bluarc.pid"
-PENDING_FILE_REL = Path(".agents") / ".pending-changes.json"
-VALIDATION_FILE_REL = Path(".agents") / ".scheduled-validation.json"
+
 MAX_CONSECUTIVE_ERRORS = 10
 
-# Directories always excluded from watch scope (prevent .agents/ write loops)
+# Directories always excluded from watch scope (prevent blueprint write loops)
 WATCHER_IGNORE = {
-    ".agents", "node_modules", "vendor", ".git", "dist", "build", "out",
+    ".agents", "blu-result", "node_modules", "vendor", ".git", "dist", "build", "out",
     "target", "coverage", ".cache", "__pycache__", ".next", ".nuxt",
-    ".turbo", "tmp", "temp",
+    ".turbo", "tmp", "temp", ".venv", "venv",
 }
 
 
+def _resolve_state_dir(root_path: Path) -> Path:
+    if bluarc_paths:
+        return bluarc_paths.get_state_dir(root_path)
+    new_dir = root_path / "blu-result" / "bluarc"
+    legacy_dir = root_path / ".agents"
+    if (new_dir / "codebase-map.md").is_file() or not (legacy_dir / "codebase-map.md").is_file():
+        return new_dir
+    return legacy_dir
+
+
 def get_pid_file(root_path: Path) -> Path:
-    return root_path / PID_FILE_REL
+    return _resolve_state_dir(root_path) / ".bluarc.pid"
 
 
 def get_pending_file(root_path: Path) -> Path:
-    return root_path / PENDING_FILE_REL
+    return _resolve_state_dir(root_path) / ".pending-changes.json"
 
 
 def is_process_running(pid: int) -> bool:

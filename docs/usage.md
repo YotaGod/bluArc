@@ -291,10 +291,10 @@ The existing GitHub Actions workflows (`bluarc-validate.yml`, `bluarc-architectu
 
 ### E. Architecture Visualization (`bluarc visualize`)
 
-Generate standalone, read-only architecture diagrams directly from `.agents/codebase-map.md` (and any registered sub-blueprints) without external Python dependencies:
+Generate standalone, read-only architecture diagrams directly from `blu-result/bluarc/codebase-map.md` (or legacy `.agents/codebase-map.md`) and any registered sub-blueprints without external Python dependencies:
 
 ```bash
-# Generate default SVG diagram at ./.agents/architecture.svg
+# Generate default SVG diagram at ./blu-result/bluarc/architecture.svg (or ./.agents/architecture.svg in legacy repos)
 bluarc visualize
 
 # Target a specific project directory
@@ -317,6 +317,14 @@ bluarc visualize --no-sub-blueprints
 - **Red**: `[Stale]` — outdated relative to source files
 
 > [!NOTE]
-> Visual outputs (`.svg`, `.dot`, `.mmd`) are **derived views** only. Always keep `.agents/codebase-map.md` as the canonical source of truth.
+> Visual outputs (`.svg`, `.dot`, `.mmd`) are **derived views** only. Always keep `blu-result/bluarc/codebase-map.md` (or `.agents/codebase-map.md`) as the canonical source of truth.
+
+---
+
+### F. MCP Server & Zero-CLI Vibe-Coder Mode
+
+- **MCP Server (`bluarc mcp`)**: Start a pure-stdlib stdio MCP server (`bluarc mcp --path .`) for Cursor, Windsurf, Claude Code, Cline, Zed, or Antigravity to expose `bluarc_status`, `bluarc_init`, `bluarc_validate`, `bluarc_drift`, `bluarc_analyze`, `bluarc_dependencies`, and `bluarc_visualize`.
+- **Zero-CLI Mode**: For browser builders (Lovable, Bolt.new, v0, Replit Agent) or environments without Python 3, copy the prompt block in `skills/bluarc/references/zero-cli-prompt.md` into your tool's Custom Instructions.
+
 
 
