@@ -10,7 +10,7 @@ bluarc supports two deployment scopes depending on your team's workflow:
 
 | Scope | Location | Use Case |
 | :--- | :--- | :--- |
-| **Project Scope** *(Recommended)* | In the repository: `skills/bluarc/` and `.agents/codebase-map.md` | Team repositories where multiple developers and AI agents collaborate on the same shared architecture map. Checked into Git. |
+| **Project Scope** *(Recommended)* | In the repository: `skills/bluarc/` and `blu-result/bluarc/codebase-map.md` | Team repositories where multiple developers and AI agents collaborate on the same shared architecture map. Checked into Git or gitignored as preferred. |
 | **Global Scope** | User home config directory: `~/.gemini/antigravity/skills/` or `~/.claude/skills/` | Personal machine setup where you want bluarc active across all local repositories automatically without adding files to git. |
 
 ---
@@ -35,14 +35,14 @@ curl -fsSL https://raw.githubusercontent.com/YotaGod/bluArc/main/install.sh | ba
 ### B. Windows (PowerShell)
 
 ```powershell
-# Install to current repository (Project Scope)
+# Install globally + project auto-detect (default)
 iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex
 
 # Install globally for all repositories
-& { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Scope global
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1))) -Scope global
 
 # Target all supported AI IDEs at once (Cursor, Windsurf, Copilot, Cline, Claude, Codex, Gemini)
-& { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Agent universal
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1))) -Agent universal
 ```
 
 ### Installer CLI Flags
@@ -81,7 +81,7 @@ Antigravity natively discovers Agent Skills conforming to the Agent Skills Open 
   To ensure Antigravity always reads the blueprint before coding tasks, add this snippet to your `.gemini/antigravity/rules.md` or workspace rules:
   ```markdown
   Before performing any architectural modifications, reading or editing code,
-  always inspect `.agents/codebase-map.md`. After completing tasks with architectural
+  always inspect `blu-result/bluarc/codebase-map.md` (or legacy `.agents/codebase-map.md`). After completing tasks with architectural
   impact, run the bluarc update protocol.
   ```
 
@@ -93,8 +93,8 @@ Claude Code reads instructions from `CLAUDE.md` and discovers custom tools and s
   Add the following directive to your project's `CLAUDE.md`:
   ```markdown
   ## Architecture & Codebase Memory (bluarc)
-  This project uses bluarc to maintain an architectural map in `.agents/codebase-map.md`.
-  - Always read `.agents/codebase-map.md` before refactoring or adding features.
+  This project uses bluarc to maintain an architectural map in `blu-result/bluarc/codebase-map.md`.
+  - Always read `blu-result/bluarc/codebase-map.md` (or `.agents/codebase-map.md`) before refactoring or adding features.
   - Follow instructions in `skills/bluarc/SKILL.md` when executing `initialize`, `update`, or `validate`.
   ```
 - **Global Scope**:
@@ -107,7 +107,7 @@ Generic agents look for instruction files such as `AGENTS.md` in the workspace r
 - Add the following directive to your `AGENTS.md`:
   ```markdown
   # Codebase Memory System
-  Refer to `.agents/codebase-map.md` for project architecture, conventions, and module boundaries.
+  Refer to `blu-result/bluarc/codebase-map.md` (or `.agents/codebase-map.md`) for project architecture, conventions, and module boundaries.
   Consult `skills/bluarc/SKILL.md` for update and validation rules.
   ```
 
@@ -129,4 +129,4 @@ To verify that bluarc is recognized by your AI coding agent:
 1. Open an agent session in your workspace.
 2. Send the prompt:
    > *"Run bluarc status"*
-3. The agent should respond by inspecting `.agents/codebase-map.md` or indicating that the blueprint is ready to be initialized via `bluarc initialize`.
+3. The agent should respond by inspecting `blu-result/bluarc/codebase-map.md` (or `.agents/codebase-map.md`) or indicating that the blueprint is ready to be initialized via `bluarc initialize`.

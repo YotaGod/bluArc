@@ -3,7 +3,7 @@
 [![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Standard](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-purple.svg)](skills/bluarc/SKILL.md)
-[![Supported Agents](https://img.shields.io/badge/Agents-Codex%20%7C%20Claude%20Code%20%7C%20Antigravity-orange.svg)](docs/installation.md)
+[![Supported Agents](https://img.shields.io/badge/Agents-Codex%20%7C%20Claude%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Copilot%20%7C%20Cline-orange.svg)](docs/installation.md)
 
 > **Persistent Architectural Memory for AI Coding Agents.**  
 > Never let your AI agent forget how your codebase works between sessions.
@@ -32,7 +32,7 @@ Modern AI coding agents (such as Google Antigravity, Anthropic Claude Code, and 
 - **Hybrid Operating Mode**: Ambient automatic lifecycle (`BEFORE TASK` -> `DURING TASK` -> `AFTER TASK`) alongside explicit commands (`initialize`, `update`, `rebuild`, `validate`, `impact`, `status`).
 - **Balanced Mapping Depth**: Level 1 (Topology), Level 2 (Module Boundaries & Responsibilities), and Level 3 (Critical Schemas & Data Flows) without micro-noise.
 - **Git-Aware Incremental Sync**: Detects modifications via `git diff` and updates only affected sections, saving thousands of tokens per task.
-- **Multi-Agent Compatibility**: Works natively with Google Antigravity, Claude Code, and OpenAI Codex via standard skill and instruction hooks.
+- **Multi-Agent & Zero-CLI Compatibility**: Works natively with Google Antigravity, Claude Code, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, Cline/Roo Code, Gemini CLI, and web builders (Lovable, Bolt.new, v0, Replit) via skill hooks, MCP (`bluarc mcp`), or copy-paste prompts.
 
 ---
 
@@ -99,7 +99,7 @@ curl -fsSL https://raw.githubusercontent.com/YotaGod/bluArc/main/install.sh | ba
 iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 | iex
 
 # Install rules for ALL supported AI coding tools at once (Cursor, Windsurf, Copilot, Cline, Claude, Codex, Gemini)
-& { iwr -useb https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1 } -Agent universal
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/YotaGod/bluArc/main/install.ps1))) -Agent universal
 ```
 
 ### Option C: Zero-CLI / Web Builders (Lovable, Bolt.new, v0, Replit, Chat)
@@ -175,19 +175,19 @@ bluarc maps your codebase with identical fidelity. The fixtures included in `tes
 
 ---
 
-## ⚠️ Known Limitations (v1.0)
+## ⚠️ Known Limitations (v2.0.0)
 
-While bluarc v1.0 provides production-ready codebase memory, users and agent operators should be aware of the following technical boundaries:
+While bluarc v2.0.0 resolves v1.x single-file bottlenecks via Hierarchical L1–L4 blueprints, multi-language auto-discovery, and Zero-CLI/MCP integrations, users should note:
 
-1. **Massive Monorepos (> 50 Modules)**:
-   - *Limitation*: In very large monorepos or enterprise microservice suites with more than 50 independent services/packages, recording every module in a single `blu-result/bluarc/codebase-map.md` can approach ~3,500 tokens, which reduces context budget for active coding.
-   - *Interim Mitigation*: Restrict Section 5 (Module Registry) to high-level domain boundaries (e.g., mapping `apps/billing` rather than every internal subfolder), or create localized blueprints per service. Native multi-blueprint delegation is planned for v1.2.0.
+1. **Optional Python 3 Requirement for CLI/MCP**:
+   - *Limitation*: Running local terminal utilities (`bluarc status`, `validate`, `drift`, `visualize`, `mcp`) requires Python 3.
+   - *Mitigation*: Zero-CLI AI mode ([zero-cli-prompt.md](skills/bluarc/references/zero-cli-prompt.md)) works without Python in any IDE or browser builder.
 2. **Git CLI Dependency & Fallback Latency**:
-   - *Limitation*: The high-speed incremental diff engine leverages native Git commands (`git status --short`, `git diff --stat`).
-   - *Interim Mitigation*: In non-git environments (or environments where Git is inaccessible), bluarc automatically falls back to filesystem timestamp scanning. While fully functional, filesystem walking incurs higher latency than native Git indexing.
-3. **Dynamic Mermaid Diagram Synthesis**:
-   - *Limitation*: Section 6 (Dependency Mapping) uses Mermaid flowchart syntax (`graph TD`). While cutting-edge frontier models handle Mermaid reliably, smaller or older LLMs with limited spatial/syntax reasoning may occasionally produce malformed arrows or invalid node labels when splicing in new modules.
-   - *Interim Mitigation*: bluarc includes strict Mermaid node quoting and connection guidelines in `mapping-rules.md` to prevent syntax corruption.
+   - *Limitation*: Fast incremental diffing uses Git (`git status --short`, `git diff --stat`).
+   - *Mitigation*: In non-git environments, `scripts/scanner.py` falls back to hash/mtime filesystem caching.
+3. **Static SVG Layout Density on Extreme Graphs**:
+   - *Limitation*: `bluarc visualize` renders a pure-stdlib layered SVG grid without force-directed edge routing, so hundreds of cross-tier edges can overlap.
+   - *Mitigation*: Use `--format dot` (Graphviz) or `--format mermaid` for complex multi-hundred-edge diagrams.
 
 ---
 
@@ -195,18 +195,36 @@ While bluarc v1.0 provides production-ready codebase memory, users and agent ope
 
 ```
 bluarc/
+├── install.sh                                # Cross-platform Linux/macOS universal installer
+├── install.ps1                               # Cross-platform Windows PowerShell iex-safe installer
+├── .github/workflows/                        # CI validation & drift-check workflows
 ├── skills/
 │   └── bluarc/
-│       ├── SKILL.md                          # Open Standard Agent Skill definition
+│       ├── SKILL.md                          # Open Standard Agent Skill definition (v2.0.0)
 │       └── references/
-│           ├── blueprint-template.md         # 15-section canonical map template
-│           ├── mapping-rules.md              # Depth guidelines & ignore filters
-│           ├── update-rules.md               # Git-aware incremental diff rules
-│           └── validation-rules.md           # Integrity audit & self-healing rules
+│           ├── blueprint-template.md         # 15-section Level 1 canonical template
+│           ├── sub-blueprint-template.md     # Level 2/3 sub-blueprint schema
+│           ├── mapping-rules.md              # Hierarchical L1-L4 rules & ignore filters
+│           ├── update-rules.md               # Git-aware incremental diff & dependency rules
+│           ├── validation-rules.md           # Integrity audit & drift classification rules
+│           └── zero-cli-prompt.md            # Copy-paste prompt for web/Zero-CLI builders
+├── scripts/
+│   ├── bluarc.py                             # Unified CLI engine (init, status, validate, drift, analyze, dependencies, visualize, mcp)
+│   ├── bluarc_paths.py                       # Unified blu-result/ path resolver & multi-lang discovery
+│   ├── validate-blueprint.py                 # Structural, Mermaid, path, staleness & drift validator
+│   ├── scanner.py                            # Git + filesystem fallback change scanner
+│   ├── watcher.py                            # Domain-scoped background file watcher
+│   ├── graph_export.py                       # JSON/YAML architecture graph exporter
+│   ├── visualizer.py                         # Pure-stdlib SVG / DOT / Mermaid diagram generator
+│   ├── mcp_server.py                         # Pure-stdlib stdio MCP server
+│   ├── install.sh / install.ps1              # Installer copies synced with root
+│   └── bluarc / bluarc.ps1 / bluarc.cmd      # Cross-platform CLI launchers
 ├── docs/
-│   ├── architecture.md                       # Technical whitepaper & design philosophy
-│   ├── installation.md                       # Cross-platform installation & configuration
-│   └── usage.md                              # Daily workflows, commands & troubleshooting
+│   ├── architecture.md                       # Technical whitepaper & L1-L4 design
+│   ├── installation.md                       # Cross-platform & multi-IDE setup guide
+│   ├── roadmap.md                            # Release history & future roadmap
+│   └── usage.md                              # CLI, visualization, MCP & Zero-CLI guide
+├── tests/                                    # Multi-language fixtures & test scenarios
 ├── CHANGELOG.md                              # Version history (Keep a Changelog)
 ├── CONTRIBUTING.md                           # Open-source contribution guidelines
 ├── LICENSE                                   # MIT License
@@ -217,24 +235,23 @@ bluarc/
 
 ## 🇮🇩 Ringkasan Bahasa Indonesia
 
-**bluarc** adalah sistem pelacak memori arsitektur berbasis standar keagenan terbuka (Open Agent Skills) untuk AI coding agents seperti Google Antigravity, Claude Code, dan OpenAI Codex.
+**bluarc (Blu Architecture)** adalah sistem pelacak memori arsitektur berbasis standar keagenan terbuka (Open Agent Skills) untuk semua AI coding tools (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot, Cline, Gemini CLI, hingga Lovable/Bolt/v0/Replit).
 
 ### Mengapa bluarc Dibutuhkan?
 - **Mencegah Hilang Konteks**: AI agent sering lupa struktur arsitektur pada percakapan/sesi baru, menyebabkan regenerasi kode yang melanggar arsitektur.
-- **Hemat Token & Waktu**: Menghilangkan kebutuhan bagi AI untuk memindai ulang seluruh direktori dan ribuan baris kode di setiap tugas.
-- **Verifikasi Real-Time**: Informasi arsitektur pada berkas `blu-result/bluarc/codebase-map.md` selalu diverifikasi langsung terhadap kode sumber nyata di disk.
+- **Hemat Token & Waktu**: Loading hierarkis Level 1–4 menghilangkan kebutuhan memindai ulang seluruh direktori pada setiap tugas.
+- **Verifikasi Real-Time**: Informasi arsitektur pada `blu-result/bluarc/codebase-map.md` (atau `.agents/codebase-map.md` legacy) selalu diverifikasi langsung terhadap kode sumber di disk.
 
 ### Fitur Utama:
-1. **Mode Hibrida**: Bekerja secara otomatis di latar belakang (*Before Task*, *During Task*, *After Task*) atau melalui perintah manual (*initialize*, *update*, *rebuild*, *validate*, *impact*, *status*).
-2. **Pemetaan Seimbang (Balanced Mapping)**: Dokumentasi fokus pada level 1 (topologi), level 2 (batasan modul), dan level 3 (alur data kritis) tanpa mencatat detail mikro yang membuang token.
-3. **Language-Agnostic Penuh**: Bekerja netral pada semua bahasa pemrograman (Go, Rust, Python, PHP, Java/Kotlin, C#, TypeScript, Dart, dll.). Fixture yang disediakan hanyalah sampel paradigma arsitektur.
-4. **Sinkronisasi Cerdas Berbasis Git**: Mendeteksi perubahan secara presisi menggunakan `git diff` dan hanya memperbarui modul yang terdampak.
-5. **Dukungan Multi-Agent**: Kompatibel langsung dengan Google Antigravity, Claude Code, dan OpenAI Codex.
+1. **Mode Hibrida + Zero-CLI**: Bekerja otomatis di latar belakang, via CLI/MCP (`bluarc init`, `status`, `validate`, `drift`, `analyze`, `dependencies`, `visualize`, `mcp`), atau murni lewat instruksi file tanpa Python.
+2. **Pemetaan Hierarkis (L1–L4)**: Mendukung proyek kecil hingga enterprise monorepo tanpa membebani token konteks.
+3. **Language-Agnostic Penuh**: Auto-discovery dan drift detection mendukung 25+ ekosistem bahasa (JS/TS, Python, Rust, Go, PHP, Flutter/Dart, Java/Kotlin, C#/.NET, Swift, Ruby, Elixir, C/C++, Godot/Unity, Docker, Terraform, Supabase).
+4. **Visualisasi & Drift Detection**: Menghasilkan diagram SVG/DOT/Mermaid read-only dan mendeteksi perubahan struktural lintas bahasa.
+5. **Dukungan Multi-Agent Universal**: Kompatibel dengan Antigravity, Claude Code, Codex, Cursor, Windsurf, GitHub Copilot, Cline/Roo Code, Gemini CLI, dan web builders.
 
-### Keterbatasan Diketahui (v1.0):
-- **Monorepo Skala Raksasa (> 50 Modul)**: Membutuhkan pengelompokan modul tingkat tinggi agar tidak mendekati batas ~3.500 token (arsitektur sub-blueprint multi-file dijadwalkan untuk v1.2.0).
-- **Fallback Non-Git**: Pemindaian tanpa CLI Git menggunakan timestamp filesystem dengan latensi sedikit lebih tinggi.
-- **Sintaks Mermaid**: Pembaruan diagram dependensi otomatis memerlukan kepatuhan ketat terhadap aturan quoting label agar tidak dirusak oleh model LLM kecil.
+### Keterbatasan Diketahui (v2.0.0):
+- **CLI/MCP butuh Python 3**: Untuk menjalankan perintah terminal (`bluarc ...`) diperlukan Python 3, namun mode skill AI/Zero-CLI tetap berjalan penuh tanpa Python.
+- **Fallback Non-Git**: Pemindaian tanpa CLI Git menggunakan hash/timestamp filesystem dengan latensi sedikit lebih tinggi.
 
 ---
 
@@ -243,8 +260,7 @@ bluarc/
 - [x] **v1.0.0**: Core Skill, 15-Section Blueprint Template, Mapping Rules, Update Engine, Cross-platform Installers (`install.sh`, `install.ps1`), Headless Python Validator, Fixtures & Test Scenarios.
 - [x] **v1.1.0**: Advanced Filesystem Fallback Scanner (`scripts/scanner.py`), Automated Mermaid Syntax Validator & Table Fallback, Staleness/Drift Detection (`--check-staleness`), Official GitHub Actions CI Workflows (`.github/workflows/`).
 - [x] **v1.2.0**: Distributed Sub-Blueprints (`blu-result/bluarc/sub-blueprints/`), Context-Aware Progressive Loading, Unified `bluarc` CLI Engine, Background File Watcher (`scripts/watcher.py`).
-- [ ] **v1.3.0**: Interactive CLI visualizer and webview sidecar integration.
-- [ ] **v2.0.0**: Autonomous Architectural Evolution with LSP call-graph synthesis and swarm arbitration.
+- [x] **v2.0.0**: Hierarchical L1–L4 Mapping, Architecture Drift Engine, Graph Export & SVG/DOT/Mermaid Visualizer, Multi-Language Auto-Discovery, Universal Multi-IDE Installer, Zero-CLI Prompt & Stdio MCP Server.
 
 *See full details in [Roadmap Documentation](docs/roadmap.md).*
 

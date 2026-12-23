@@ -230,12 +230,14 @@ Distributed mode is strictly **opt-in**. Projects using v1.0 or v1.1 single-file
 
 ```
 scripts/
-├── bluarc.py              ← Core Python engine (init, status, validate, migrate, watch, stop, drift, analyze, dependencies, visualize)
+├── bluarc.py              ← Core Python engine (init, status, validate, migrate, watch, stop, drift, analyze, dependencies, visualize, mcp)
+├── bluarc_paths.py        ← Unified blu-result/ path resolver & multi-language auto-discovery
 ├── watcher.py             ← Standalone background watcher daemon (debounce, PID, event queue)
 ├── scanner.py             ← Git/filesystem dual-mode change detector (from v1.1.0)
 ├── validate-blueprint.py  ← Standalone validator (from v1.0.0, updated through v2.0.0)
 ├── graph_export.py        ← Machine-readable JSON/YAML architecture graph exporter (derived view)
 ├── visualizer.py          ← Pure-stdlib SVG / DOT / Mermaid architecture visualizer (derived view)
+├── mcp_server.py          ← Pure-stdlib stdio MCP server for AI IDEs
 │
 ├── bluarc                 ← POSIX shell launcher (Linux/macOS)
 ├── bluarc.ps1             ← PowerShell launcher (Windows)
@@ -245,12 +247,12 @@ scripts/
 ### B. Watcher Internals
 
 The watcher (`scripts/watcher.py`) operates as a background daemon:
-- Spawned via `bluarc watch`; PID written to `.agents/.bluarc.pid`.
+- Spawned via `bluarc watch`; PID written to `blu-result/bluarc/.bluarc.pid` (or `.agents/.bluarc.pid` in legacy repos).
 - Polls the project directory on a configurable interval (default: 3 seconds).
 - Uses debouncing (default: 500ms) to avoid flooding on rapid saves.
-- Writes accumulated events to `.agents/.pending-changes.json` atomically.
+- Writes accumulated events to `blu-result/bluarc/.pending-changes.json` atomically.
 - Terminated gracefully via `bluarc stop` (SIGTERM on POSIX, `taskkill` on Windows).
-- Respects the same ignore list as `scanner.py`: `node_modules/`, `vendor/`, `.git/`, `dist/`, `build/`, `coverage/`, `.next/`, `.cache/`, `__pycache__/`.
+- Respects the same ignore list as `scanner.py`: `node_modules/`, `vendor/`, `.git/`, `blu-result/`, `.agents/`, `dist/`, `build/`, `coverage/`, `.next/`, `.cache/`, `__pycache__/`.
 
 ---
 
@@ -259,7 +261,7 @@ The watcher (`scripts/watcher.py`) operates as a background daemon:
 The visualizer (`scripts/visualizer.py`, invoked via `bluarc visualize`) generates standalone visual artifacts in **SVG** (`.svg`), **Graphviz DOT** (`.dot`), and **Mermaid** (`.mmd`) formats using only the Python 3 standard library.
 
 ### Derived View Principle (Read-Only)
-- **Single Source of Truth**: `.agents/codebase-map.md` (and registered `.agents/sub-blueprints/*.md`) remain the **only** canonical source of architectural truth.
+- **Single Source of Truth**: `blu-result/bluarc/codebase-map.md` (and legacy `.agents/codebase-map.md` plus registered sub-blueprints) remain the **only** canonical source of architectural truth.
 - **Read-Only Projection**: Generated SVG, DOT, Mermaid, and JSON/YAML graph files are strictly **derived views** produced from the Markdown blueprints.
 - **No Reverse Sync**: Editing a generated diagram file never mutates the blueprint; to change documented architecture, update the source code and synchronize the Markdown blueprint, then regenerate the visual view.
 

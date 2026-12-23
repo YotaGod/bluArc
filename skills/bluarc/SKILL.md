@@ -99,10 +99,10 @@ When the user or prompt specifically requests a `bluarc` action, execute the cor
 
 | Intent / Command | Trigger Scenario | Action Protocol |
 | :--- | :--- | :--- |
-| `initialize` | First-time setup on repository | Ensure `blu-result/bluarc/` exists in project root, run directory scan, identify frameworks/entry points, populate `blu-result/bluarc/codebase-map.md` using [blueprint-template.md](file:///skills/bluarc/references/blueprint-template.md), and check `.gitignore` for `blu-result/` (optional based on user preference). |
-| `update` | Architectural changes made | Run Git-aware diff analysis and update only modified modules and affected flows per [update-rules.md](file:///skills/bluarc/references/update-rules.md). |
-| `rebuild` | Drastic drift or complete rework | Re-scan the full project following [mapping-rules.md](file:///skills/bluarc/references/mapping-rules.md) and generate a fresh blueprint from scratch. |
-| `validate` | Quality assurance & audit | Cross-check all file paths, module entries, and dependencies against filesystem using [validation-rules.md](file:///skills/bluarc/references/validation-rules.md). Report discrepancies. |
+| `initialize` | First-time setup on repository | Ensure `blu-result/bluarc/` exists in project root, run directory scan, identify frameworks/entry points, populate `blu-result/bluarc/codebase-map.md` using [blueprint-template.md](references/blueprint-template.md), and check `.gitignore` for `blu-result/` (optional based on user preference). |
+| `update` | Architectural changes made | Run Git-aware diff analysis and update only modified modules and affected flows per [update-rules.md](references/update-rules.md). |
+| `rebuild` | Drastic drift or complete rework | Re-scan the full project following [mapping-rules.md](references/mapping-rules.md) and generate a fresh blueprint from scratch. |
+| `validate` | Quality assurance & audit | Cross-check all file paths, module entries, and dependencies against filesystem using [validation-rules.md](references/validation-rules.md). Report discrepancies. |
 | `impact [module]` | Pre-refactoring risk evaluation | Look up target module in **Module Registry** and **Dependency Mapping**. Trace all upstream consumers, data flows, and external integrations to provide a blast-radius report. |
 | `status` | Brief architectural overview | Report blueprint health status, last updated timestamp, total tracked modules, and verification ratio from Section 15. |
 
@@ -112,11 +112,12 @@ When the user or prompt specifically requests a `bluarc` action, execute the cor
 
 Detailed specifications are modularized in the `references/` directory. Consult the appropriate reference for specific procedures:
 
-- **[Blueprint Template](file:///skills/bluarc/references/blueprint-template.md)**: Standard 15-section schema for `blu-result/bluarc/codebase-map.md`. Includes guidelines for omitting irrelevant sections (e.g. API or Database for CLI apps).
-- **[Mapping Rules](file:///skills/bluarc/references/mapping-rules.md)**: Depth guidelines (Levels 1–3), status tag definitions (`[Verified]`, `[Inferred]`, `[Unverified]`, `[Stale]`), and comprehensive ignore rules.
-- **[Update Rules](file:///skills/bluarc/references/update-rules.md)**: Decision matrix for architectural vs. non-architectural changes, Git-aware inspection workflows, and non-Git fallback procedures.
-- **[Validation Rules](file:///skills/bluarc/references/validation-rules.md)**: Audit checklists, broken reference checks, stale entry pruning, and health score calculations.
-- **[Zero-CLI & Vibe-Coder Prompt](file:///skills/bluarc/references/zero-cli-prompt.md)**: Copy-paste instructions for using `bluarc` in any browser builder or AI IDE (Cursor, Windsurf, Copilot, Cline, Lovable, Bolt, v0, Replit) without Python/CLI.
+- **[Blueprint Template](references/blueprint-template.md)**: Standard 15-section schema for `blu-result/bluarc/codebase-map.md`. Includes guidelines for omitting irrelevant sections (e.g. API or Database for CLI apps).
+- **[Sub-Blueprint Template](references/sub-blueprint-template.md)**: Schema for domain/module sub-blueprints (Levels 2–3).
+- **[Mapping Rules](references/mapping-rules.md)**: Depth guidelines (Levels 1–4), status tag definitions (`[Verified]`, `[Inferred]`, `[Unverified]`, `[Stale]`), and comprehensive ignore rules.
+- **[Update Rules](references/update-rules.md)**: Decision matrix for architectural vs. non-architectural changes, Git-aware inspection workflows, and non-Git fallback procedures.
+- **[Validation Rules](references/validation-rules.md)**: Audit checklists, broken reference checks, stale entry pruning, and health score calculations.
+- **[Zero-CLI & Vibe-Coder Prompt](references/zero-cli-prompt.md)**: Copy-paste instructions for using `bluarc` in any browser builder or AI IDE (Cursor, Windsurf, Copilot, Cline, Lovable, Bolt, v0, Replit) without Python/CLI.
 
 ---
 
