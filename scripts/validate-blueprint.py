@@ -538,6 +538,14 @@ def validate_blueprint(file_path, check_files=False, check_staleness_flag=False,
             else:
                 project_root = target.parent
 
+            # 4b. Strict mode check on module verification statuses
+            if strict:
+                for mod in modules:
+                    if mod.get("status") in ("Unverified", "Stale"):
+                        result["errors"].append(
+                            f"Strict mode: Module `{mod['name']}` ({mod['path']}) has status [{mod['status']}]."
+                        )
+
             # 5. Filesystem path check
             if check_files:
                 for mod in modules:

@@ -645,11 +645,16 @@ def main():
     if args.output:
         base = args.output
         if args.format in ("json", "both"):
-            out_path = Path(base + ".json")
+            out_path = Path(base if base.lower().endswith(".json") else base + ".json")
             out_path.write_text(json_str, encoding="utf-8")
             print(f"✔ JSON graph written to: {out_path}")
         if args.format in ("yaml", "both"):
-            out_path = Path(base + ".yaml")
+            if base.lower().endswith((".yaml", ".yml")):
+                out_path = Path(base)
+            elif base.lower().endswith(".json"):
+                out_path = Path(base[:-5] + ".yaml")
+            else:
+                out_path = Path(base + ".yaml")
             out_path.write_text(yaml_str, encoding="utf-8")
             print(f"✔ YAML graph written to: {out_path}")
     else:

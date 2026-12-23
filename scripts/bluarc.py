@@ -664,7 +664,7 @@ def cmd_analyze(args):
         print(f"  Status: {l1_entry[-1] if len(l1_entry) >= 3 else 'N/A'}")
     else:
         print(f"\n[Level 1] '{module_name}' not found in root blueprint Module Registry.")
-        print(f"  → Load .agents/codebase-map.md for full global context.")
+        print(f"  → Load blu-result/bluarc/codebase-map.md for full global context.")
 
     # Level 2: Search in sub-blueprints
     sub_dir = get_sub_blueprints_dir(root)
@@ -672,22 +672,47 @@ def cmd_analyze(args):
     l2_entry = None
 
     if sub_dir.is_dir():
-        # Look for a sub-blueprint whose name or content mentions the module
-        for md_file in sorted(sub_dir.glob("*.md")):
+        md_files = sorted(sub_dir.glob("*.md"))
+        norm_mod = module_name.lower().replace("-", "_").replace(" ", "_")
+
+        def _extract_l2_row(text: str):
+            for line in text.splitlines():
+                if not line.strip().startswith("|"):
+                    continue
+                cols = [c.strip() for c in line.split("|") if c.strip()]
+                if len(cols) >= 2:
+                    name = cols[0].strip("`*").strip()
+                    if name.lower() == module_name.lower():
+                        return cols
+            return None
+
+        # Pass 1: Exact filename / stem or heading match
+        for md_file in md_files:
+            stem = md_file.stem.lower().replace("-", "_").replace(" ", "_")
             sub_content = md_file.read_text(encoding="utf-8")
-            if module_name.lower() in sub_content.lower():
+            first_heading = next((ln.strip().lstrip("#").strip().lower() for ln in sub_content.splitlines() if ln.strip().startswith("#")), "")
+            if stem == norm_mod or module_name.lower() in first_heading:
                 l2_file = md_file
-                # Try to extract the specific row
-                for line in sub_content.splitlines():
-                    if not line.strip().startswith("|"):
-                        continue
-                    cols = [c.strip() for c in line.split("|") if c.strip()]
-                    if len(cols) >= 2:
-                        name = cols[0].strip("`*").strip()
-                        if name.lower() == module_name.lower():
-                            l2_entry = cols
-                            break
+                l2_entry = _extract_l2_row(sub_content)
                 break
+
+        # Pass 2: Exact table module row match
+        if not l2_file:
+            for md_file in md_files:
+                sub_content = md_file.read_text(encoding="utf-8")
+                row = _extract_l2_row(sub_content)
+                if row:
+                    l2_file = md_file
+                    l2_entry = row
+                    break
+
+        # Pass 3: Fallback substring match in body
+        if not l2_file:
+            for md_file in md_files:
+                sub_content = md_file.read_text(encoding="utf-8")
+                if module_name.lower() in sub_content.lower():
+                    l2_file = md_file
+                    break
 
         if l2_file:
             print(f"\n[Level 2] Found in domain sub-blueprint: {l2_file.name}")
@@ -721,7 +746,7 @@ def cmd_analyze(args):
 
     if not l3_found:
         print(f"\n[Level 3] No module-level blueprint found for '{module_name}'.")
-        print(f"  → Level 3 is optional. Create .agents/sub-blueprints/<domain>/{module_name.lower()}.md if needed.")
+        print(f"  → Level 3 is optional. Create blu-result/bluarc/sub-blueprints/<domain>/{module_name.lower()}.md if needed.")
 
     print(f"\n[Level 4] Load only on explicit user request for implementation details.")
     print("=" * 60)

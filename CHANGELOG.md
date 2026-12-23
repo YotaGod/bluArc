@@ -79,8 +79,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Official GitHub Actions CI Workflows**:
   - `.github/workflows/bluarc-validate.yml`: Continuous validation gate for pull requests and pushes.
   - `.github/workflows/bluarc-architecture-check.yml`: Flags source code changes without architectural blueprint synchronization.
-- **Product Roadmap (`docs/roadmap.md`)**:
-  - Comprehensive milestone architecture from v1.0.0 through v2.0.0.
 - **Test Fixtures & Scenarios**:
   - `tests/fixtures/non-git-app/`: Standalone project fixture for filesystem scanner testing.
   - `tests/fixtures/malformed-mermaid/`: Corrupted Mermaid fixture verifying error detection and table fallback.

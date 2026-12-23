@@ -226,7 +226,6 @@ bluarc/
 │   │   └── bluarc-overview.svg               # Visual architecture & stack/tool overview
 │   ├── architecture.md                       # Technical whitepaper & L1-L4 design
 │   ├── installation.md                       # Cross-platform & multi-IDE setup guide
-│   ├── roadmap.md                            # Release history & future roadmap
 │   └── usage.md                              # CLI, visualization, MCP & Zero-CLI guide
 ├── tests/                                    # Multi-language fixtures & test scenarios
 ├── CHANGELOG.md                              # Version history (Keep a Changelog)
@@ -256,17 +255,6 @@ bluarc/
 ### Keterbatasan Diketahui (v2.0.0):
 - **CLI/MCP butuh Python 3**: Untuk menjalankan perintah terminal (`bluarc ...`) diperlukan Python 3, namun mode skill AI/Zero-CLI tetap berjalan penuh tanpa Python.
 - **Fallback Non-Git**: Pemindaian tanpa CLI Git menggunakan hash/timestamp filesystem dengan latensi sedikit lebih tinggi.
-
----
-
-## 🗺️ Roadmap
-
-- [x] **v1.0.0**: Core Skill, 15-Section Blueprint Template, Mapping Rules, Update Engine, Cross-platform Installers (`install.sh`, `install.ps1`), Headless Python Validator, Fixtures & Test Scenarios.
-- [x] **v1.1.0**: Advanced Filesystem Fallback Scanner (`scripts/scanner.py`), Automated Mermaid Syntax Validator & Table Fallback, Staleness/Drift Detection (`--check-staleness`), Official GitHub Actions CI Workflows (`.github/workflows/`).
-- [x] **v1.2.0**: Distributed Sub-Blueprints (`blu-result/bluarc/sub-blueprints/`), Context-Aware Progressive Loading, Unified `bluarc` CLI Engine, Background File Watcher (`scripts/watcher.py`).
-- [x] **v2.0.0**: Hierarchical L1–L4 Mapping, Architecture Drift Engine, Graph Export & SVG/DOT/Mermaid Visualizer, Multi-Language Auto-Discovery, Universal Multi-IDE Installer, Zero-CLI Prompt & Stdio MCP Server.
-
-*See full details in [Roadmap Documentation](docs/roadmap.md).*
 
 ---
 

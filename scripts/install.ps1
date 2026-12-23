@@ -23,6 +23,7 @@ function Install-Bluarc {
         [string]$TargetDir = "",
         [switch]$DryRun,
         [switch]$Upgrade,
+        [switch]$Uninstall,
         [switch]$Help
     )
 
@@ -38,6 +39,7 @@ function Install-Bluarc {
         Write-Host "    -Scope <all|global|project>  Installation scope (default: all)"
         Write-Host "    -Agent <all|universal|codex|claude|antigravity|cursor|windsurf|copilot|cline|gemini>"
         Write-Host "    -Upgrade                     Overwrite existing files"
+        Write-Host "    -Uninstall                   Remove installed bluarc skill & instructions"
         Write-Host "    -DryRun                      Preview without modifying disk"
         Write-Host "    -Help                        Display this help"
         Write-Host ""
@@ -143,46 +145,48 @@ function Install-Bluarc {
         }
     }
 
-    # 1. Install CLI tools to User Profile (~/.bluarc/bin)
+    # 1. Install CLI tools to User Profile (~/.bluarc/bin) only for global/all scope
     $UserHome = $env:USERPROFILE
     $CliBinDir = Join-Path $UserHome ".bluarc\bin"
 
-    Write-Info "Installing bluarc CLI to: $CliBinDir"
-    if (-not $DryRun -and -not (Test-Path $CliBinDir)) {
-        New-Item -ItemType Directory -Path $CliBinDir -Force | Out-Null
-    }
+    if (-not $Uninstall -and $Scope -ne "project" -and -not $TargetDir) {
+        Write-Info "Installing bluarc CLI to: $CliBinDir"
+        if (-not $DryRun -and -not (Test-Path $CliBinDir)) {
+            New-Item -ItemType Directory -Path $CliBinDir -Force | Out-Null
+        }
 
-    foreach ($file in $CliFiles) {
-        $fileName = [System.IO.Path]::GetFileName($file)
-        $destPath = Join-Path $CliBinDir $fileName
-        Copy-Or-FetchFile $file $destPath
-    }
-    Write-Ok "CLI tools installed to $CliBinDir"
+        foreach ($file in $CliFiles) {
+            $fileName = [System.IO.Path]::GetFileName($file)
+            $destPath = Join-Path $CliBinDir $fileName
+            Copy-Or-FetchFile $file $destPath
+        }
+        Write-Ok "CLI tools installed to $CliBinDir"
 
-    # Add to User PATH if not present
-    if (-not $DryRun) {
-        try {
-            $userPath = [Environment]::GetEnvironmentVariable("PATH", "User")
-            $pathList = ($userPath -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
-            $alreadyInPath = $false
-            foreach ($p in $pathList) {
-                if ($p.TrimEnd('\') -ieq $CliBinDir.TrimEnd('\')) {
-                    $alreadyInPath = $true
-                    break
+        # Add to User PATH if not present
+        if (-not $DryRun) {
+            try {
+                $userPath = [Environment]::GetEnvironmentVariable("PATH", "User")
+                $pathList = ($userPath -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+                $alreadyInPath = $false
+                foreach ($p in $pathList) {
+                    if ($p.TrimEnd('\') -ieq $CliBinDir.TrimEnd('\')) {
+                        $alreadyInPath = $true
+                        break
+                    }
                 }
+                if (-not $alreadyInPath) {
+                    $newUserPath = if ([string]::IsNullOrWhiteSpace($userPath)) { $CliBinDir } else { "$userPath;$CliBinDir" }
+                    [Environment]::SetEnvironmentVariable("PATH", $newUserPath, "User")
+                    Write-Ok "Added $CliBinDir to user PATH permanently"
+                } else {
+                    Write-Info "$CliBinDir is already in user PATH"
+                }
+                if (($env:PATH -split ';') -notcontains $CliBinDir) {
+                    $env:PATH = "$CliBinDir;$env:PATH"
+                }
+            } catch {
+                Write-Warn "Could not update user PATH automatically. You can add '$CliBinDir' to PATH manually."
             }
-            if (-not $alreadyInPath) {
-                $newUserPath = if ([string]::IsNullOrWhiteSpace($userPath)) { $CliBinDir } else { "$userPath;$CliBinDir" }
-                [Environment]::SetEnvironmentVariable("PATH", $newUserPath, "User")
-                Write-Ok "Added $CliBinDir to user PATH permanently"
-            } else {
-                Write-Info "$CliBinDir is already in user PATH"
-            }
-            if (($env:PATH -split ';') -notcontains $CliBinDir) {
-                $env:PATH = "$CliBinDir;$env:PATH"
-            }
-        } catch {
-            Write-Warn "Could not update user PATH automatically. You can add '$CliBinDir' to PATH manually."
         }
     }
 
@@ -211,6 +215,53 @@ function Install-Bluarc {
                 $InstallDirs += ".\skills\bluarc"
             }
         }
+    }
+
+    if ($Uninstall) {
+        foreach ($target in ($InstallDirs | Select-Object -Unique)) {
+            if (Test-Path $target) {
+                if ($DryRun) {
+                    Write-Info "[DRY-RUN] Would remove skill directory: $target"
+                } else {
+                    Remove-Item -Path $target -Recurse -Force
+                    Write-Ok "Removed skill directory: $target"
+                }
+            }
+        }
+        if ($Scope -ne "project" -and -not $TargetDir -and (Test-Path $CliBinDir)) {
+            if ($DryRun) {
+                Write-Info "[DRY-RUN] Would remove CLI bin directory: $CliBinDir"
+            } else {
+                Remove-Item -Path $CliBinDir -Recurse -Force
+                Write-Ok "Removed CLI bin directory: $CliBinDir"
+            }
+        }
+        if ($Scope -eq "project" -or $Scope -eq "all") {
+            $MarkerStart = "<!-- bluarc:start -->"
+            $MarkerEnd   = "<!-- bluarc:end -->"
+            $pattern = "(?s)\r?\n?$([regex]::Escape($MarkerStart)).*?$([regex]::Escape($MarkerEnd))\r?\n?"
+            foreach ($instr in @("AGENTS.md", "CLAUDE.md", "GEMINI.md", ".cursor\rules\bluarc.mdc", ".windsurfrules", ".clinerules", ".github\copilot-instructions.md")) {
+                if (Test-Path $instr) {
+                    $resolvedPath = (Resolve-Path $instr).Path
+                    $existing = [System.IO.File]::ReadAllText($resolvedPath, [System.Text.Encoding]::UTF8)
+                    if ($existing -match [regex]::Escape($MarkerStart)) {
+                        if ($DryRun) {
+                            Write-Info "[DRY-RUN] Would remove bluarc block from $instr"
+                        } else {
+                            $cleaned = [regex]::Replace($existing, $pattern, "`n").Trim()
+                            if ([string]::IsNullOrWhiteSpace($cleaned)) {
+                                Remove-Item -Path $resolvedPath -Force
+                            } else {
+                                [System.IO.File]::WriteAllText($resolvedPath, $cleaned + "`n", (New-Object System.Text.UTF8Encoding($false)))
+                            }
+                            Write-Ok "Removed bluarc instructions from $instr"
+                        }
+                    }
+                }
+            }
+        }
+        Write-Ok "bluarc uninstall completed."
+        return
     }
 
     # Install skill files

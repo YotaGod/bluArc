@@ -90,6 +90,7 @@ ${COLOR_BOLD}OPTIONS:${COLOR_RESET}
     --target-dir <path>           Specify custom target directory
     --dry-run                     Preview actions without modifying disk
     --upgrade                     Safely overwrite existing files
+    --uninstall                   Remove installed bluarc skill & instructions
     -h, --help                    Show this help message and exit
 EOF
 }
@@ -114,6 +115,10 @@ while [ $# -gt 0 ]; do
             ;;
         --upgrade)
             UPGRADE=true
+            shift
+            ;;
+        --uninstall)
+            UNINSTALL=true
             shift
             ;;
         -h|--help)
@@ -184,37 +189,39 @@ fetch_or_copy_file() {
     fi
 }
 
-# 1. Install CLI
+# 1. Install CLI (only for global/all scope)
 HOME_DIR="${HOME:-~}"
 CLI_BIN_DIR="${HOME_DIR}/.bluarc/bin"
-log_info "Installing bluarc CLI to: ${CLI_BIN_DIR}"
-if [ "$DRY_RUN" != true ]; then
-    mkdir -p "$CLI_BIN_DIR"
-fi
-
-for cli_file in "${CLI_FILES[@]}"; do
-    base_name="$(basename "$cli_file")"
-    dest_path="${CLI_BIN_DIR}/${base_name}"
-    fetch_or_copy_file "$cli_file" "$dest_path"
+if [ "${UNINSTALL:-false}" != true ] && [ "$SCOPE" != "project" ] && [ -z "$CUSTOM_TARGET_DIR" ]; then
+    log_info "Installing bluarc CLI to: ${CLI_BIN_DIR}"
     if [ "$DRY_RUN" != true ]; then
-        chmod +x "$dest_path" 2>/dev/null || true
+        mkdir -p "$CLI_BIN_DIR"
     fi
-done
-log_success "CLI tools installed to ${CLI_BIN_DIR}"
 
-# Add CLI_BIN_DIR to PATH in shell profile if missing
-add_to_path() {
-    local profile_file="$1"
-    local export_line="export PATH=\"\$HOME/.bluarc/bin:\$PATH\""
-    if [ "$DRY_RUN" != true ] && [ -f "$profile_file" ]; then
-        if ! grep -qF ".bluarc/bin" "$profile_file"; then
-            printf "\n# bluarc CLI\n%s\n" "$export_line" >> "$profile_file"
-            log_success "Added bluarc to PATH in $profile_file"
+    for cli_file in "${CLI_FILES[@]}"; do
+        base_name="$(basename "$cli_file")"
+        dest_path="${CLI_BIN_DIR}/${base_name}"
+        fetch_or_copy_file "$cli_file" "$dest_path"
+        if [ "$DRY_RUN" != true ]; then
+            chmod +x "$dest_path" 2>/dev/null || true
         fi
-    fi
-}
-add_to_path "${HOME_DIR}/.bashrc"
-add_to_path "${HOME_DIR}/.zshrc"
+    done
+    log_success "CLI tools installed to ${CLI_BIN_DIR}"
+
+    # Add CLI_BIN_DIR to PATH in shell profile if missing
+    add_to_path() {
+        local profile_file="$1"
+        local export_line="export PATH=\"\$HOME/.bluarc/bin:\$PATH\""
+        if [ "$DRY_RUN" != true ] && [ -f "$profile_file" ]; then
+            if ! grep -qF ".bluarc/bin" "$profile_file"; then
+                printf "\n# bluarc CLI\n%s\n" "$export_line" >> "$profile_file"
+                log_success "Added bluarc to PATH in $profile_file"
+            fi
+        fi
+    }
+    add_to_path "${HOME_DIR}/.bashrc"
+    add_to_path "${HOME_DIR}/.zshrc"
+fi
 
 # 2. Install Skills
 INSTALL_DIRS=()
@@ -252,6 +259,42 @@ else
             INSTALL_DIRS+=("./skills/bluarc")
         fi
     fi
+fi
+
+# 2b. Uninstall if requested
+if [ "${UNINSTALL:-false}" = true ]; then
+    for target_dir in "${INSTALL_DIRS[@]}"; do
+        if [ -d "$target_dir" ]; then
+            if [ "$DRY_RUN" = true ]; then
+                log_info "[DRY-RUN] Would remove skill directory: $target_dir"
+            else
+                rm -rf "$target_dir"
+                log_success "Removed skill directory: $target_dir"
+            fi
+        fi
+    done
+    if [ "$SCOPE" != "project" ] && [ -z "$CUSTOM_TARGET_DIR" ] && [ -d "$CLI_BIN_DIR" ]; then
+        if [ "$DRY_RUN" = true ]; then
+            log_info "[DRY-RUN] Would remove CLI bin directory: $CLI_BIN_DIR"
+        else
+            rm -rf "$CLI_BIN_DIR"
+            log_success "Removed CLI bin directory: $CLI_BIN_DIR"
+        fi
+    fi
+    if [ "$SCOPE" = "project" ] || [ "$SCOPE" = "all" ]; then
+        for instr in "AGENTS.md" "CLAUDE.md" "GEMINI.md" ".cursor/rules/bluarc.mdc" ".windsurfrules" ".clinerules" ".github/copilot-instructions.md"; do
+            if [ -f "$instr" ] && grep -qF "<!-- bluarc:start -->" "$instr"; then
+                if [ "$DRY_RUN" = true ]; then
+                    log_info "[DRY-RUN] Would remove bluarc block from $instr"
+                else
+                    python3 -c "import pathlib, re; p=pathlib.Path('$instr'); t=p.read_text(encoding='utf-8'); t=re.sub(r'\r?\n?<!-- bluarc:start -->.*?<!-- bluarc:end -->\r?\n?', '\n', t, flags=re.S).strip(); p.unlink() if not t else p.write_text(t+'\n', encoding='utf-8')" 2>/dev/null || (sed -i.bak '/<!-- bluarc:start -->/,/<!-- bluarc:end -->/d' "$instr" && rm -f "${instr}.bak")
+                    log_success "Removed bluarc instructions from $instr"
+                fi
+            fi
+        done
+    fi
+    log_success "bluarc uninstall completed."
+    exit 0
 fi
 
 for target_dir in "${INSTALL_DIRS[@]}"; do
