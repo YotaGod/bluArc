@@ -1,110 +1,153 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="100%" role="img" aria-label="bluarc Universal Architecture Memory Overview">
-  <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B1220"/>
-      <stop offset="100%" stop-color="#111C33"/>
-    </linearGradient>
-    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#3B82F6"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="100%" role="img" aria-label="bluarc architecture overview: 4-level hierarchical codebase memory, supported stacks, and editor workflows">
+  <!-- Drafting sheet background (warm off-white ground matching bluarc pixel-tree identity) -->
+  <rect x="0" y="0" width="1100" height="600" rx="8" fill="#FBFBF9" stroke="#78716C" stroke-width="1.5"/>
 
-  <!-- Canvas Card -->
-  <rect x="0" y="0" width="1100" height="520" rx="16" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2"/>
+  <!-- Top Masthead -->
+  <!-- Pixel oak tree mark derived from bluarc logo.png -->
+  <g transform="translate(36, 26)" aria-hidden="true">
+    <!-- Canopy -->
+    <rect x="14" y="2" width="16" height="5" fill="#166534"/>
+    <rect x="9" y="7" width="26" height="6" fill="#15803D"/>
+    <rect x="4" y="13" width="36" height="7" fill="#166534"/>
+    <rect x="10" y="14" width="7" height="5" fill="#65A30D"/>
+    <rect x="26" y="11" width="6" height="4" fill="#65A30D"/>
+    <rect x="2" y="20" width="40" height="7" fill="#14532D"/>
+    <rect x="12" y="20" width="10" height="5" fill="#166534"/>
+    <!-- Timber trunk & roots -->
+    <rect x="18" y="27" width="8" height="12" fill="#7C3A16"/>
+    <rect x="14" y="38" width="16" height="4" fill="#7C3A16"/>
+    <!-- Grass base -->
+    <rect x="6" y="42" width="32" height="3" fill="#166534"/>
+  </g>
 
-  <!-- Top Header -->
-  <rect x="28" y="24" width="1044" height="62" rx="12" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2"/>
-  <circle cx="56" cy="55" r="14" fill="#1D4ED8" opacity="0.25" stroke="#38BDF8" stroke-width="1.8"/>
-  <path d="M50 55 L56 48 L62 55 L56 62 Z" fill="#38BDF8"/>
-  <text x="82" y="51" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">bluarc (Blu Architecture) v2.0</text>
-  <text x="82" y="71" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13">Persistent 4-Level Architecture Memory for Any Language &amp; Every Vibe-Coder Tool</text>
-  <rect x="905" y="38" width="150" height="32" rx="8" fill="#172554" stroke="#3B82F6" stroke-width="1.2"/>
-  <text x="980" y="59" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">CLI • MCP • Zero-CLI</text>
+  <text x="94" y="51" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="700">
+    bluarc<tspan dx="16" fill="#44403C" font-size="14" font-weight="500">Persistent codebase blueprint that keeps your architecture verified across AI sessions</tspan>
+  </text>
+  <text x="94" y="73" fill="#57534E" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5">
+    Default memory file: <tspan fill="#1C1917" font-family="Consolas, Menlo, Monaco, monospace" font-size="12" font-weight="600">blu-result/bluarc/codebase-map.md</tspan><tspan dx="8" fill="#57534E" font-size="12">(also reads legacy .agents/codebase-map.md)</tspan>
+  </text>
 
-  <!-- Column 1: 4-Level Hierarchy -->
-  <rect x="28" y="106" width="330" height="388" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="48" y="135" fill="#38BDF8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">HOW IT SAVES TOKENS (L1 → L4)</text>
+  <!-- Masthead structural rule -->
+  <line x1="36" y1="92" x2="1064" y2="92" stroke="#1C1917" stroke-width="1.5"/>
 
-  <rect x="48" y="152" width="290" height="64" rx="8" fill="#172554" stroke="#3B82F6" stroke-width="1.5"/>
-  <text x="64" y="176" fill="#FFFFFF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">L1 • Global Architecture (~600 tok)</text>
-  <text x="64" y="198" fill="#BFDBFE" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">blu-result/bluarc/codebase-map.md</text>
+  <!-- Left Focal Zone: Asymmetric Hierarchical Loading Tree -->
+  <rect x="36" y="112" width="590" height="248" rx="6" fill="#FFFFFF" stroke="#78716C" stroke-width="1.2"/>
+  <text x="56" y="138" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Context-aware loading hierarchy</text>
+  <text x="606" y="138" text-anchor="end" fill="#57534E" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Read minimum level needed per prompt</text>
 
-  <path d="M193 216 L193 230" stroke="#38BDF8" stroke-width="2"/>
-  <polygon points="188,228 198,228 193,235" fill="#38BDF8"/>
+  <!-- Level 1: Primary Focal Point (Canopy Accent) -->
+  <rect x="56" y="152" width="550" height="58" rx="4" fill="#F2F9F4" stroke="#166534" stroke-width="1.8"/>
+  <rect x="68" y="164" width="28" height="18" rx="3" fill="#166534"/>
+  <text x="82" y="177" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">L1</text>
+  <text x="106" y="177" fill="#14532D" font-family="Consolas, Menlo, Monaco, monospace" font-size="12.5" font-weight="700">codebase-map.md</text>
+  <text x="592" y="177" text-anchor="end" fill="#14532D" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Target: 500-700 tokens</text>
+  <text x="106" y="198" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Always read first: project overview, tech stack, domain index</text>
 
-  <rect x="48" y="236" width="290" height="64" rx="8" fill="#132A2E" stroke="#10B981" stroke-width="1.5"/>
-  <text x="64" y="260" fill="#ECFDF5" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">L2 • Domain Blueprint (On-Demand)</text>
-  <text x="64" y="282" fill="#A7F3D0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">sub-blueprints/&lt;domain&gt;.md</text>
+  <!-- Timber branch connector L1 -> L2 -->
+  <path d="M82 210 L82 250 L112 250" fill="none" stroke="#7C3A16" stroke-width="2"/>
 
-  <path d="M193 300 L193 314" stroke="#10B981" stroke-width="2"/>
-  <polygon points="188,312 198,312 193,319" fill="#10B981"/>
+  <!-- Level 2: Active Domain Only -->
+  <rect x="114" y="224" width="328" height="52" rx="4" fill="#FFFFFF" stroke="#7C3A16" stroke-width="1.4"/>
+  <rect x="124" y="234" width="26" height="17" rx="3" fill="#FAF5F0" stroke="#7C3A16" stroke-width="1"/>
+  <text x="137" y="246" text-anchor="middle" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">L2</text>
+  <text x="158" y="246" fill="#1C1917" font-family="Consolas, Menlo, Monaco, monospace" font-size="11.5" font-weight="700">sub-blueprints/&lt;domain&gt;.md</text>
+  <text x="158" y="265" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5">400-600 tokens, load active domain only</text>
 
-  <rect x="48" y="320" width="290" height="64" rx="8" fill="#1E1B3A" stroke="#8B5CF6" stroke-width="1.5"/>
-  <text x="64" y="344" fill="#F5F3FF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">L3/L4 • Module Contract &amp; Deep Dive</text>
-  <text x="64" y="366" fill="#DDD6FE" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">sub-blueprints/&lt;domain&gt;/&lt;module&gt;.md</text>
+  <!-- Unloaded sibling domains (explicit contrast showing token savings) -->
+  <rect x="454" y="224" width="152" height="52" rx="4" fill="#FBFBF9" stroke="#78716C" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="466" y="246" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Other domains</text>
+  <text x="466" y="264" fill="#57534E" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11">Skipped (0 extra tokens)</text>
 
-  <rect x="48" y="402" width="290" height="72" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
-  <text x="64" y="426" fill="#E2E8F0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Built-In Visual &amp; Drift Outputs</text>
-  <text x="64" y="446" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">• SVG / DOT / Mermaid (bluarc visualize)</text>
-  <text x="64" y="464" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">• JSON/YAML Graph + 4-Tier Drift Check</text>
+  <!-- Timber branch connector L2 -> L3/L4 -->
+  <path d="M137 276 L137 316 L166 316" fill="none" stroke="#7C3A16" stroke-width="2"/>
 
-  <!-- Column 2: All Languages & Stacks -->
-  <rect x="378" y="106" width="346" height="388" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="398" y="135" fill="#34D399" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">25+ LANGUAGES &amp; STACKS</text>
+  <!-- Level 3 + Optional Level 4 -->
+  <rect x="168" y="290" width="438" height="56" rx="4" fill="#FFFFFF" stroke="#78716C" stroke-width="1.2"/>
+  <rect x="178" y="301" width="26" height="17" rx="3" fill="#FAF5F0" stroke="#7C3A16" stroke-width="1"/>
+  <text x="191" y="313" text-anchor="middle" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">L3</text>
+  <text x="212" y="313" fill="#1C1917" font-family="Consolas, Menlo, Monaco, monospace" font-size="11.5" font-weight="700">&lt;domain&gt;/&lt;module&gt;.md</text>
+  <text x="592" y="313" text-anchor="end" fill="#57534E" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11">300-500 tokens</text>
+  <text x="212" y="333" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5">Public contract edits only; L4 details read only if asked</text>
 
-  <!-- Stack Pills -->
-  <rect x="398" y="152" width="306" height="58" rx="8" fill="#111C33" stroke="#1E3A5F"/>
-  <text x="412" y="174" fill="#38BDF8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Web &amp; Fullstack</text>
-  <text x="412" y="196" fill="#CBD5E1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">TypeScript • React • Next.js • Vue • Astro • Bun • Deno</text>
+  <!-- Right Companion Zone: Open Ledger (contrasting layout rhythm vs left framed tree) -->
+  <text x="654" y="132" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Task lifecycle</text>
 
-  <rect x="398" y="220" width="306" height="58" rx="8" fill="#111C33" stroke="#1E3A5F"/>
-  <text x="412" y="242" fill="#34D399" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Backend &amp; Systems</text>
-  <text x="412" y="264" fill="#CBD5E1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Python • Go • Rust • PHP/Laravel • Java/Kotlin • C#/.NET</text>
+  <rect x="654" y="148" width="20" height="20" rx="3" fill="#FAF5F0" stroke="#7C3A16" stroke-width="1"/>
+  <text x="664" y="162" text-anchor="middle" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="684" y="162" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">
+    Before coding: <tspan fill="#44403C" font-weight="400">Read L1 map and target L2 domain</tspan>
+  </text>
+  <line x1="654" y1="178" x2="1064" y2="178" stroke="#D6D3CD" stroke-width="1"/>
 
-  <rect x="398" y="288" width="306" height="58" rx="8" fill="#111C33" stroke="#1E3A5F"/>
-  <text x="412" y="310" fill="#A78BFA" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Mobile, Desktop &amp; Games</text>
-  <text x="412" y="332" fill="#CBD5E1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Flutter/Dart • Swift • React Native • Tauri • Unity • Godot</text>
+  <rect x="654" y="188" width="20" height="20" rx="3" fill="#FAF5F0" stroke="#7C3A16" stroke-width="1"/>
+  <text x="664" y="202" text-anchor="middle" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">2</text>
+  <text x="684" y="202" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">
+    During task: <tspan fill="#44403C" font-weight="400">Respect boundaries and cite evidence</tspan>
+  </text>
+  <line x1="654" y1="218" x2="1064" y2="218" stroke="#D6D3CD" stroke-width="1"/>
 
-  <rect x="398" y="356" width="306" height="58" rx="8" fill="#111C33" stroke="#1E3A5F"/>
-  <text x="412" y="378" fill="#FBBF24" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Data, AI, BaaS &amp; Cloud</text>
-  <text x="412" y="400" fill="#CBD5E1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Supabase • Prisma • Drizzle • Terraform • Docker • SQL</text>
+  <rect x="654" y="228" width="20" height="20" rx="3" fill="#FAF5F0" stroke="#7C3A16" stroke-width="1"/>
+  <text x="664" y="242" text-anchor="middle" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">3</text>
+  <text x="684" y="242" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">
+    After coding: <tspan fill="#44403C" font-weight="400">Sync changed modules via git diff</tspan>
+  </text>
 
-  <rect x="398" y="424" width="306" height="50" rx="8" fill="#064E3B" opacity="0.45" stroke="#10B981"/>
-  <text x="412" y="446" fill="#A7F3D0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Zero-Manifest &amp; Non-Git Ready</text>
-  <text x="412" y="464" fill="#D1FAE5" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Auto-detects file extensions &amp; mtime hash fallback</text>
+  <!-- Outputs & Drift Checks -->
+  <line x1="654" y1="262" x2="1064" y2="262" stroke="#1C1917" stroke-width="1.2"/>
+  <text x="654" y="284" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Verification &amp; derived outputs</text>
 
-  <!-- Column 3: Every Vibe-Coder Tool -->
-  <rect x="744" y="106" width="328" height="388" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="764" y="135" fill="#A78BFA" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">EVERY VIBE-CODER TOOL</text>
+  <text x="654" y="308" fill="#166534" font-family="Consolas, Menlo, Monaco, monospace" font-size="12" font-weight="700">bluarc visualize</text>
+  <text x="790" y="308" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Read-only SVG, DOT, and Mermaid charts</text>
 
-  <rect x="764" y="152" width="138" height="44" rx="8" fill="#1E293B" stroke="#3B82F6"/>
-  <text x="833" y="179" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Antigravity</text>
+  <text x="654" y="330" fill="#166534" font-family="Consolas, Menlo, Monaco, monospace" font-size="12" font-weight="700">graph_export.py</text>
+  <text x="790" y="330" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Derived JSON and YAML dependency graph</text>
 
-  <rect x="914" y="152" width="138" height="44" rx="8" fill="#1E293B" stroke="#3B82F6"/>
-  <text x="983" y="179" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Claude Code</text>
+  <text x="654" y="352" fill="#166534" font-family="Consolas, Menlo, Monaco, monospace" font-size="12" font-weight="700">--check-drift</text>
+  <text x="790" y="352" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Confirmed, Potential, Unverified, Exception</text>
 
-  <rect x="764" y="208" width="138" height="44" rx="8" fill="#1E293B" stroke="#3B82F6"/>
-  <text x="833" y="235" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">OpenAI Codex</text>
+  <!-- Bottom Reference Strip Divider -->
+  <line x1="36" y1="378" x2="1064" y2="378" stroke="#1C1917" stroke-width="1.5"/>
 
-  <rect x="914" y="208" width="138" height="44" rx="8" fill="#1E293B" stroke="#8B5CF6"/>
-  <text x="983" y="235" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Cursor (.mdc)</text>
+  <!-- Bottom Left Column: Verified Languages & Manifests -->
+  <text x="36" y="404" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Ecosystems &amp; fallback detection</text>
 
-  <rect x="764" y="264" width="138" height="44" rx="8" fill="#1E293B" stroke="#8B5CF6"/>
-  <text x="833" y="291" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Windsurf</text>
+  <text x="36" y="428" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Web &amp; JS/TS</text>
+  <text x="36" y="445" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">TypeScript, React, Next.js, Vue, Nuxt, Svelte, Astro, Bun, Deno</text>
+  <line x1="36" y1="456" x2="526" y2="456" stroke="#D6D3CD" stroke-width="1"/>
 
-  <rect x="914" y="264" width="138" height="44" rx="8" fill="#1E293B" stroke="#8B5CF6"/>
-  <text x="983" y="291" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">GitHub Copilot</text>
+  <text x="36" y="474" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Backend &amp; Systems</text>
+  <text x="36" y="491" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Python (FastAPI, Django), Go, Rust, PHP/Laravel, Java, C#, Ruby, Elixir</text>
+  <line x1="36" y1="502" x2="526" y2="502" stroke="#D6D3CD" stroke-width="1"/>
 
-  <rect x="764" y="320" width="138" height="44" rx="8" fill="#1E293B" stroke="#10B981"/>
-  <text x="833" y="347" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Cline / Roo</text>
+  <text x="36" y="520" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Mobile, Game &amp; Data</text>
+  <text x="36" y="537" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Flutter/Dart, Swift, React Native, Godot, Unity</text>
+  <text x="36" y="553" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Supabase, Prisma, Drizzle, Docker, Terraform, SQL</text>
+  <line x1="36" y1="564" x2="526" y2="564" stroke="#D6D3CD" stroke-width="1"/>
 
-  <rect x="914" y="320" width="138" height="44" rx="8" fill="#1E293B" stroke="#10B981"/>
-  <text x="983" y="347" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Gemini CLI</text>
+  <text x="36" y="582" fill="#166534" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">
+    Zero-Manifest &amp; Non-Git: <tspan fill="#44403C" font-weight="400">Extension scan + mtime/hash fallback</tspan>
+  </text>
 
-  <rect x="764" y="380" width="288" height="94" rx="8" fill="#312E81" opacity="0.45" stroke="#818CF8"/>
-  <text x="780" y="404" fill="#E0E7FF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Zero-CLI Browser Builders</text>
-  <text x="780" y="425" fill="#C7D2FE" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Lovable • Bolt.new • v0 • Replit • ChatGPT</text>
-  <text x="780" y="446" fill="#A5B4FC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Paste 1 prompt block → zero terminal required</text>
-  <text x="780" y="463" fill="#A5B4FC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Native stdio MCP: bluarc mcp --path .</text>
+  <!-- Center Vertical Rule -->
+  <line x1="550" y1="392" x2="550" y2="584" stroke="#78716C" stroke-width="1"/>
+
+  <!-- Bottom Right Column: Verified Tools, IDEs & Modes -->
+  <text x="574" y="404" fill="#1C1917" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Editors, CLI &amp; zero-install workflows</text>
+
+  <text x="574" y="428" fill="#166534" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">AI IDEs &amp; Agents</text>
+  <text x="574" y="445" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Antigravity, Claude Code, OpenAI Codex, Cursor (.mdc), Windsurf</text>
+  <line x1="574" y1="456" x2="1064" y2="456" stroke="#D6D3CD" stroke-width="1"/>
+
+  <text x="574" y="474" fill="#166534" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Editor Rules &amp; Assistants</text>
+  <text x="574" y="491" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">GitHub Copilot, Cline / Roo Code, Gemini CLI, AGENTS.md, CLAUDE.md</text>
+  <line x1="574" y1="502" x2="1064" y2="502" stroke="#D6D3CD" stroke-width="1"/>
+
+  <text x="574" y="520" fill="#166534" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Browser Builders (Zero-CLI)</text>
+  <text x="574" y="537" fill="#44403C" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Lovable, Bolt.new, v0, Replit Agent, ChatGPT, Claude Web</text>
+  <text x="574" y="553" fill="#57534E" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5">Paste one instruction block from zero-cli-prompt.md (no Python required)</text>
+  <line x1="574" y1="564" x2="1064" y2="564" stroke="#D6D3CD" stroke-width="1"/>
+
+  <text x="574" y="582" fill="#7C3A16" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">
+    CLI &amp; MCP: <tspan fill="#1C1917" font-family="Consolas, Menlo, Monaco, monospace" font-size="11.5" font-weight="600">bluarc init | status | validate | drift | visualize | mcp</tspan>
+  </text>
 </svg>

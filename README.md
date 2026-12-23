@@ -8,7 +8,7 @@
 > **Persistent Architectural Memory for AI Coding Agents.**  
 > Never let your AI agent forget how your codebase works between sessions.
 
-![bluarc Universal Architecture Overview — 4-Level Hierarchy, 25+ Languages & Every Vibe-Coder Tool](docs/assets/bluarc-overview.svg)
+![bluarc architecture overview: 4-level hierarchical codebase memory, supported stacks, and editor workflows](docs/assets/bluarc-overview.svg)
 
 ---
 
