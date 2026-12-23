@@ -8,6 +8,8 @@
 > **Persistent Architectural Memory for AI Coding Agents.**  
 > Never let your AI agent forget how your codebase works between sessions.
 
+![bluarc Universal Architecture Overview — 4-Level Hierarchy, 25+ Languages & Every Vibe-Coder Tool](docs/assets/bluarc-overview.svg)
+
 ---
 
 *Jump to: [Ringkasan Bahasa Indonesia](#-ringkasan-bahasa-indonesia) | [Documentation Index](docs/) | [Blueprint Template](skills/bluarc/references/blueprint-template.md)*
@@ -220,6 +222,8 @@ bluarc/
 │   ├── install.sh / install.ps1              # Installer copies synced with root
 │   └── bluarc / bluarc.ps1 / bluarc.cmd      # Cross-platform CLI launchers
 ├── docs/
+│   ├── assets/
+│   │   └── bluarc-overview.svg               # Visual architecture & stack/tool overview
 │   ├── architecture.md                       # Technical whitepaper & L1-L4 design
 │   ├── installation.md                       # Cross-platform & multi-IDE setup guide
 │   ├── roadmap.md                            # Release history & future roadmap

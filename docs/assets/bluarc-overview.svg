@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="100%" role="img" aria-label="bluarc Universal Architecture Memory Overview">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Card -->
+  <rect x="0" y="0" width="1100" height="520" rx="16" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Top Header -->
+  <rect x="28" y="24" width="1044" height="62" rx="12" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2"/>
+  <circle cx="56" cy="55" r="14" fill="#1D4ED8" opacity="0.25" stroke="#38BDF8" stroke-width="1.8"/>
+  <path d="M50 55 L56 48 L62 55 L56 62 Z" fill="#38BDF8"/>
+  <text x="82" y="51" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">bluarc (Blu Architecture) v2.0</text>
+  <text x="82" y="71" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13">Persistent 4-Level Architecture Memory for Any Language &amp; Every Vibe-Coder Tool</text>
+  <rect x="905" y="38" width="150" height="32" rx="8" fill="#172554" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="980" y="59" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">CLI • MCP • Zero-CLI</text>
+
+  <!-- Column 1: 4-Level Hierarchy -->
+  <rect x="28" y="106" width="330" height="388" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="48" y="135" fill="#38BDF8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">HOW IT SAVES TOKENS (L1 → L4)</text>
+
+  <rect x="48" y="152" width="290" height="64" rx="8" fill="#172554" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="64" y="176" fill="#FFFFFF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">L1 • Global Architecture (~600 tok)</text>
+  <text x="64" y="198" fill="#BFDBFE" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">blu-result/bluarc/codebase-map.md</text>
+
+  <path d="M193 216 L193 230" stroke="#38BDF8" stroke-width="2"/>
+  <polygon points="188,228 198,228 193,235" fill="#38BDF8"/>
+
+  <rect x="48" y="236" width="290" height="64" rx="8" fill="#132A2E" stroke="#10B981" stroke-width="1.5"/>
+  <text x="64" y="260" fill="#ECFDF5" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">L2 • Domain Blueprint (On-Demand)</text>
+  <text x="64" y="282" fill="#A7F3D0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">sub-blueprints/&lt;domain&gt;.md</text>
+
+  <path d="M193 300 L193 314" stroke="#10B981" stroke-width="2"/>
+  <polygon points="188,312 198,312 193,319" fill="#10B981"/>
+
+  <rect x="48" y="320" width="290" height="64" rx="8" fill="#1E1B3A" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="64" y="344" fill="#F5F3FF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">L3/L4 • Module Contract &amp; Deep Dive</text>
+  <text x="64" y="366" fill="#DDD6FE" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">sub-blueprints/&lt;domain&gt;/&lt;module&gt;.md</text>
+
+  <rect x="48" y="402" width="290" height="72" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <text x="64" y="426" fill="#E2E8F0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Built-In Visual &amp; Drift Outputs</text>
+  <text x="64" y="446" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">• SVG / DOT / Mermaid (bluarc visualize)</text>
+  <text x="64" y="464" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">• JSON/YAML Graph + 4-Tier Drift Check</text>
+
+  <!-- Column 2: All Languages & Stacks -->
+  <rect x="378" y="106" width="346" height="388" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="398" y="135" fill="#34D399" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">25+ LANGUAGES &amp; STACKS</text>
+
+  <!-- Stack Pills -->
+  <rect x="398" y="152" width="306" height="58" rx="8" fill="#111C33" stroke="#1E3A5F"/>
+  <text x="412" y="174" fill="#38BDF8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Web &amp; Fullstack</text>
+  <text x="412" y="196" fill="#CBD5E1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">TypeScript • React • Next.js • Vue • Astro • Bun • Deno</text>
+
+  <rect x="398" y="220" width="306" height="58" rx="8" fill="#111C33" stroke="#1E3A5F"/>
+  <text x="412" y="242" fill="#34D399" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Backend &amp; Systems</text>
+  <text x="412" y="264" fill="#CBD5E1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Python • Go • Rust • PHP/Laravel • Java/Kotlin • C#/.NET</text>
+
+  <rect x="398" y="288" width="306" height="58" rx="8" fill="#111C33" stroke="#1E3A5F"/>
+  <text x="412" y="310" fill="#A78BFA" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Mobile, Desktop &amp; Games</text>
+  <text x="412" y="332" fill="#CBD5E1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Flutter/Dart • Swift • React Native • Tauri • Unity • Godot</text>
+
+  <rect x="398" y="356" width="306" height="58" rx="8" fill="#111C33" stroke="#1E3A5F"/>
+  <text x="412" y="378" fill="#FBBF24" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Data, AI, BaaS &amp; Cloud</text>
+  <text x="412" y="400" fill="#CBD5E1" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Supabase • Prisma • Drizzle • Terraform • Docker • SQL</text>
+
+  <rect x="398" y="424" width="306" height="50" rx="8" fill="#064E3B" opacity="0.45" stroke="#10B981"/>
+  <text x="412" y="446" fill="#A7F3D0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Zero-Manifest &amp; Non-Git Ready</text>
+  <text x="412" y="464" fill="#D1FAE5" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Auto-detects file extensions &amp; mtime hash fallback</text>
+
+  <!-- Column 3: Every Vibe-Coder Tool -->
+  <rect x="744" y="106" width="328" height="388" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="764" y="135" fill="#A78BFA" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">EVERY VIBE-CODER TOOL</text>
+
+  <rect x="764" y="152" width="138" height="44" rx="8" fill="#1E293B" stroke="#3B82F6"/>
+  <text x="833" y="179" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Antigravity</text>
+
+  <rect x="914" y="152" width="138" height="44" rx="8" fill="#1E293B" stroke="#3B82F6"/>
+  <text x="983" y="179" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Claude Code</text>
+
+  <rect x="764" y="208" width="138" height="44" rx="8" fill="#1E293B" stroke="#3B82F6"/>
+  <text x="833" y="235" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">OpenAI Codex</text>
+
+  <rect x="914" y="208" width="138" height="44" rx="8" fill="#1E293B" stroke="#8B5CF6"/>
+  <text x="983" y="235" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Cursor (.mdc)</text>
+
+  <rect x="764" y="264" width="138" height="44" rx="8" fill="#1E293B" stroke="#8B5CF6"/>
+  <text x="833" y="291" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Windsurf</text>
+
+  <rect x="914" y="264" width="138" height="44" rx="8" fill="#1E293B" stroke="#8B5CF6"/>
+  <text x="983" y="291" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">GitHub Copilot</text>
+
+  <rect x="764" y="320" width="138" height="44" rx="8" fill="#1E293B" stroke="#10B981"/>
+  <text x="833" y="347" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Cline / Roo</text>
+
+  <rect x="914" y="320" width="138" height="44" rx="8" fill="#1E293B" stroke="#10B981"/>
+  <text x="983" y="347" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Gemini CLI</text>
+
+  <rect x="764" y="380" width="288" height="94" rx="8" fill="#312E81" opacity="0.45" stroke="#818CF8"/>
+  <text x="780" y="404" fill="#E0E7FF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Zero-CLI Browser Builders</text>
+  <text x="780" y="425" fill="#C7D2FE" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Lovable • Bolt.new • v0 • Replit • ChatGPT</text>
+  <text x="780" y="446" fill="#A5B4FC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Paste 1 prompt block → zero terminal required</text>
+  <text x="780" y="463" fill="#A5B4FC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Native stdio MCP: bluarc mcp --path .</text>
+</svg>
